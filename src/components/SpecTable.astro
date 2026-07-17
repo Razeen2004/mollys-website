@@ -1,0 +1,56 @@
+---
+import Tbd from './Tbd.astro';
+
+/**
+ * Specification table. Unconfirmed rows show the amber "to confirm" chip in
+ * place of the placeholder text (the raw `[TO CONFIRM …]` note from content
+ * becomes the chip label detail, visible on hover via title).
+ */
+interface Row {
+  label: string;
+  value: string;
+  confirmed: boolean;
+}
+interface Props {
+  caption: string;
+  rows: Row[];
+  /** Stack rows vertically on small screens (default) or horizontal-scroll. */
+  stack?: boolean;
+}
+const { caption, rows, stack = true } = Astro.props;
+
+function chipDetail(value: string): string | undefined {
+  const m = value.match(/^\[TO CONFIRM(?:\s*[—-]\s*(.+?))?\]$/);
+  return m ? (m[1] ?? undefined) : undefined;
+}
+---
+
+<table class:list={['spec-table', { stack }]}>
+  <caption>{caption}</caption>
+  <tbody>
+    {
+      rows.map((row) => (
+        <tr>
+          <th scope="row">{row.label}</th>
+          <td>
+            {row.confirmed ? (
+              row.value
+            ) : (
+              <>
+                <Tbd />
+                {chipDetail(row.value) && <span class="spec-note"> {chipDetail(row.value)}</span>}
+              </>
+            )}
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  .spec-note {
+    color: var(--slate);
+    font-size: 0.8125rem;
+  }
+</style>

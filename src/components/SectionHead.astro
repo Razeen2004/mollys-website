@@ -1,0 +1,16 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  center?: boolean;
+  /** Heading level — h2 by default. */
+  as?: 'h1' | 'h2' | 'h3';
+}
+const { eyebrow, title, center = false, as: Tag = 'h2' } = Astro.props;
+---
+
+<div class:list={['sec-head', { center }]}>
+  {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+  <Tag>{title}</Tag>
+  <slot />
+</div>

@@ -1,0 +1,116 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import SectionHead from '@components/SectionHead.astro';
+import Tbd from '@components/Tbd.astro';
+import { site, whatsappLink } from '@data/site';
+
+const wa = whatsappLink('Hello, I have a question about your packaging products.');
+---
+
+<Base
+  title={`Contact ${site.brand} | ${site.legalName}`}
+  description="Contact the Shouyou Packaging factory sales team — email, WhatsApp, and quote requests for air-column and inflatable protective packaging."
+>
+  <div class="page-hero on-dark">
+    <div class="col-rhythm" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h1>Talk to the factory sales team.</h1>
+      <p>
+        The fastest route to a price is the <a href="/request-quote/" style="color:#fff">quote form</a> —
+        for everything else, use any channel below.
+      </p>
+    </div>
+  </div>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact', href: '/contact/' }]} />
+
+  <section class="section" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="channel-grid">
+        <div class="industry-card">
+          <h2 style="font-size:1.1rem;margin:0">Email</h2>
+          <p>
+            {
+              site.salesEmail ? (
+                <a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a>
+              ) : (
+                <>Sales email <Tbd label="address to confirm" /> — use the quote form meanwhile.</>
+              )
+            }
+          </p>
+        </div>
+        <div class="industry-card">
+          <h2 style="font-size:1.1rem;margin:0">WhatsApp</h2>
+          <p>
+            {
+              wa ? (
+                <a href={wa} rel="noopener">Open WhatsApp chat</a>
+              ) : (
+                <>Number <Tbd label="to confirm" /> — it will appear here once verified.</>
+              )
+            }
+          </p>
+        </div>
+        <div class="industry-card">
+          <h2 style="font-size:1.1rem;margin:0">Quote requests</h2>
+          <p>
+            <a href="/request-quote/">Use the quote form</a> — it asks exactly the questions the
+            sales team needs, so you get a specification, not a follow-up email.
+          </p>
+        </div>
+        <div class="industry-card">
+          <h2 style="font-size:1.1rem;margin:0">Office hours</h2>
+          <p>Time zone: China Standard Time (UTC+8). Working hours <Tbd label="to confirm" /></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cloud">
+    <div class="wrap two-col">
+      <div>
+        <SectionHead title="Company & address" />
+        <table class="spec-table stack">
+          <caption class="visually-hidden">Company address details</caption>
+          <tbody>
+            <tr><th scope="row">Legal name</th><td>{site.legalName} {!site.legalNameConfirmed && <Tbd label="spelling to verify" />}</td></tr>
+            <tr><th scope="row">Trading brand</th><td>{site.brand}</td></tr>
+            <tr><th scope="row">Registered address</th><td>{site.address ?? <><Tbd /> — {site.city}, {site.country}</>}</td></tr>
+            <tr><th scope="row">Factory address</th><td><Tbd label="to confirm (if different)" /></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <SectionHead title="Before you write" />
+        <p>For the fastest useful reply, include:</p>
+        <ul class="check-list">
+          <li>What you ship (a photo helps most)</li>
+          <li>Product dimensions and weight</li>
+          <li>Estimated quantity and destination country</li>
+        </ul>
+        <a class="btn btn-primary" href="/request-quote/">Request a Quote</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .channel-grid {
+    display: grid;
+    gap: var(--sp-4);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 37.5rem) {
+    .channel-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .channel-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

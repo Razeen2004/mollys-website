@@ -1,0 +1,67 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Tbd from '@components/Tbd.astro';
+import { site } from '@data/site';
+---
+
+<Base
+  title="Terms of Use"
+  description="Terms of use for the Shouyou Packaging website — informational content, quotations, intellectual property, and liability."
+>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Terms of Use', href: '/terms/' }]} />
+  <section class="section legal" style="padding-top:0.5rem">
+    <div class="wrap" style="max-width:46rem">
+      <h1>Terms of Use</h1>
+      <p class="notice honesty">
+        <b>Draft for legal review.</b> Not yet reviewed by a lawyer for the company's target
+        markets <Tbd label="legal review required" />. Effective date: <Tbd label="set at launch" />
+      </p>
+
+      <h2>Operator</h2>
+      <p>
+        This website is operated by {site.legalName}, trading as {site.brand},
+        {site.city}, {site.country}.
+      </p>
+
+      <h2>Informational content</h2>
+      <p>
+        Product descriptions, specifications, and capability statements on this site are provided
+        for general information. Items marked "to confirm" are pending verification and are not
+        commitments. The binding specification for any order is the one stated in your written
+        quotation and order confirmation.
+      </p>
+
+      <h2>Quotations and orders</h2>
+      <p>
+        Submitting the quote form is an inquiry, not an order. Prices, minimum order quantities,
+        lead times, samples, payment, and delivery terms are agreed per transaction in writing.
+        Trade terms (e.g. Incoterms) apply as stated in the quotation
+        <Tbd label="standard terms to confirm" />.
+      </p>
+
+      <h2>Intellectual property</h2>
+      <p>
+        The content, design, and branding of this site belong to {site.legalName} or its
+        licensors. You may not reproduce them for commercial purposes without written permission.
+      </p>
+
+      <h2>Liability</h2>
+      <p>
+        We take care to keep this site's information accurate but do not warrant its completeness.
+        To the extent permitted by law, we accept no liability for decisions made solely on the
+        basis of website content <Tbd label="liability wording — legal review" />.
+      </p>
+
+      <h2>Governing law</h2>
+      <p>Jurisdiction and governing law: <Tbd label="to define with legal review" /></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal h2 {
+    font-size: 1.2rem;
+    margin-top: var(--sp-6);
+  }
+</style>

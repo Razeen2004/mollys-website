@@ -1,0 +1,13 @@
+---
+/**
+ * Visible "to confirm" chip for unverified facts. Every unconfirmed value on
+ * the site renders through this component so placeholders can be enumerated
+ * (grep for `<Tbd` in code, `[TO CONFIRM` in content).
+ */
+interface Props {
+  label?: string;
+}
+const { label = 'to confirm' } = Astro.props;
+---
+
+<span class="tbd">{label}</span>

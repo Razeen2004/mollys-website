@@ -1,0 +1,142 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import SectionHead from '@components/SectionHead.astro';
+import PhotoPlaceholder from '@components/PhotoPlaceholder.astro';
+import Tbd from '@components/Tbd.astro';
+import QuoteBand from '@components/QuoteBand.astro';
+---
+
+<Base
+  title="Manufacturing & Quality Control"
+  description="How Shouyou Packaging makes and tests air-column packaging — process steps, in-line quality checks, and facts published only when verified."
+>
+  <div class="page-hero on-dark">
+    <div class="col-rhythm" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">Manufacturing &amp; quality</span>
+      <h1>A factory you can question.</h1>
+      <p>
+        We publish how the packaging is made and tested — and only claim what we can show. Anything
+        marked amber is pending verification and will be published with evidence, not before.
+      </p>
+    </div>
+  </div>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Manufacturing & Quality', href: '/manufacturing/' }]} />
+
+  <section class="section" style="padding-top:1rem">
+    <div class="wrap">
+      <SectionHead eyebrow="Production" title="How the packaging is made." />
+      <ol class="steps">
+        <li>
+          <span class="num">01</span><b>Film material</b>
+          <p>Multi-layer film selected for air retention and puncture resistance. Composition per product: <Tbd label="to confirm" /></p>
+        </li>
+        <li>
+          <span class="num">02</span><b>Printing</b>
+          <p>OEM / branded printing applied before forming, where ordered.</p>
+        </li>
+        <li>
+          <span class="num">03</span><b>Forming &amp; sealing</b>
+          <p>Columns and valves are heat-sealed. Seal parameters: <Tbd label="to confirm" /></p>
+        </li>
+        <li>
+          <span class="num">04</span><b>Inflation testing</b>
+          <p>Bags are inflated to verify valve function and seal integrity. Sampling rate: <Tbd label="to confirm" /></p>
+        </li>
+        <li>
+          <span class="num">05</span><b>Final inspection</b>
+          <p>Dimensions, print quality, and packing quantity checked against the order.</p>
+        </li>
+        <li>
+          <span class="num">06</span><b>Export packing</b>
+          <p>Compact flat packing, carton marking, and documents prepared for your forwarder.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section cloud" id="quality">
+    <div class="wrap two-col">
+      <div>
+        <SectionHead eyebrow="Quality control" title="What gets checked, and when." />
+        <ul class="check-list">
+          <li>Valve function and seal integrity at inflation testing <Tbd label="process details to confirm" /></li>
+          <li>Dimensional check against the approved sample</li>
+          <li>Print color and placement against approved artwork</li>
+          <li>Carton quantity and packing check before dispatch</li>
+        </ul>
+        <p class="notice honesty">
+          <b>Honesty note:</b> detailed QC procedures, sampling rates, and any certifications will
+          be published here only once the factory confirms them with documentation. Ask for
+          production photos or a sample of any product — that offer is the quality claim.
+        </p>
+      </div>
+      <div>
+        <SectionHead eyebrow="Published when verified" title="Facts we will not invent." />
+        <ul class="tbd-list">
+          <li>Factory size, lines, and staff count <Tbd /></li>
+          <li>Monthly production capacity <Tbd /></li>
+          <li>Years in operation <Tbd /></li>
+          <li>Certifications (ISO, SGS, RoHS…) — only with certificate scans <Tbd /></li>
+          <li>Export markets served <Tbd /></li>
+          <li>Drop-test / protection test data <Tbd /></li>
+        </ul>
+        <p>
+          Each item appears on this page as soon as it is verified — and not a day earlier.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <SectionHead eyebrow="Photography" title="Factory photos — required shot list.">
+        <p>These frames are the photography brief. Each will be replaced by the real shot.</p>
+      </SectionHead>
+      <div class="shot-grid">
+        <PhotoPlaceholder shot="Sealing line in operation, wide and well-lit" />
+        <PhotoPlaceholder shot="Inflation / seal-integrity testing station" />
+        <PhotoPlaceholder shot="Final inspection or QC bench with operator" />
+        <PhotoPlaceholder shot="Warehouse with packed cartons ready for export" />
+      </div>
+    </div>
+  </section>
+
+  <QuoteBand
+    title="Ask us the hard questions."
+    text="Material specs, seal testing, packing details — put them in your quote request and we answer them in the quotation."
+    secondaryLabel="Contact sales"
+  />
+</Base>
+
+<style>
+  .tbd-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--sp-4);
+  }
+
+  .tbd-list li {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .shot-grid {
+    display: grid;
+    gap: var(--sp-4);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 37.5rem) {
+    .shot-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .shot-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import { site, whatsappLink } from '@data/site';
+import Tbd from './Tbd.astro';
+
+const categories = (await getCollection('categories')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const wa = whatsappLink();
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/" aria-label={`${site.brand} — home`} style="margin-bottom:1rem">
+          <img src="/brand/shouyou-logo-horizontal-dark.svg" alt={site.brand} width="190" height="46" loading="lazy" />
+        </a>
+        <p style="margin-top:1rem">
+          Factory-direct air-column and inflatable protective packaging for international B2B buyers.
+        </p>
+      </div>
+      <nav aria-label="Footer — products">
+        <h2>Products</h2>
+        <ul>
+          {categories.map((c) => (
+            <li><a href={`/products/${c.id}/`}>{c.data.name}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <nav aria-label="Footer — company">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/manufacturing/">Manufacturing &amp; Quality</a></li>
+          <li><a href="/industries/">Industries</a></li>
+          <li><a href="/custom-packaging/">Custom Packaging</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li>{site.legalName}</li>
+          <li>
+            {site.address ?? <>{site.city}, {site.country} <Tbd label="full address to confirm" /></>}
+          </li>
+          <li>
+            {
+              site.salesEmail ? (
+                <a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a>
+              ) : (
+                <>Email <Tbd label="to confirm" /></>
+              )
+            }
+          </li>
+          <li>
+            {
+              wa ? (
+                <a href={wa} rel="noopener">WhatsApp</a>
+              ) : (
+                <>WhatsApp <Tbd label="to confirm" /></>
+              )
+            }
+          </li>
+          <li style="margin-top:0.75rem">
+            <a class="btn btn-secondary" style="border-color:#c3d2e2;color:#fff" href="/request-quote/">
+              Request a Quote
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal-bar">
+      <span>
+        © {year} {site.legalName} All rights reserved. {site.brand} is the trading brand of {site.legalName}
+      </span>
+      <span>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Use</a>
+      </span>
+    </div>
+  </div>
+</footer>

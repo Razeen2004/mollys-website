@@ -1,0 +1,106 @@
+[
+  {
+    "id": "what-is-air-column",
+    "group": "products",
+    "order": 1,
+    "question": "What is an air column bag?",
+    "answer": "An air column bag is protective packaging made of parallel inflatable chambers. Inflated around a product, the columns form a continuous wall of air that absorbs impact before it reaches the item. Each chamber is independent — one puncture does not deflate the bag.",
+    "confirmed": true
+  },
+  {
+    "id": "which-product-fits",
+    "group": "products",
+    "order": 2,
+    "question": "Which packaging is right for my product?",
+    "answer": "As a rule of thumb: fragile individual items (bottles, electronics, glassware) → air column bags; filling empty carton space → void fill air bags; wrapping irregular shapes → bubble film; protecting panel edges and corners → edge guards. If you are unsure, send your product's dimensions, weight, and a photo — we recommend a specification.",
+    "confirmed": true
+  },
+  {
+    "id": "materials",
+    "group": "products",
+    "order": 3,
+    "question": "What material are the products made of?",
+    "answer": "Film material and composition details per product line are being confirmed for publication. Ask in your quote request and we will include the material specification for the product you need.",
+    "confirmed": false
+  },
+  {
+    "id": "moq",
+    "group": "ordering",
+    "order": 1,
+    "question": "What is the minimum order quantity?",
+    "answer": "MOQ depends on the product and whether it is a standard or custom size. Published MOQ figures per product are being confirmed — state your quantity in the quote request and we will confirm feasibility directly.",
+    "confirmed": false
+  },
+  {
+    "id": "samples",
+    "group": "ordering",
+    "order": 2,
+    "question": "Can I get samples before ordering?",
+    "answer": "Yes. Samples are available before bulk orders so you can test fit, inflation, and protection on your real product. Sample cost and shipping arrangements are confirmed with your sales contact when you request one.",
+    "confirmed": true
+  },
+  {
+    "id": "lead-time",
+    "group": "ordering",
+    "order": 3,
+    "question": "How long does production take?",
+    "answer": "Lead time depends on product, quantity, and customization. Published typical lead times are being confirmed — tell us your required delivery date in the quote request and we will confirm a production schedule.",
+    "confirmed": false
+  },
+  {
+    "id": "payment",
+    "group": "ordering",
+    "order": 4,
+    "question": "What payment methods and terms do you accept?",
+    "answer": "Payment methods and terms are being confirmed for publication. They will be stated on your quotation.",
+    "confirmed": false
+  },
+  {
+    "id": "custom-size",
+    "group": "customization",
+    "order": 1,
+    "question": "Can you make packaging for my product's exact dimensions?",
+    "answer": "Yes — custom sizing is the core of the business. Send length, width, height, and weight of your product (approximate is fine); we recommend the packaging type and exact specification, then send a sample before bulk production.",
+    "confirmed": true
+  },
+  {
+    "id": "printing",
+    "group": "customization",
+    "order": 2,
+    "question": "Can you print our logo on the packaging?",
+    "answer": "Yes, OEM / branded printing is available. Include your printing requirements (colors, artwork, placement) in the quote request.",
+    "confirmed": true
+  },
+  {
+    "id": "what-info-to-send",
+    "group": "customization",
+    "order": 3,
+    "question": "What information should I include in a quote request?",
+    "answer": "The more of these you include, the faster and more accurate the quote: product dimensions and weight, a photo, estimated order quantity, destination country, required delivery date, and any printing requirements.",
+    "confirmed": true
+  },
+  {
+    "id": "shipping-terms",
+    "group": "shipping",
+    "order": 1,
+    "question": "Which shipping terms (incoterms) do you support?",
+    "answer": "Supported incoterms (e.g. EXW, FOB, CIF) are being confirmed for publication. State your preferred terms and destination port in the quote request and we will quote accordingly.",
+    "confirmed": false
+  },
+  {
+    "id": "worldwide",
+    "group": "shipping",
+    "order": 2,
+    "question": "Do you ship internationally?",
+    "answer": "Yes — the business is export-oriented and works with international B2B buyers. Tell us your destination country and we include shipping options in the quotation.",
+    "confirmed": true
+  },
+  {
+    "id": "flat-shipping",
+    "group": "shipping",
+    "order": 3,
+    "question": "Is inflatable packaging expensive to ship?",
+    "answer": "No — that is one of its main advantages. All inflatable products ship flat and compact; you inflate them at your packing station. A carton of flat air column bags replaces a much larger volume of pre-formed foam or molded packaging.",
+    "confirmed": true
+  }
+]

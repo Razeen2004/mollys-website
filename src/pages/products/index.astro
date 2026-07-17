@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import SectionHead from '@components/SectionHead.astro';
+import ProductArt from '@components/ProductArt.astro';
+import QuoteBand from '@components/QuoteBand.astro';
+
+const categories = (await getCollection('categories')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+
+const shipToProduct = [
+  { ship: 'Wine, spirits, glass bottles', start: 'Air Column Bags', href: '/products/air-column-bags/' },
+  { ship: 'Electronics and devices', start: 'Air Column Bags + Air Cushion Film', href: '/products/air-column-bags/' },
+  { ship: 'Daily e-commerce parcels', start: 'Void Fill Air Bags', href: '/products/void-fill-air-bags/' },
+  { ship: 'Small fragile items, sets', start: 'Air Bubble Film', href: '/products/air-bubble-film/' },
+  { ship: 'Panels, furniture, appliances', start: 'Edge & Corner Protection', href: '/products/edge-corner-protection/' },
+  { ship: 'A busy packing station', start: 'Air Cushion Machines + film', href: '/products/air-cushion-machines/' },
+];
+---
+
+<Base
+  title="Protective Packaging Products — Air Column Bags, Cushion Film, Void Fill"
+  description="Six factory-direct product lines: air column bags, cushion film, void fill bags, bubble film, edge protection, and air cushion machines — made to order."
+>
+  <div class="page-hero on-dark">
+    <div class="col-rhythm" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">Products</span>
+      <h1>Six product lines, manufactured to order.</h1>
+      <p>
+        Every product below is made to your specification — size, thickness, printing — and sampled
+        before bulk production. Not sure which fits? Start with what you ship.
+      </p>
+    </div>
+  </div>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Products', href: '/products/' }]} />
+
+  <section class="section" style="padding-top:1rem">
+    <div class="wrap">
+      <SectionHead title="You ship… → start with…" as="h2">
+        <p>The fastest route from your product to the right packaging line.</p>
+      </SectionHead>
+      <div class="table-scroll">
+        <table class="spec-table">
+          <caption class="visually-hidden">Product recommendation by what you ship</caption>
+          <thead>
+            <tr><th scope="col">You ship</th><th scope="col">Start with</th></tr>
+          </thead>
+          <tbody>
+            {
+              shipToProduct.map((row) => (
+                <tr>
+                  <td>{row.ship}</td>
+                  <td><a href={row.href}>{row.start}</a></td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cloud">
+    <div class="wrap">
+      <SectionHead title="All product categories" />
+      <div class="card-grid">
+        {
+          categories.map((c) => (
+            <a class="card" href={`/products/${c.id}/`} id={c.id}>
+              <div class="card-img">
+                <span class="ph-tag">photo placeholder</span>
+                <ProductArt art={c.data.art} />
+              </div>
+              <div class="card-body">
+                <h3>{c.data.name}</h3>
+                <p>{c.data.shortDescription}</p>
+                <span class="link-arrow">View category</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+      <p class="notice" style="margin-top:2rem">
+        Not sure which packaging fits your product?
+        <a href="/custom-packaging/">Send us your product dimensions</a> — we recommend the
+        specification and send a sample before you commit.
+      </p>
+    </div>
+  </section>
+
+  <QuoteBand />
+</Base>

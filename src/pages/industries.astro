@@ -1,0 +1,135 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import SectionHead from '@components/SectionHead.astro';
+import Icon from '@components/Icon.astro';
+import QuoteBand from '@components/QuoteBand.astro';
+
+const industries = await getCollection('industries');
+---
+
+<Base
+  title="Industries & Applications — Who Uses Air Column Packaging"
+  description="How air-column and inflatable packaging protects electronics, bottles, cosmetics, glassware, automotive parts, appliances, and e-commerce parcels in transit."
+>
+  <div class="page-hero on-dark">
+    <div class="col-rhythm" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">Industries &amp; applications</span>
+      <h1>Built around what you ship.</h1>
+      <p>
+        Every industry breaks differently. Each block below names the failure mode first — then the
+        packaging that prevents it.
+      </p>
+    </div>
+  </div>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Industries', href: '/industries/' }]} />
+
+  <section class="section" style="padding-top:1rem">
+    <div class="wrap">
+      <div class="industry-list">
+        {
+          industries.map((ind) => (
+            <article class="industry-block" id={ind.data.id}>
+              <div class="head">
+                <span class="ic" style="color:var(--teal-600)">
+                  <Icon name={ind.data.icon} size={30} />
+                </span>
+                <h2>{ind.data.name}</h2>
+              </div>
+              <p class="risk">
+                <b>The risk:</b> {ind.data.risk}
+              </p>
+              <p>
+                <b>Our answer:</b> {ind.data.recommendation}
+              </p>
+              <p class="links">
+                {ind.data.productLinks.map((l) => (
+                  <a href={l.href}>{l.label}</a>
+                ))}
+                <a class="quote-link" href="/request-quote/">Get a quote →</a>
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section cloud">
+    <div class="wrap" style="max-width:50rem;text-align:center">
+      <SectionHead title="Your industry not listed?" center>
+        <p>
+          The packaging is engineered from the product, not the industry label. Send dimensions,
+          weight, and a photo — we design around it.
+        </p>
+      </SectionHead>
+      <a class="btn btn-primary" href="/custom-packaging/">See how custom packaging works</a>
+    </div>
+  </section>
+
+  <QuoteBand />
+</Base>
+
+<style>
+  .industry-list {
+    display: grid;
+    gap: var(--sp-5);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 47.5rem) {
+    .industry-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .industry-block {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-5);
+    scroll-margin-top: 90px;
+  }
+
+  .industry-block .head {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-3);
+  }
+
+  .industry-block h2 {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+
+  .industry-block .ic {
+    display: inline-flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    background: var(--teal-100);
+    flex-shrink: 0;
+  }
+
+  .industry-block .risk {
+    color: var(--slate);
+  }
+
+  .industry-block .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .industry-block .quote-link {
+    margin-left: auto;
+    color: var(--orange-600);
+  }
+</style>

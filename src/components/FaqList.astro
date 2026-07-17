@@ -1,0 +1,32 @@
+---
+import Tbd from './Tbd.astro';
+
+interface Faq {
+  question: string;
+  answer: string;
+  confirmed: boolean;
+}
+interface Props {
+  faqs: Faq[];
+}
+const { faqs } = Astro.props;
+---
+
+{
+  faqs.map((faq) => (
+    <details class="faq-item">
+      <summary>{faq.question}</summary>
+      <div class="faq-body">
+        <p>
+          {faq.answer}
+          {!faq.confirmed && (
+            <>
+              {' '}
+              <Tbd label="answer to confirm" />
+            </>
+          )}
+        </p>
+      </div>
+    </details>
+  ))
+}

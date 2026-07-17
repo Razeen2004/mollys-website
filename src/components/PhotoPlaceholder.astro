@@ -1,0 +1,21 @@
+---
+/**
+ * Honest placeholder frame for missing photography. Carries the exact
+ * required shot so the frame doubles as the photography brief.
+ */
+interface Props {
+  shot: string;
+  minHeight?: string;
+}
+const { shot, minHeight } = Astro.props;
+---
+
+<div class="photo-ph" style={minHeight ? `min-height:${minHeight}` : undefined}>
+  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+    <circle cx="9" cy="10" r="1.8"></circle>
+    <path d="M3 16l5-4 4 3 3-2 6 4"></path>
+  </svg>
+  <b>Photo placeholder</b>
+  <span>Required shot: {shot}</span>
+</div>

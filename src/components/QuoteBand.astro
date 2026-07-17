@@ -1,0 +1,48 @@
+---
+/**
+ * Conversion band for inner pages: one orange CTA + secondary action.
+ * `product` pre-selects the product type on the quote form via query param.
+ */
+interface Props {
+  title?: string;
+  text?: string;
+  product?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+const {
+  title = 'Tell us what you ship. Get a specification and price.',
+  text = 'Send your product dimensions, estimated quantity, and destination — we reply with a recommended specification and a factory-direct quote.',
+  product,
+  secondaryLabel = 'Ask a question first',
+  secondaryHref = '/contact/',
+} = Astro.props;
+const quoteHref = product ? `/request-quote/?product=${encodeURIComponent(product)}` : '/request-quote/';
+---
+
+<section class="section navy on-dark quote-cta">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href={quoteHref}>Request a Quote</a>
+      <a class="btn btn-ghost" href={secondaryHref}>{secondaryLabel}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .quote-cta .wrap {
+    max-width: 50rem;
+    text-align: center;
+  }
+
+  .quote-cta p {
+    color: #c3d2e2;
+    margin-bottom: var(--sp-5);
+  }
+
+  .quote-cta .cta-row {
+    justify-content: center;
+  }
+</style>

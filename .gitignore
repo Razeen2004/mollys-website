@@ -1,0 +1,15 @@
+# Dependencies & build output
+node_modules/
+dist/
+.astro/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Logs & OS noise
+npm-debug.log*
+.DS_Store
+Thumbs.db

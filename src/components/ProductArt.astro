@@ -1,0 +1,92 @@
+---
+/**
+ * Inline SVG illustrations for the six product categories — original,
+ * documentation-style line art in brand colors. These are stand-ins with
+ * honest labeling until real product photography exists (the surrounding
+ * card shows a "photo placeholder" tag).
+ */
+interface Props {
+  art: 'columns' | 'film-roll' | 'pillows' | 'bubbles' | 'edge' | 'machine';
+  size?: number;
+}
+const { art, size = 120 } = Astro.props;
+const h = Math.round(size * 0.78);
+---
+
+{
+  art === 'columns' && (
+    <svg width={size} height={h} viewBox="0 0 120 94" aria-hidden="true">
+      <rect x="18" y="6" width="76" height="6" rx="3" fill="#4FB3C9" />
+      <g fill="#fff" stroke="#16406E" stroke-width="3">
+        <rect x="18" y="16" width="16" height="66" rx="8" />
+        <rect x="38" y="16" width="16" height="66" rx="8" />
+        <rect x="58" y="16" width="16" height="66" rx="8" />
+        <rect x="78" y="16" width="16" height="66" rx="8" />
+      </g>
+    </svg>
+  )
+}
+{
+  art === 'film-roll' && (
+    <svg width={size} height={h} viewBox="0 0 120 94" aria-hidden="true">
+      <circle cx="60" cy="47" r="34" fill="#fff" stroke="#16406E" stroke-width="3" />
+      <circle cx="60" cy="47" r="21" fill="#D6EEF2" stroke="#16406E" stroke-width="2" />
+      <circle cx="60" cy="47" r="7" fill="#16406E" />
+      <path d="M94 47h16" stroke="#4FB3C9" stroke-width="3" stroke-linecap="round" />
+    </svg>
+  )
+}
+{
+  art === 'pillows' && (
+    <svg width={size} height={h} viewBox="0 0 120 94" aria-hidden="true">
+      <g fill="#fff" stroke="#16406E" stroke-width="3">
+        <rect x="10" y="30" width="30" height="34" rx="11" />
+        <rect x="45" y="30" width="30" height="34" rx="11" />
+        <rect x="80" y="30" width="30" height="34" rx="11" />
+      </g>
+      <path d="M40 47h5M75 47h5" stroke="#4FB3C9" stroke-width="2.5" stroke-dasharray="2 3" />
+    </svg>
+  )
+}
+{
+  art === 'bubbles' && (
+    <svg width={size} height={h} viewBox="0 0 120 94" aria-hidden="true">
+      <g fill="#D6EEF2" stroke="#16406E" stroke-width="2.5">
+        <circle cx="30" cy="32" r="10" />
+        <circle cx="60" cy="32" r="10" />
+        <circle cx="90" cy="32" r="10" />
+        <circle cx="45" cy="60" r="10" />
+        <circle cx="75" cy="60" r="10" />
+      </g>
+    </svg>
+  )
+}
+{
+  art === 'edge' && (
+    <svg width={size} height={h} viewBox="0 0 120 94" aria-hidden="true">
+      <path d="M30 80V34a14 14 0 0 1 14-14h50" fill="none" stroke="#16406E" stroke-width="3" />
+      <path
+        d="M18 80V34a26 26 0 0 1 26-26h50"
+        fill="none"
+        stroke="#4FB3C9"
+        stroke-width="10"
+        stroke-linecap="round"
+        opacity="0.5"
+      />
+    </svg>
+  )
+}
+{
+  art === 'machine' && (
+    <svg width={size} height={h} viewBox="0 0 120 94" aria-hidden="true">
+      <rect x="18" y="26" width="60" height="42" rx="6" fill="#fff" stroke="#16406E" stroke-width="3" />
+      <circle cx="36" cy="47" r="9" fill="#D6EEF2" stroke="#16406E" stroke-width="2.5" />
+      <rect x="54" y="38" width="16" height="6" rx="3" fill="#4FB3C9" />
+      <rect x="54" y="50" width="16" height="6" rx="3" fill="#4FB3C9" />
+      <g fill="#fff" stroke="#16406E" stroke-width="2.5">
+        <rect x="84" y="38" width="22" height="18" rx="8" />
+      </g>
+      <path d="M78 47h6" stroke="#16406E" stroke-width="2.5" />
+    </svg>
+  )
+}

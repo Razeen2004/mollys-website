@@ -1,0 +1,84 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Tbd from '@components/Tbd.astro';
+import { site } from '@data/site';
+---
+
+<Base
+  title="Privacy Policy"
+  description="How Shouyou Packaging handles the information submitted through this website: quote requests, contact details, and the absence of tracking cookies."
+>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy Policy', href: '/privacy-policy/' }]} />
+  <section class="section legal" style="padding-top:0.5rem">
+    <div class="wrap" style="max-width:46rem">
+      <h1>Privacy Policy</h1>
+      <p class="notice honesty">
+        <b>Draft for legal review.</b> This policy describes the site's actual behavior accurately,
+        but it has not been reviewed by a lawyer for the company's target markets
+        <Tbd label="legal review required" />. Effective date: <Tbd label="set at launch" />
+      </p>
+
+      <h2>Who we are</h2>
+      <p>
+        This website is operated by {site.legalName} ("we"), trading as {site.brand},
+        {site.city}, {site.country}. Contact: {site.salesEmail ?? 'sales email'}
+        {!site.salesEmail && <Tbd label="to confirm" />}.
+      </p>
+
+      <h2>What we collect, and why</h2>
+      <p>
+        <b>Quote and contact form submissions.</b> When you submit the quote form we receive the
+        details you enter: name, company, email address, telephone/WhatsApp number, country, and
+        the product and shipping information you provide. We use this information for exactly one
+        purpose: answering your inquiry and preparing your quotation.
+      </p>
+      <p>
+        <b>Technical processing.</b> Form submissions pass through Cloudflare (our hosting and
+        spam-protection provider) and are delivered to our sales mailbox by a transactional email
+        provider. Your IP address is processed transiently for spam protection and rate limiting;
+        it is stored only in hashed form and only briefly. We log a technical submission record
+        (a random ID, your country, the product type, and delivery outcome) that contains no name,
+        email address, or message content.
+      </p>
+
+      <h2>What we do not do</h2>
+      <ul>
+        <li>No advertising or tracking cookies. This site sets no cookies of its own.</li>
+        <li>No analytics that identify you <Tbd label="update if analytics are added" /></li>
+        <li>No sale or sharing of your details with third parties beyond the processors above.</li>
+      </ul>
+
+      <h2>Spam protection</h2>
+      <p>
+        The quote form is protected by Cloudflare Turnstile, which may process technical browser
+        signals to distinguish humans from bots. See Cloudflare's privacy documentation for
+        details.
+      </p>
+
+      <h2>How long we keep your information</h2>
+      <p>
+        Inquiry emails are retained in our sales mailbox as part of the ordinary business
+        correspondence needed to prepare and follow up quotations. Retention period:
+        <Tbd label="to define with legal review" />
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        You may request access to, correction of, or deletion of the personal information you sent
+        us at any time by contacting the email address above. Depending on your jurisdiction (e.g.
+        the EU/GDPR), further statutory rights may apply <Tbd label="jurisdiction-specific wording — legal review" />.
+      </p>
+
+      <h2>Changes</h2>
+      <p>Changes to this policy will be published on this page with a new effective date.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal h2 {
+    font-size: 1.2rem;
+    margin-top: var(--sp-6);
+  }
+</style>

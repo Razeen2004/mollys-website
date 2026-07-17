@@ -1,0 +1,100 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import QuoteForm from '@components/QuoteForm.astro';
+import Tbd from '@components/Tbd.astro';
+import { site, whatsappLink } from '@data/site';
+
+const wa = whatsappLink('Hello, I would like a quote for protective packaging.');
+---
+
+<Base
+  title="Request a Quote — Air Column & Inflatable Packaging"
+  description="Request a factory-direct quote for air-column and inflatable packaging. Send dimensions, quantity, and destination — get a specification and price."
+>
+  <div class="page-hero on-dark">
+    <div class="col-rhythm" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">Request a quote</span>
+      <h1>Tell us what you ship. We do the engineering.</h1>
+      <p>
+        Only name, email, and country are required — everything else simply makes the quote faster
+        and more accurate.
+      </p>
+    </div>
+  </div>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Request a Quote', href: '/request-quote/' }]} />
+
+  <section class="section" style="padding-top:1rem">
+    <div class="wrap quote-layout">
+      <QuoteForm />
+      <aside class="quote-aside" aria-label="What happens next">
+        <div class="aside-card">
+          <h2 style="font-size:1.1rem">What happens next</h2>
+          <ol style="padding-left:1.1rem;margin:0">
+            <li>Your request goes straight to the factory sales team.</li>
+            <li>
+              We reply by email
+              {site.responseTime ? ` ${site.responseTime}` : <> — response time <Tbd /></>}.
+            </li>
+            <li>You receive a recommended specification and price, and sample options if requested.</li>
+          </ol>
+        </div>
+        <div class="aside-card">
+          <h2 style="font-size:1.1rem">Prefer WhatsApp?</h2>
+          {
+            wa ? (
+              <p>
+                Message us directly: <a href={wa} rel="noopener">open WhatsApp chat</a>.
+              </p>
+            ) : (
+              <p>
+                WhatsApp number <Tbd label="to confirm" /> — it will appear here and in the header
+                once confirmed.
+              </p>
+            )
+          }
+          <p class="msg-example" style="background:var(--cloud);border-color:var(--line);color:var(--ink)">
+            <b style="color:var(--navy-700)">A good first message:</b><br />
+            "We ship olive-oil bottles, 750 ml, about 3,000 per month to Germany. Bottle size
+            30 × 8 × 8 cm, 1.2 kg. Please recommend packaging and send a price."
+          </p>
+        </div>
+        <div class="aside-card">
+          <h2 style="font-size:1.1rem">Photos &amp; drawings</h2>
+          <p style="margin:0">
+            The form deliberately has no file upload. Mention your photos in the message — we reply
+            by email and you attach them there, or send them by WhatsApp.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .quote-layout {
+    display: grid;
+    gap: var(--sp-6);
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  @media (min-width: 57.5rem) {
+    .quote-layout {
+      grid-template-columns: 1.5fr 1fr;
+    }
+  }
+
+  .aside-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: var(--sp-5);
+    margin-bottom: var(--sp-4);
+    background: #fff;
+  }
+
+  .aside-card li {
+    margin-bottom: 0.5rem;
+  }
+</style>

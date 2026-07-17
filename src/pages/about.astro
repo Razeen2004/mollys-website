@@ -1,0 +1,103 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import SectionHead from '@components/SectionHead.astro';
+import Tbd from '@components/Tbd.astro';
+import QuoteBand from '@components/QuoteBand.astro';
+import { site } from '@data/site';
+---
+
+<Base
+  title={`About ${site.brand} | ${site.legalName}`}
+  description="Shouyou Packaging, trading brand of Guangzhou Shouyou Technology Co., Ltd. — factory-direct manufacturer of air-column protective packaging in Guangzhou."
+>
+  <div class="page-hero on-dark">
+    <div class="col-rhythm" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">About us</span>
+      <h1>The factory behind the packaging.</h1>
+      <p>
+        {site.brand} ({site.legalName}) manufactures air-column and inflatable protective packaging
+        in {site.city}, {site.country}, for international B2B buyers.
+      </p>
+    </div>
+  </div>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'About Us', href: '/about/' }]} />
+
+  <section class="section" style="padding-top:1rem">
+    <div class="wrap two-col">
+      <div>
+        <SectionHead title="Who we are" />
+        <p>
+          <b>{site.brand}</b> is the trading brand of <b>{site.legalName}</b>
+          {!site.legalNameConfirmed && <Tbd label="legal-name spelling to be verified" />}, a
+          manufacturer of air-column and inflatable protective packaging based in {site.city},
+          {site.country}.
+        </p>
+        <p>
+          We make the packaging that keeps fragile goods intact through parcel networks and export
+          shipping: air column bags, air cushion film, void fill air bags, bubble film, edge
+          protection, and the machines that inflate them at your packing station.
+        </p>
+        <p>
+          The business is factory-direct and export-oriented: custom sizing from your product
+          dimensions, OEM printing, samples before bulk orders, and direct communication with the
+          factory sales team by email and WhatsApp.
+        </p>
+      </div>
+      <div>
+        <SectionHead title="Company facts" />
+        <table class="spec-table stack">
+          <caption class="visually-hidden">Company information</caption>
+          <tbody>
+            <tr><th scope="row">Legal name</th><td>{site.legalName} {!site.legalNameConfirmed && <Tbd label="spelling to verify" />}</td></tr>
+            <tr><th scope="row">Trading brand</th><td>{site.brand}</td></tr>
+            <tr><th scope="row">Location</th><td>{site.city}, {site.country}</td></tr>
+            <tr><th scope="row">Registered address</th><td>{site.address ?? <Tbd />}</td></tr>
+            <tr><th scope="row">Founded</th><td>{site.foundedYear ?? <Tbd />}</td></tr>
+            <tr><th scope="row">Business license no.</th><td><Tbd /></td></tr>
+          </tbody>
+        </table>
+        <p class="form-note" style="margin-top:0.75rem">
+          Amber items are published only after verification — see our
+          <a href="/manufacturing/">honesty policy on the Manufacturing page</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cloud">
+    <div class="wrap">
+      <SectionHead title="How we work with export buyers" />
+      <div class="card-grid">
+        <div class="industry-card">
+          <h3>Spec-first quoting</h3>
+          <p>
+            Quotes are built from your product's dimensions and weight, not from a generic price
+            list. You get a specification you can compare, not just a number.
+          </p>
+        </div>
+        <div class="industry-card">
+          <h3>Samples before bulk</h3>
+          <p>
+            Every custom design can be sampled and tested on your real product before you commit to
+            a production run.
+          </p>
+        </div>
+        <div class="industry-card">
+          <h3>Direct factory communication</h3>
+          <p>
+            You correspond with the factory's own sales team — by email or WhatsApp — from first
+            inquiry through shipping documents.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <QuoteBand
+    title="Talk to the factory."
+    text="Ask for a specification, a sample, or production photos — whichever proves the most to you."
+    secondaryLabel="Contact sales"
+  />
+</Base>

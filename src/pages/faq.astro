@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import SectionHead from '@components/SectionHead.astro';
+import FaqList from '@components/FaqList.astro';
+import QuoteBand from '@components/QuoteBand.astro';
+
+const faqs = await getCollection('faqs');
+const groups = [
+  { key: 'products', title: 'Products & materials' },
+  { key: 'ordering', title: 'Ordering & samples' },
+  { key: 'customization', title: 'Customization' },
+  { key: 'shipping', title: 'Shipping & payment' },
+] as const;
+
+const byGroup = (key: string) =>
+  faqs
+    .filter((f) => f.data.group === key)
+    .sort((a, b) => a.data.order - b.data.order)
+    .map((f) => f.data);
+
+/**
+ * FAQPage structured data — confirmed answers only. Unconfirmed drafts are
+ * visible on the page (with chips) but never asserted as facts to crawlers.
+ */
+const confirmed = faqs.filter((f) => f.data.confirmed);
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: confirmed.map((f) => ({
+    '@type': 'Question',
+    name: f.data.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.data.answer },
+  })),
+};
+---
+
+<Base
+  title="Frequently Asked Questions"
+  description="Answers to common buying questions about air-column and inflatable packaging: products and materials, ordering and samples, customization, shipping and payment."
+  jsonLd={faqSchema}
+>
+  <div class="page-hero on-dark">
+    <div class="col-rhythm" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">FAQ</span>
+      <h1>Frequently asked questions.</h1>
+      <p>
+        Grouped by buying stage. Answers marked amber are drafts pending factory confirmation —
+        ask in your quote request and we confirm them directly.
+      </p>
+    </div>
+  </div>
+  <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ', href: '/faq/' }]} />
+
+  <section class="section" style="padding-top:1rem">
+    <div class="wrap" style="max-width:52rem">
+      {
+        groups.map((group) => (
+          <>
+            <h2 class="faq-group-title">{group.title}</h2>
+            <FaqList faqs={byGroup(group.key)} />
+          </>
+        ))
+      }
+      <SectionHead title="Didn't find your answer?" center>
+        <p style="margin-top:0.5rem">
+          Ask it in a quote request or on the <a href="/contact/">contact page</a> — questions about
+          your specific product get better answers than any FAQ.
+        </p>
+      </SectionHead>
+    </div>
+  </section>
+
+  <QuoteBand />
+</Base>

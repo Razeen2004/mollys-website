@@ -1,0 +1,90 @@
+[
+  {
+    "id": "electronics",
+    "name": "Electronics",
+    "icon": "chip",
+    "risk": "Devices fail from shock and board flex long before the casing shows damage — and returns cost more than the packaging ever will.",
+    "recommendation": "Air column bags sized to the device, with cushion film for accessories and carton void.",
+    "productLinks": [
+      { "label": "Air Column Bags", "href": "/products/air-column-bags/" },
+      { "label": "Air Cushion Film", "href": "/products/air-cushion-film/" }
+    ]
+  },
+  {
+    "id": "bottles",
+    "name": "Wine & Bottles",
+    "icon": "bottle",
+    "risk": "Glass breaks at the first hard impact point — usually a corner drop in a parcel network — and one broken bottle ruins the whole carton.",
+    "recommendation": "Bottle air column bags, single or multi-bottle, sized to the bottle.",
+    "productLinks": [
+      { "label": "Bottle & Wine Bags", "href": "/products/air-column-bags/bottle-protection/" },
+      { "label": "Air Column Bags", "href": "/products/air-column-bags/" }
+    ]
+  },
+  {
+    "id": "cosmetics",
+    "name": "Cosmetics",
+    "icon": "jar",
+    "risk": "Glass jars, pumps, and sets arrive scuffed or leaking when they shift inside the box — a returns and review problem, not just a breakage one.",
+    "recommendation": "Air column wraps for jars and bottles; bubble film for sets and irregular shapes.",
+    "productLinks": [
+      { "label": "Air Column Bags", "href": "/products/air-column-bags/" },
+      { "label": "Air Bubble Film", "href": "/products/air-bubble-film/" }
+    ]
+  },
+  {
+    "id": "ecommerce",
+    "name": "E-commerce & 3PL",
+    "icon": "cart",
+    "risk": "At parcel volume, packing speed is the constraint — protection that slows the line does not survive contact with the peak season.",
+    "recommendation": "Void fill air bags and cushion film produced on demand by a station machine.",
+    "productLinks": [
+      { "label": "Void Fill Air Bags", "href": "/products/void-fill-air-bags/" },
+      { "label": "Air Cushion Machines", "href": "/products/air-cushion-machines/" }
+    ]
+  },
+  {
+    "id": "glassware",
+    "name": "Ceramics & Glassware",
+    "icon": "plate",
+    "risk": "Tableware, decor, and tiles fail from edge chips and face-to-face contact when items shift inside the carton.",
+    "recommendation": "Air column wraps per item plus bubble film separating layers.",
+    "productLinks": [
+      { "label": "Air Column Bags", "href": "/products/air-column-bags/" },
+      { "label": "Air Bubble Film", "href": "/products/air-bubble-film/" }
+    ]
+  },
+  {
+    "id": "automotive",
+    "name": "Automotive Parts",
+    "icon": "gear",
+    "risk": "Lamps, trim, and finished components are scrap if scratched or cracked — and heavy foam packaging inflates freight cost on every shipment.",
+    "recommendation": "Air column bags shaped to the part; edge guards for panels and housings.",
+    "productLinks": [
+      { "label": "Air Column Bags", "href": "/products/air-column-bags/" },
+      { "label": "Edge & Corner Protection", "href": "/products/edge-corner-protection/" }
+    ]
+  },
+  {
+    "id": "appliances",
+    "name": "Appliances & Panels",
+    "icon": "fridge",
+    "risk": "Corners and edges take the hits in handling — one dented corner turns an A-grade appliance into a discount sale.",
+    "recommendation": "Inflatable edge and corner guards, combined with column wrap where needed.",
+    "productLinks": [
+      { "label": "Edge & Corner Protection", "href": "/products/edge-corner-protection/" },
+      { "label": "Air Column Bags", "href": "/products/air-column-bags/" }
+    ]
+  },
+  {
+    "id": "fragile",
+    "name": "Other Fragile Goods",
+    "icon": "box",
+    "risk": "If it breaks, leaks, scratches, or dents in transit, it needs engineered protection — not whatever fill is nearest the packing bench.",
+    "recommendation": "Send your product's dimensions and weight — we design the packaging around it.",
+    "productLinks": [
+      { "label": "Custom Packaging", "href": "/custom-packaging/" },
+      { "label": "All Products", "href": "/products/" }
+    ]
+  }
+]

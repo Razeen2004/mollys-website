@@ -1,0 +1,17 @@
+---
+import { whatsappLink } from '@data/site';
+
+/** Mobile-only sticky conversion bar. WhatsApp slot activates once the number exists. */
+const wa = whatsappLink('Hello, I would like a quote for protective packaging.');
+---
+
+<div class="sticky-bar" aria-label="Quick actions">
+  {
+    wa ? (
+      <a href={wa} rel="noopener">WhatsApp</a>
+    ) : (
+      <a href="/contact/">Contact</a>
+    )
+  }
+  <a class="quote" href="/request-quote/">Request a Quote</a>
+</div>

@@ -1,0 +1,193 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import SectionHead from '@components/SectionHead.astro';
+import ProductArt from '@components/ProductArt.astro';
+import SpecTable from '@components/SpecTable.astro';
+import FaqList from '@components/FaqList.astro';
+import QuoteBand from '@components/QuoteBand.astro';
+
+export async function getStaticPaths() {
+  const categories = await getCollection('categories');
+  return categories.map((category) => ({
+    params: { category: category.id },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: CollectionEntry<'categories'>;
+}
+const { category } = Astro.props;
+const { Content } = await render(category);
+const data = category.data;
+
+const allCategories = await getCollection('categories');
+const related = allCategories.filter((c) => data.related.includes(c.id));
+const products = (await getCollection('products')).filter(
+  (p) => p.data.category.id === category.id
+);
+---
+
+<Base title={data.seo.title} description={data.seo.description}>
+  <div class="page-hero on-dark">
+    <div class="col-rhythm" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">Product category</span>
+      <h1>{data.name}</h1>
+      <p>{data.shortDescription}</p>
+    </div>
+  </div>
+  <Breadcrumbs
+    crumbs={[
+      { label: 'Home', href: '/' },
+      { label: 'Products', href: '/products/' },
+      { label: data.name, href: `/products/${category.id}/` },
+    ]}
+  />
+
+  <section class="section" style="padding-top:1rem">
+    <div class="wrap two-col">
+      <div>
+        <Content />
+        {
+          data.formats.length > 0 && (
+            <>
+              <h2 style="font-size:1.25rem">Available formats</h2>
+              <ul class="pills">
+                {data.formats.map((f) => (
+                  <li>{f}</li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+        <div class="cta-row" style="margin-top:1.5rem">
+          <a class="btn btn-primary" href={`/request-quote/?product=${encodeURIComponent(data.name)}`}>
+            Request a Quote
+          </a>
+          <a class="btn btn-secondary" href={`/request-quote/?product=${encodeURIComponent(data.name)}`}>
+            Request a Sample
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="card-img" style="border-radius:var(--radius-lg);min-height:240px;position:relative">
+          <span class="ph-tag">photo placeholder — straight-on product shot</span>
+          <ProductArt art={data.art} size={220} />
+        </div>
+        {
+          data.advantages.length > 0 && (
+            <>
+              <h2 style="font-size:1.25rem;margin-top:1.5rem">Why buyers choose it</h2>
+              <ul class="check-list">
+                {data.advantages.map((a) => (
+                  <li>{a}</li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    data.specs.length > 0 && (
+      <section class="section cloud">
+        <div class="wrap">
+          <SectionHead title="Specifications">
+            <p>
+              Amber items are pending factory confirmation — ask in your quote request and we
+              include them in the quotation.
+            </p>
+          </SectionHead>
+          <SpecTable caption={`${data.name} — specification overview`} rows={data.specs} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    data.applications.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <SectionHead title="Typical applications" />
+          <ul class="pills" style="font-size:1rem">
+            {data.applications.map((a) => (
+              <li>{a}</li>
+            ))}
+          </ul>
+          <p>
+            Shipping something else? <a href="/custom-packaging/">Send dimensions</a> — the product
+            is manufactured to order either way.
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    products.length > 0 && (
+      <section class="section cloud">
+        <div class="wrap">
+          <SectionHead title={`${data.name} — product pages`} />
+          <div class="card-grid">
+            {products.map((p) => (
+              <a class="card" href={`/products/${category.id}/${p.id}/`}>
+                <div class="card-img">
+                  <span class="ph-tag">photo placeholder</span>
+                  <ProductArt art={data.art} />
+                </div>
+                <div class="card-body">
+                  <h3>{p.data.name}</h3>
+                  <p>{p.data.shortDescription}</p>
+                  <span class="link-arrow">View product</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    data.faqs.length > 0 && (
+      <section class="section">
+        <div class="wrap" style="max-width:52rem">
+          <SectionHead title="Common questions" />
+          <FaqList faqs={data.faqs} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    related.length > 0 && (
+      <section class="section cloud">
+        <div class="wrap">
+          <SectionHead title="Often combined with" />
+          <div class="card-grid">
+            {related.map((r) => (
+              <a class="card" href={`/products/${r.id}/`}>
+                <div class="card-img">
+                  <ProductArt art={r.data.art} />
+                </div>
+                <div class="card-body">
+                  <h3>{r.data.name}</h3>
+                  <p>{r.data.shortDescription}</p>
+                  <span class="link-arrow">View category</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <QuoteBand product={data.name} />
+</Base>

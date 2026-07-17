@@ -1,0 +1,248 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '@layouts/Base.astro';
+import ColumnDiagram from '@components/ColumnDiagram.astro';
+import SectionHead from '@components/SectionHead.astro';
+import ProductArt from '@components/ProductArt.astro';
+import Icon from '@components/Icon.astro';
+import Tbd from '@components/Tbd.astro';
+import QuoteForm from '@components/QuoteForm.astro';
+import { site } from '@data/site';
+
+const categories = (await getCollection('categories')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const industries = await getCollection('industries');
+
+const routerTiles = [
+  {
+    icon: 'bottle',
+    title: 'Bottles & glass',
+    sub: 'wine, spirits, jars, ceramics',
+    rec: 'Recommended: Air Column Bags',
+    why: 'Column wraps sized to your bottle absorb impact from every side. Multi-bottle and carton-insert designs available.',
+  },
+  {
+    icon: 'chip',
+    title: 'Electronics',
+    sub: 'devices, parts, accessories',
+    rec: 'Recommended: Air Column Bags · Air Cushion Film',
+    why: 'Columns for the device itself; cushion film for accessories and carton void — matched to your carton size.',
+  },
+  {
+    icon: 'box',
+    title: 'E-commerce parcels',
+    sub: 'daily shipping, 3PL',
+    rec: 'Recommended: Void Fill Air Bags · Bubble Film',
+    why: 'Fast-fill pillows stop products moving inside parcels; bubble film wraps individual items at the packing station.',
+  },
+  {
+    icon: 'corner',
+    title: 'Panels & furniture',
+    sub: 'edges, corners, appliances',
+    rec: 'Recommended: Edge & Corner Protection',
+    why: 'Inflatable guards protect the impact points of panels, appliances, and furniture — combined with column wraps where needed.',
+  },
+] as const;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.legalName,
+  alternateName: site.brand,
+  description: 'Manufacturer of air column bags and inflatable protective packaging.',
+  url: Astro.site?.href,
+  logo: new URL('/icon-512.png', Astro.site).href,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.city,
+    addressCountry: 'CN',
+  },
+};
+---
+
+<Base
+  title="Air Column Bags & Inflatable Protective Packaging Manufacturer"
+  description="Factory-direct manufacturer of air column bags, cushion film, void fill bags, and inflatable protective packaging — custom-sized and sampled before bulk orders."
+  jsonLd={organizationSchema}
+>
+  <!-- Hero -->
+  <section class="hero-dark on-dark">
+    <div class="col-rhythm" aria-hidden="true"></div>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Air-column packaging manufacturer · {site.city}, {site.country}</span>
+        <h1>Fragile goods arrive intact. That's the whole job.</h1>
+        <p class="lead">
+          We manufacture air column bags, cushion films, and inflatable protective packaging for
+          exporters, e-commerce sellers, and fulfillment operations — custom-sized to your product
+          and sampled before you commit to bulk.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/request-quote/">Request a Quote</a>
+          <a class="btn btn-ghost" href="/products/">Explore Products</a>
+        </div>
+        <p class="hero-facts">
+          <span><b>Custom sizes</b> from your dimensions</span>
+          <span><b>Samples</b> before bulk orders</span>
+          <span><b>OEM printing</b> available</span>
+          <span><b>Machines + film</b> supplied together</span>
+        </p>
+      </div>
+      <ColumnDiagram />
+    </div>
+  </section>
+
+  <!-- Trust band -->
+  <section class="trust-band" aria-label="Why buyers work with us">
+    <div class="wrap">
+      <div class="item"><b>Custom manufacturing</b><span>Sizes, column counts, and printing made to order</span></div>
+      <div class="item"><b>Sample before bulk</b><span>Test protection on your real product first</span></div>
+      <div class="item"><b>Export experience</b><span>Documentation and packing for international buyers</span></div>
+      <div class="item"><b>Direct communication</b><span>WhatsApp and email answered by the factory team</span></div>
+    </div>
+  </section>
+
+  <!-- Router -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead eyebrow="Packaging guide" title="What are you shipping?" center>
+        <p>Pick your product type for an instant recommendation — or send dimensions for an engineered answer.</p>
+      </SectionHead>
+      <div class="router-grid">
+        {
+          routerTiles.map((tile) => (
+            <button class="route-btn" type="button" aria-pressed="false" data-rec={tile.rec} data-why={tile.why}>
+              <span class="ic" style="color:var(--teal-600)">
+                <Icon name={tile.icon} />
+              </span>
+              <b>{tile.title}</b>
+              <span>{tile.sub}</span>
+            </button>
+          ))
+        }
+      </div>
+      <div class="router-answer" id="router-answer" aria-live="polite">
+        <div><b id="router-title"></b><p id="router-text"></p></div>
+        <a class="btn btn-primary" href="/request-quote/">Get exact spec &amp; price</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product categories -->
+  <section class="section cloud" id="products">
+    <div class="wrap">
+      <SectionHead eyebrow="Product range" title="Six product lines. One goal: zero breakage.">
+        <p>Every product is manufactured to order — tell us what you ship and we recommend the specification.</p>
+      </SectionHead>
+      <div class="card-grid">
+        {
+          categories.map((c) => (
+            <a class="card" href={`/products/${c.id}/`}>
+              <div class="card-img">
+                <span class="ph-tag">photo placeholder</span>
+                <ProductArt art={c.data.art} />
+              </div>
+              <div class="card-body">
+                <h3>{c.data.name}</h3>
+                <p>{c.data.shortDescription}</p>
+                <span class="link-arrow">View category</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Custom process -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead eyebrow="How custom packaging works" title="From your dimensions to delivered cartons." />
+      <ol class="steps six">
+        <li><span class="num">01</span><b>Send dimensions</b><p>Product size, weight, quantity, destination.</p></li>
+        <li><span class="num">02</span><b>Recommendation</b><p>We propose packaging type and specification.</p></li>
+        <li><span class="num">03</span><b>Sample</b><p>Test fit and protection on your real product.</p></li>
+        <li><span class="num">04</span><b>Approval</b><p>Confirm spec, printing, and order terms.</p></li>
+        <li><span class="num">05</span><b>Production</b><p>Bulk manufacturing with quality checks.</p></li>
+        <li><span class="num">06</span><b>Shipping</b><p>Export packing and documents to your forwarder.</p></li>
+      </ol>
+      <p style="margin-top:1.5rem">
+        Typical lead times: <Tbd label="to be confirmed by the factory" /> —
+        <a href="/custom-packaging/">see the full custom process</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Industries -->
+  <section class="section cloud">
+    <div class="wrap">
+      <SectionHead eyebrow="Industries" title="Built around what you ship.">
+        <p>Protection engineered for the products that break, leak, scratch, or dent in transit.</p>
+      </SectionHead>
+      <div class="industry-grid">
+        {
+          industries.map((ind) => (
+            <div class="industry-card">
+              <span style="color:var(--teal-600)">
+                <Icon name={ind.data.icon} />
+              </span>
+              <h3>{ind.data.name}</h3>
+              <p>{ind.data.recommendation}</p>
+              <a href={`/industries/#${ind.data.id}`}>How we protect them</a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Manufacturing teaser -->
+  <section class="section">
+    <div class="wrap two-col">
+      <div class="photo-ph" style="min-height:280px">
+        <b>Photo placeholder</b>
+        <span>Required shot: wide, well-lit view of the production floor (sealing line or inflation testing)</span>
+      </div>
+      <div>
+        <SectionHead eyebrow="Manufacturing &amp; quality" title="A factory you can question." />
+        <p>
+          We publish how the packaging is made and tested — and only claim what we can show. Ask for
+          production photos, material specifications, or a sample of any product.
+        </p>
+        <ul class="check-list">
+          <li>Inflation and seal-integrity checks during production <Tbd label="process details to confirm" /></li>
+          <li>Material specification provided with every quotation</li>
+          <li>Custom sizing from your product dimensions</li>
+          <li>OEM printing and branded packaging</li>
+        </ul>
+        <a class="btn btn-secondary" href="/manufacturing/">See manufacturing &amp; QC</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote section -->
+  <section class="quote-band on-dark" id="quote">
+    <div class="wrap">
+      <div>
+        <SectionHead eyebrow="Request a quote" title="Send your product dimensions. Get a specification and price." as="h2" />
+        <p>The more you tell us, the faster and more accurate the quote:</p>
+        <ul class="check-list" style="color:#dbe6f2">
+          <li>Product size, weight, and a photo</li>
+          <li>Estimated quantity and destination country</li>
+          <li>Sample needs and printing requirements</li>
+        </ul>
+        <div class="msg-example">
+          <b>A good first message looks like this:</b>
+          <p style="margin:0.5rem 0 0">
+            "We ship olive-oil bottles, 750 ml, about 3,000 per month to Germany. Bottle size
+            30 × 8 × 8 cm, 1.2 kg. Please recommend packaging and send a price."
+          </p>
+        </div>
+      </div>
+      <QuoteForm compact />
+    </div>
+  </section>
+
+  <script src="../scripts/router.ts"></script>
+</Base>
