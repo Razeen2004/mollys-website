@@ -31,4 +31,11 @@ export default defineConfig({
     // (no 'unsafe-inline').
     inlineStylesheets: 'never',
   },
+  vite: {
+    build: {
+      // Never inline scripts/assets: inline <script> would violate the
+      // strict CSP (script-src 'self', no 'unsafe-inline') in _headers.
+      assetsInlineLimit: 0,
+    },
+  },
 });

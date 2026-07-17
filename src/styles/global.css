@@ -8,6 +8,15 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  /* Turnstile injects body-level challenge overlays that can expand the
+     mobile layout viewport by a few px. `clip` (not `hidden`) blocks all
+     horizontal overflow without creating a scroll container, so
+     position: sticky (header) keeps working. */
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -494,6 +503,9 @@ a:hover {
   inset: 0;
   z-index: 80;
   visibility: hidden;
+  /* The panel waits off-canvas at translateX(100%); without clipping it
+     widens the page's scrollable overflow on some engines. */
+  overflow: hidden;
 }
 
 .drawer.open {

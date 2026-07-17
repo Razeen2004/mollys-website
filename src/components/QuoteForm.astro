@@ -164,6 +164,10 @@ const id = (name: string) => `${idPrefix}-${name}`;
   .turnstile-slot {
     margin-block: var(--sp-4);
     min-height: 65px; /* reserve the widget's space — no layout shift */
+    max-width: 100%;
+    /* Turnstile's shadow DOM can contain viewport-width elements that expand
+       the mobile layout viewport; clipping at the 300px host prevents it. */
+    overflow: hidden;
   }
 </style>
 
