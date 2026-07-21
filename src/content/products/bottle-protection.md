@@ -43,11 +43,11 @@ advantages:
   - Ships flat; inflate at the packing station in seconds
 specs:
   - label: Film material
-    value: '[TO CONFIRM — e.g. PA + PE composite and ratio]'
-    confirmed: false
+    value: PE + PA composite film (70% PE, 30% PA)
+    confirmed: true
   - label: Film thickness
-    value: '[TO CONFIRM]'
-    confirmed: false
+    value: 50–100 micron, matched to bottle weight
+    confirmed: true
   - label: Column count options
     value: '[TO CONFIRM]'
     confirmed: false
@@ -67,12 +67,12 @@ moq:
   confirmed: false
 sampleAvailability:
   label: Samples
-  value: Available before bulk orders — send your bottle dimensions
+  value: Free samples in about 5 days — you cover the shipping cost
   confirmed: true
 leadTime:
   label: Production lead time
-  value: '[TO CONFIRM]'
-  confirmed: false
+  value: 7–15 days from order confirmation
+  confirmed: true
 faqs:
   - question: What information do you need to quote bottle packaging?
     answer: 'Three measurements and two facts: bottle height, diameter, and weight; your estimated monthly quantity; and the destination country. A photo of the bottle helps us recommend faster.'

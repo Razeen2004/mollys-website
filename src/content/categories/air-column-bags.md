@@ -19,11 +19,17 @@ advantages:
   - One column can be punctured without deflating the rest — chambers are independent
 specs:
   - label: Film material
-    value: '[TO CONFIRM — e.g. PA + PE composite film and composition ratio]'
-    confirmed: false
+    value: PE + PA composite film (70% PE, 30% PA)
+    confirmed: true
   - label: Film thickness options
-    value: '[TO CONFIRM — available micron range]'
-    confirmed: false
+    value: 50–100 micron
+    confirmed: true
+  - label: Roll widths (uncut rolls)
+    value: 20–140 cm (5 cm steps)
+    confirmed: true
+  - label: Roll lengths
+    value: 50 m standard; 300 m on request
+    confirmed: true
   - label: Column diameter
     value: '[TO CONFIRM — available column widths]'
     confirmed: false

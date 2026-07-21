@@ -1,12 +1,13 @@
-# Shouyou Packaging — Production Website
+# Shuoyou Packaging — Production Website
 
-Production website for **Shouyou Packaging** (trading brand of Guangzhou Shouyou
-Technology Co., Ltd.), a factory-direct manufacturer of air-column and inflatable
-protective packaging. Built with Astro + TypeScript, deployed via GitHub → Cloudflare
-Pages, with one Pages Function powering the quote-request form.
+Production website for **Shuoyou Packaging** (trading brand of Guangzhou Shuoyou
+Technology Co., Ltd. / 广州硕优科技有限公司), a factory-direct manufacturer of air-column
+and inflatable protective packaging. Built with Astro + TypeScript, deployed via
+GitHub → Cloudflare Pages, with one Pages Function powering the quote-request form.
 
-> ⚠️ **Before launch:** resolve the 🔴 items in [docs/05-content-gaps.md](docs/05-content-gaps.md) —
-> starting with the legal-name spelling (Shouyou vs Shuoyou) and the domain.
+> ✅ **Name resolved 2026-07-20:** the business license confirms "Shuoyou" (the project
+> brief's "Shouyou" was a typo). Logo, content, and domain (`gzshuoyou.com`) are updated.
+> Remaining pre-launch items: [docs/05-content-gaps.md](docs/05-content-gaps.md).
 
 ## Quick start
 

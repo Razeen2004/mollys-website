@@ -1,46 +1,52 @@
 # 05 — Content-Gap Report & Information Needed from Molly
 
-Every unverified fact on the site renders as an amber **"to confirm"** chip. To enumerate
-them: search content files for `[TO CONFIRM` and components/pages for `<Tbd`. Replacing a
-gap = edit the file listed, flip `confirmed: true` or fill the `null` field — nothing else
-changes.
+**Updated 2026-07-20** after Molly returned the questionnaire
+(`molly-website/Shouyou-Website-Questionnaire-for-Molly.docx`). Resolved items moved to
+the bottom. Unverified facts still render as amber **"to confirm"** chips — search
+content for `[TO CONFIRM` and pages for `<Tbd`.
 
-## 🔴 Blocking — the site cannot launch without these
+## 🔴 Blocking — needed before launch
 
 | # | Item | Where it lands |
 |---|---|---|
-| 1 | **Legal-name spelling: "Shouyou" vs "Shuoyou"** — check the business license (EN + CN). The brief says Shouyou; the original mockup consistently said Shuoyou. Affects logo wordmark, every page, domain choice, invoices. | `src/data/site.ts` → `legalNameConfirmed`, logo regeneration if wrong |
-| 2 | **Domain name** — canonicals, sitemap, robots, OG URLs all derive from it. | `SITE_URL` env var |
-| 3 | **Sales email on the company domain** | `src/data/site.ts` → `salesEmail`, `SALES_EMAIL` env var |
-| 4 | **WhatsApp number** (with country code) — header, footer, sticky bar, quote sidebar, contact page all activate automatically. | `src/data/site.ts` → `whatsappNumber` |
-| 5 | **Turnstile keys + Resend account** on the confirmed domain (15-minute setup, see docs/06). | env vars |
+| 1 | **Turnstile keys + Resend account** on `gzshuoyou.com` (~15-minute setup, docs/06) and DNS access to point the domain at Cloudflare Pages. | env vars |
+| 2 | **Confirm `quotes@gzshuoyou.com`** (or another sender address) may be created for form delivery. | `QUOTES_FROM_EMAIL` |
 
 ## 🟠 High impact — launch possible, credibility suffers
 
-| # | Item | Where it lands |
+| # | Item | Notes |
 |---|---|---|
-| 6 | **Product photography** — the single highest-impact missing asset. Exact shot lists are printed inside every photo placeholder on the site (product: inserted/flat/valve/carton; factory: sealing, inflation test, QC, warehouse). | `src/content/products/*.md` gallery + page placeholders |
-| 7 | Registered + factory address | `site.ts` → `address` |
-| 8 | Sales contact name & title — confirm "Molly" | About/Contact copy |
-| 9 | Per-product specs: film material/composition, thickness options, column diameters, valve types, roll dimensions, machine models/speeds/voltage/warranty | `src/content/categories/*.md`, `products/*.md` spec rows |
-| 10 | MOQ per product and lead times | same files, `moq`/`leadTime` |
-| 11 | Sample policy (cost, shipping, timeline) | `sampleAvailability` rows + FAQ `samples` |
-| 12 | Payment methods/terms and supported incoterms | FAQ `payment`, `shipping-terms` |
-| 13 | Committed response time (e.g. "within 12 hours") — a trust lever | `site.ts` → `responseTime` |
+| 3 | **Product & factory photography** — still the highest-impact gap; no photo checkboxes were ticked. Shot lists are printed inside every placeholder frame on the site. | product: inserted/flat/valve/carton; factory: sealing, inflation test, QC, warehouse |
+| 4 | **MOQ per product** — answered "later". | spec rows + FAQ `moq` |
+| 5 | **Specs for the other five product lines** (cushion film, void fill, bubble film, edge protection, machines) — all "later". | `src/content/categories/*.md` |
+| 6 | **Packing details** (pcs/carton, carton size, weight) — "later". | product `packagingShipping` |
+| 7 | **Payment-terms clarification** — Molly wrote "100% payment before production". Published as stated (framed with the free-sample-first process), but worth confirming no deposit option exists for large orders. | FAQ `payment` |
 
-## 🟡 Adds proof — publish when verified, never before
+## 🟡 Adds proof — publish when verified
 
-14. Founding year (`site.ts` → `foundedYear`) · 15. Factory size, lines, staff, capacity ·
-16. Export markets actually served · 17. Certifications **with certificate scans** ·
-18. Chinese company name + characters (unlocks the 守 "protect" brand story) ·
-19. Business/export license numbers · 20. Drop-test or protection-test data ·
-21. Office hours · 22. Legal review of privacy policy & terms + effective dates ·
-23. Spec-sheet PDFs per product (template possible once #9 lands).
+8. Certifications with scans (none provided) · 9. Business/export license numbers ·
+10. Factory size, lines, staff, capacity · 11. Drop-test data · 12. Legal review of
+privacy policy & terms + effective dates · 13. Column diameter options and valve type
+(air column bags) · 14. Film made in-house vs converted ("later" — affects Manufacturing
+page wording) · 15. Most-important-market ranking (left empty — decides the first
+additional language) · 16. Spec-sheet PDFs once specs land.
 
-## Questions for Molly (beyond fill-in facts)
+## Open build decision
 
-- Which markets matter most (affects future locale order: ES? DE? AR?)
-- Are air-column **rolls** ordered often enough to deserve their own product page?
-- Does the factory make the film in-house or convert purchased film? (Manufacturing page wording)
-- Which existing customers, if any, may be named or quoted? (None are used today.)
-- Should machine sales target the same buyers or a separate audience? (Affects nav priority.)
+- **Rolls page:** Molly confirmed uncut air-column rolls are commonly bought → a
+  dedicated `/products/air-column-bags/rolls/` product page is worth adding (roll specs
+  are already published on the category page). Build when column/valve specs (#13)
+  arrive so the page is more than the four confirmed rows.
+
+## ✅ Resolved 2026-07-20 (questionnaire)
+
+Legal name **"Shuoyou"** verified — license: Guangzhou Shuoyou Technology Co., Ltd. /
+广州硕优科技有限公司 (logo regenerated, site renamed) · domain `gzshuoyou.com` · sales
+email `mollyxu@gzshuoyou.com` · WhatsApp +86 181 3873 5008 · contact: Molly, Export
+Sales Manager · registered address (Guangzhou) + factory (Huizhou) · founded 2012 ·
+office hours Mon–Sun 8:30–22:00 CST · response time "within 12 hours" · lead time 7–15
+days · samples free, buyer pays shipping, ~5 days · payment methods (T/T, Western Union,
+PayPal, Pix, Alipay; 100% before production) · incoterms EXW/FOB/CIF/DAP/DDP/DDU ·
+export markets Australia, Brazil, France, New Zealand · air-column film spec (PE+PA
+70/30, 50–100 µm, roll widths 20–140 cm, lengths 50/300 m) · machine buyers = same
+customers · rolls commonly bought.

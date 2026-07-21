@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
 
-const logoSvg = readFileSync(new URL('../public/brand/shouyou-logo-horizontal-dark.svg', import.meta.url), 'utf8');
+const logoSvg = readFileSync(new URL('../public/brand/shuoyou-logo-horizontal-dark.svg', import.meta.url), 'utf8');
 
 // Strip the XML declaration and embed the logo, scaled and centered.
 const logoInner = logoSvg.replace(/<\?xml[^>]*\?>/, '');

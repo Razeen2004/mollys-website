@@ -52,6 +52,12 @@ From the mockup, consistently presented; adopted as the six categories:
 - **No proof assets:** no photography (the single highest-impact gap), no certifications, no factory size/capacity/staff, no founding year, no export-country list, no customers/testimonials, no test data.
 - **No Chinese company name / characters** (blocks the 守 "protect" naming story).
 
+> **RESOLUTION (2026-07-20):** the company's returned questionnaire confirms the business
+> license reads **"Guangzhou Shuoyou Technology Co., Ltd." (广州硕优科技有限公司)** — the
+> original mockup's spelling was correct and the project brief's "Shouyou" was the error.
+> The site, logo, and docs now use **Shuoyou**; sections below preserve the original
+> audit wording as history.
+
 ## 5. Contradictions & unreliable items
 
 | Item | Details | Handling |

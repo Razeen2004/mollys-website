@@ -44,8 +44,8 @@ itself is being withdrawn. FAQs work the same way (`"confirmed": true` in
 `src/data/site.ts` — replace `null` with the real value, keeping the quotes:
 
 ```ts
-salesEmail: 'sales@shouyoupackaging.com',
-whatsappNumber: '+8613800000000',
+salesEmail: 'mollyxu@gzshuoyou.com',
+whatsappNumber: '+8618138735008',
 address: '…full registered address…',
 responseTime: 'within 12 hours',
 ```

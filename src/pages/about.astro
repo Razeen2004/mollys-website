@@ -9,7 +9,7 @@ import { site } from '@data/site';
 
 <Base
   title={`About ${site.brand} | ${site.legalName}`}
-  description="Shouyou Packaging, trading brand of Guangzhou Shouyou Technology Co., Ltd. — factory-direct manufacturer of air-column protective packaging in Guangzhou."
+  description="Shuoyou Packaging, trading brand of Guangzhou Shuoyou Technology Co., Ltd. — factory-direct manufacturer of air-column protective packaging in Guangzhou."
 >
   <div class="page-hero on-dark">
     <div class="col-rhythm" aria-hidden="true"></div>
@@ -50,11 +50,12 @@ import { site } from '@data/site';
         <table class="spec-table stack">
           <caption class="visually-hidden">Company information</caption>
           <tbody>
-            <tr><th scope="row">Legal name</th><td>{site.legalName} {!site.legalNameConfirmed && <Tbd label="spelling to verify" />}</td></tr>
+            <tr><th scope="row">Legal name</th><td>{site.legalName} ({site.legalNameZh})</td></tr>
             <tr><th scope="row">Trading brand</th><td>{site.brand}</td></tr>
-            <tr><th scope="row">Location</th><td>{site.city}, {site.country}</td></tr>
-            <tr><th scope="row">Registered address</th><td>{site.address ?? <Tbd />}</td></tr>
+            <tr><th scope="row">Registered office</th><td>{site.address ?? <Tbd />}</td></tr>
+            <tr><th scope="row">Factory</th><td>{site.factoryAddress ?? <Tbd />}</td></tr>
             <tr><th scope="row">Founded</th><td>{site.foundedYear ?? <Tbd />}</td></tr>
+            <tr><th scope="row">Export markets served</th><td>{site.exportMarkets.join(', ')}</td></tr>
             <tr><th scope="row">Business license no.</th><td><Tbd /></td></tr>
           </tbody>
         </table>

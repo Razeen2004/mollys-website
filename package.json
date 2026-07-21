@@ -1,6 +1,6 @@
 {
-  "name": "shouyou-packaging-website",
-  "description": "Production website for Shouyou Packaging (Guangzhou Shouyou Technology Co., Ltd.)",
+  "name": "shuoyou-packaging-website",
+  "description": "Production website for Shuoyou Packaging (Guangzhou Shuoyou Technology Co., Ltd.)",
   "version": "1.0.0",
   "private": true,
   "type": "module",

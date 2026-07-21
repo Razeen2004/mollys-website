@@ -9,9 +9,9 @@ The folder contains a complete prior identity ("Engineered Air"). Per the brief 
 Checked against the brief's criteria: works at 16 px (striped-shield silhouette survives — verified in `concepts-preview.html` renders); one-color reproduction (mono black/white files exist, no gradients/opacity); communicates category + protection simultaneously (columns = the product's actual anatomy, shield = the promise); avoids the long legal name in the lockup (trade name "Shouyou Packaging", legal name in footer/contact/legal — exactly what the brief asks). Two runner-up concepts (SY monogram, cushioned cube) were correctly rejected: genre-crowded and weak at small sizes respectively.
 
 **Weakness acknowledged:** shields are a common shape in security branding; the column fill is the distinguishing feature. Acceptable — no packaging competitor found using column-fill shields in the prior evaluation.
-**Risk carried:** the wordmark spells "Shouyou"; if the business license says "Shuoyou", logo text must be regenerated (`assets/generate-logos.js` exists for this). Top blocking item.
+**Risk carried → realized and resolved (2026-07-20):** the license confirmed the spelling is **"Shuoyou"**, so the full logo set was regenerated with the corrected wordmark (same mark, same geometry) into `molly-website/final-logo-shuoyou/`; the site uses those files. The original `final-logo/` set is retained as history only.
 
-**Decision: adopt.** Files copied from `final-logo/` into the site unchanged.
+**Decision: adopt** (with the corrected wordmark).
 
 ## 2. Palette & typography — evaluation
 

@@ -3,11 +3,10 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 /**
- * SITE_URL must be set to the real production domain before launch
- * (see docs/05-content-gaps.md — the domain is an unresolved blocking item).
- * The fallback below is a deliberate placeholder, not a real domain.
+ * Production domain confirmed by the company (2026-07-20): gzshuoyou.com.
+ * SITE_URL env var still wins (e.g. for staging on another host).
  */
-const SITE_URL = process.env.SITE_URL ?? 'https://shouyou-packaging.example.com';
+const SITE_URL = process.env.SITE_URL ?? 'https://www.gzshuoyou.com';
 
 export default defineConfig({
   site: SITE_URL,

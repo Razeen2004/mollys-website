@@ -10,7 +10,7 @@ const wa = whatsappLink('Hello, I have a question about your packaging products.
 
 <Base
   title={`Contact ${site.brand} | ${site.legalName}`}
-  description="Contact the Shouyou Packaging factory sales team — email, WhatsApp, and quote requests for air-column and inflatable protective packaging."
+  description="Contact the Shuoyou Packaging factory sales team — email, WhatsApp, and quote requests for air-column and inflatable protective packaging."
 >
   <div class="page-hero on-dark">
     <div class="col-rhythm" aria-hidden="true"></div>
@@ -33,7 +33,11 @@ const wa = whatsappLink('Hello, I have a question about your packaging products.
           <p>
             {
               site.salesEmail ? (
-                <a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a>
+                <>
+                  <a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a>
+                  <br />
+                  Molly — Export Sales Manager
+                </>
               ) : (
                 <>Sales email <Tbd label="address to confirm" /> — use the quote form meanwhile.</>
               )
@@ -61,7 +65,7 @@ const wa = whatsappLink('Hello, I have a question about your packaging products.
         </div>
         <div class="industry-card">
           <h2 style="font-size:1.1rem;margin:0">Office hours</h2>
-          <p>Time zone: China Standard Time (UTC+8). Working hours <Tbd label="to confirm" /></p>
+          <p>{site.officeHours} — inquiries answered {site.responseTime}.</p>
         </div>
       </div>
     </div>
@@ -74,10 +78,10 @@ const wa = whatsappLink('Hello, I have a question about your packaging products.
         <table class="spec-table stack">
           <caption class="visually-hidden">Company address details</caption>
           <tbody>
-            <tr><th scope="row">Legal name</th><td>{site.legalName} {!site.legalNameConfirmed && <Tbd label="spelling to verify" />}</td></tr>
+            <tr><th scope="row">Legal name</th><td>{site.legalName} {!site.legalNameConfirmed && <Tbd label="spelling to verify" />} ({site.legalNameZh})</td></tr>
             <tr><th scope="row">Trading brand</th><td>{site.brand}</td></tr>
             <tr><th scope="row">Registered address</th><td>{site.address ?? <><Tbd /> — {site.city}, {site.country}</>}</td></tr>
-            <tr><th scope="row">Factory address</th><td><Tbd label="to confirm (if different)" /></td></tr>
+            <tr><th scope="row">Factory address</th><td>{site.factoryAddress ?? <Tbd label="to confirm (if different)" />}</td></tr>
           </tbody>
         </table>
       </div>

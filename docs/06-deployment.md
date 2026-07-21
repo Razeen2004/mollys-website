@@ -8,7 +8,7 @@ no database. Hosting cost: $0 on the Pages free tier.
 ### 1. GitHub
 ```bash
 # from site/ (already a git repo with commits)
-git remote add origin https://github.com/<org>/shouyou-packaging-website.git
+git remote add origin https://github.com/<org>/shuoyou-packaging-website.git
 git push -u origin main
 ```
 

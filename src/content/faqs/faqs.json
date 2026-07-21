@@ -20,8 +20,8 @@
     "group": "products",
     "order": 3,
     "question": "What material are the products made of?",
-    "answer": "Film material and composition details per product line are being confirmed for publication. Ask in your quote request and we will include the material specification for the product you need.",
-    "confirmed": false
+    "answer": "Air column products use a PE + PA composite film (70% PE, 30% PA) in thicknesses from 50 to 100 micron, selected for air retention and puncture resistance. Material details for the other product lines are being confirmed for publication — ask in your quote request and we include the specification for the product you need.",
+    "confirmed": true
   },
   {
     "id": "moq",
@@ -36,7 +36,7 @@
     "group": "ordering",
     "order": 2,
     "question": "Can I get samples before ordering?",
-    "answer": "Yes. Samples are available before bulk orders so you can test fit, inflation, and protection on your real product. Sample cost and shipping arrangements are confirmed with your sales contact when you request one.",
+    "answer": "Yes — samples are free; you only cover the shipping cost. Samples typically ship in about 5 days, so you can test fit, inflation, and protection on your real product before committing to a bulk order.",
     "confirmed": true
   },
   {
@@ -44,16 +44,16 @@
     "group": "ordering",
     "order": 3,
     "question": "How long does production take?",
-    "answer": "Lead time depends on product, quantity, and customization. Published typical lead times are being confirmed — tell us your required delivery date in the quote request and we will confirm a production schedule.",
-    "confirmed": false
+    "answer": "Typical production lead time is 7–15 days from order confirmation, depending on product, quantity, and customization. Tell us your required delivery date in the quote request and we confirm a schedule with the quotation.",
+    "confirmed": true
   },
   {
     "id": "payment",
     "group": "ordering",
     "order": 4,
     "question": "What payment methods and terms do you accept?",
-    "answer": "Payment methods and terms are being confirmed for publication. They will be stated on your quotation.",
-    "confirmed": false
+    "answer": "We accept bank wire (T/T), Western Union, PayPal, Pix, and Alipay. Payment is made in full before production begins — which is why the process starts with a free sample: you test the packaging on your real product before any production payment.",
+    "confirmed": true
   },
   {
     "id": "custom-size",
@@ -84,15 +84,15 @@
     "group": "shipping",
     "order": 1,
     "question": "Which shipping terms (incoterms) do you support?",
-    "answer": "Supported incoterms (e.g. EXW, FOB, CIF) are being confirmed for publication. State your preferred terms and destination port in the quote request and we will quote accordingly.",
-    "confirmed": false
+    "answer": "We quote under EXW, FOB, CIF, DAP, DDP, and DDU. State your preferred terms and destination port in the quote request and we quote accordingly.",
+    "confirmed": true
   },
   {
     "id": "worldwide",
     "group": "shipping",
     "order": 2,
     "question": "Do you ship internationally?",
-    "answer": "Yes — the business is export-oriented and works with international B2B buyers. Tell us your destination country and we include shipping options in the quotation.",
+    "answer": "Yes — the business is export-oriented and has shipped to markets including Australia, Brazil, France, and New Zealand. Tell us your destination country and we include shipping options in the quotation.",
     "confirmed": true
   },
   {

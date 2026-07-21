@@ -53,10 +53,21 @@ const organizationSchema = {
   description: 'Manufacturer of air column bags and inflatable protective packaging.',
   url: Astro.site?.href,
   logo: new URL('/icon-512.png', Astro.site).href,
+  foundingDate: String(site.foundedYear),
+  email: site.salesEmail,
+  telephone: site.phone,
   address: {
     '@type': 'PostalAddress',
+    streetAddress: 'Second Floor, Commercial Building, Xingda Agricultural Market',
     addressLocality: site.city,
     addressCountry: 'CN',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    email: site.salesEmail,
+    telephone: site.phone,
+    availableLanguage: ['en', 'zh'],
   },
 };
 ---
@@ -168,7 +179,7 @@ const organizationSchema = {
         <li><span class="num">06</span><b>Shipping</b><p>Export packing and documents to your forwarder.</p></li>
       </ol>
       <p style="margin-top:1.5rem">
-        Typical lead times: <Tbd label="to be confirmed by the factory" /> —
+        Free samples in about 5 days; production typically 7–15 days from order confirmation —
         <a href="/custom-packaging/">see the full custom process</a>.
       </p>
     </div>
