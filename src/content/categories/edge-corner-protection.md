@@ -54,7 +54,7 @@ related:
   - air-bubble-film
 seo:
   title: Inflatable Edge & Corner Protection
-  description: Inflatable corner and edge guards for panels, furniture, and appliances — custom-designed to your product profile, factory-direct.
+  description: Inflatable corner and edge guards for panels, furniture, and appliances — custom-designed to your product profile and sampled before bulk.
 ---
 
 Most transit damage starts at a corner or an edge. Inflatable edge and corner

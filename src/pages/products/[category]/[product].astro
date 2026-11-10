@@ -45,7 +45,8 @@ const productSchema = {
   name: data.name,
   description: data.shortDescription,
   brand: { '@type': 'Brand', name: site.brand },
-  manufacturer: { '@type': 'Organization', name: site.legalName },
+  // No `manufacturer` field: the legal manufacturer is the factory entity, and
+  // per-product attribution is published only once verified per product line.
   category: category.data.name,
 };
 ---
@@ -214,7 +215,7 @@ const productSchema = {
   <QuoteBand
     product={category.data.name}
     title={`Get a price for ${data.name.toLowerCase()}.`}
-    text="Send your product's dimensions, weight, and monthly quantity — we reply with a recommended specification, sample options, and a factory-direct price."
+    text="Send your product's dimensions, weight, and monthly quantity — we reply with a recommended specification, sample options, and a direct price."
   />
 </Base>
 

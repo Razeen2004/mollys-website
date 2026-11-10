@@ -60,8 +60,8 @@ related:
   - air-cushion-machines
   - void-fill-air-bags
 seo:
-  title: Air Cushion Film Rolls — Factory Direct
-  description: Air cushion film inflated on demand for wrapping and carton filling. Roll specifications matched to your machine and products, factory-direct from Guangzhou.
+  title: Air Cushion Film Rolls — Made to Order
+  description: Air cushion film inflated on demand for wrapping and carton filling. Roll specifications matched to your machine and products, supplied direct from Guangdong.
 ---
 
 Air cushion film ships as compact rolls and becomes protective packaging the

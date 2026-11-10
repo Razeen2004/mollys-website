@@ -53,7 +53,7 @@ related:
   - air-bubble-film
 seo:
   title: Void Fill Air Bags for E-commerce & 3PL
-  description: Fast-fill air pillows that stop products moving inside parcels. Factory-direct supply for e-commerce, warehouse, and 3PL packing operations.
+  description: Fast-fill air pillows that stop products moving inside parcels. Direct B2B supply for e-commerce, warehouse, and 3PL packing operations.
 ---
 
 Void fill air bags are the workhorse of parcel packing: chains of air pillows

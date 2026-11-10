@@ -81,7 +81,7 @@ related:
   - air-cushion-film
   - edge-corner-protection
 seo:
-  title: Air Column Bags — Custom Sizes, Factory Direct
+  title: Air Column Bags — Custom Sizes, Made to Order
   description: Air column bags made to your product's dimensions — bottles, electronics, cosmetics, fragile goods. Custom sizes, OEM printing, samples before bulk.
 ---
 

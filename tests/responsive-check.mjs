@@ -25,6 +25,8 @@ const PAGES = [
   '/products/air-bubble-film/',
   '/products/edge-corner-protection/',
   '/products/air-cushion-machines/',
+  '/products/kraft-paper-packaging/',
+  '/products/stretch-film-and-tape/',
   '/products/air-column-bags/bottle-protection/',
   '/custom-packaging/',
   '/industries/',

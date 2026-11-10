@@ -10,13 +10,13 @@ const wa = whatsappLink('Hello, I have a question about your packaging products.
 
 <Base
   title={`Contact ${site.brand} | ${site.legalName}`}
-  description="Contact the Shuoyou Packaging factory sales team — email, WhatsApp, and quote requests for air-column and inflatable protective packaging."
+  description="Contact the Shuoyou Packaging export sales team — email, WhatsApp, and quote requests for air-column and inflatable protective packaging."
 >
   <div class="page-hero on-dark">
     <div class="col-rhythm" aria-hidden="true"></div>
     <div class="wrap">
       <span class="eyebrow">Contact</span>
-      <h1>Talk to the factory sales team.</h1>
+      <h1>Talk to the export sales team.</h1>
       <p>
         The fastest route to a price is the <a href="/request-quote/" style="color:#fff">quote form</a> —
         for everything else, use any channel below.
@@ -81,7 +81,7 @@ const wa = whatsappLink('Hello, I have a question about your packaging products.
             <tr><th scope="row">Legal name</th><td>{site.legalName} {!site.legalNameConfirmed && <Tbd label="spelling to verify" />} ({site.legalNameZh})</td></tr>
             <tr><th scope="row">Trading brand</th><td>{site.brand}</td></tr>
             <tr><th scope="row">Registered address</th><td>{site.address ?? <><Tbd /> — {site.city}, {site.country}</>}</td></tr>
-            <tr><th scope="row">Factory address</th><td>{site.factoryAddress ?? <Tbd label="to confirm (if different)" />}</td></tr>
+            <tr><th scope="row">Production facility</th><td>{site.factoryAddress ?? <Tbd label="to confirm (if different)" />}</td></tr>
           </tbody>
         </table>
       </div>

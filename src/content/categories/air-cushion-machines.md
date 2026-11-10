@@ -48,6 +48,9 @@ specs:
   - label: Warranty
     value: '[TO CONFIRM]'
     confirmed: false
+  - label: CE (EU Machinery Directive)
+    value: SGS-verified MD compliance on selected models (C10, T30, H035, and H045 series) — confirm coverage for your model at quotation
+    confirmed: true
   - label: Film matching
     value: Compatible film supplied by us
     confirmed: true
@@ -63,7 +66,7 @@ related:
   - void-fill-air-bags
 seo:
   title: Air Cushion Machines with Matched Film
-  description: Air cushion machines for packing stations — supplied with compatible film, setup support, and after-sales service, factory-direct.
+  description: Air cushion machines for packing stations — supplied with compatible film, setup support, and after-sales service.
 ---
 
 Air cushion machines turn rolls of film into pillows and cushioning at the
