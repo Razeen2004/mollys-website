@@ -50,7 +50,7 @@ const organizationSchema = {
   '@type': 'Organization',
   name: site.legalName,
   alternateName: site.brand,
-  description: 'Manufacturer of air column bags and inflatable protective packaging.',
+  description: 'Supplier of made-to-order air column bags and inflatable protective packaging.',
   url: Astro.site?.href,
   logo: new URL('/icon-512.png', Astro.site).href,
   foundingDate: String(site.foundedYear),
@@ -73,8 +73,8 @@ const organizationSchema = {
 ---
 
 <Base
-  title="Air Column Bags & Inflatable Protective Packaging Manufacturer"
-  description="Factory-direct manufacturer of air column bags, cushion film, void fill bags, and inflatable protective packaging — custom-sized and sampled before bulk orders."
+  title="Air Column Bags & Inflatable Protective Packaging, Made to Order"
+  description="Air column bags, cushion film, void fill bags, and inflatable protective packaging — manufactured to order in Guangdong, custom-sized and sampled before bulk orders."
   jsonLd={organizationSchema}
 >
   <!-- Hero -->
@@ -82,12 +82,12 @@ const organizationSchema = {
     <div class="col-rhythm" aria-hidden="true"></div>
     <div class="wrap">
       <div>
-        <span class="eyebrow">Air-column packaging manufacturer · {site.city}, {site.country}</span>
+        <span class="eyebrow">Air-column protective packaging · {site.city}, {site.country}</span>
         <h1>Fragile goods arrive intact. That's the whole job.</h1>
         <p class="lead">
-          We manufacture air column bags, cushion films, and inflatable protective packaging for
-          exporters, e-commerce sellers, and fulfillment operations — custom-sized to your product
-          and sampled before you commit to bulk.
+          We supply custom-manufactured air column bags, cushion films, and inflatable protective
+          packaging to exporters, e-commerce sellers, and fulfillment operations — sized to your
+          product and sampled before you commit to bulk.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/request-quote/">Request a Quote</a>
@@ -110,7 +110,7 @@ const organizationSchema = {
       <div class="item"><b>Custom manufacturing</b><span>Sizes, column counts, and printing made to order</span></div>
       <div class="item"><b>Sample before bulk</b><span>Test protection on your real product first</span></div>
       <div class="item"><b>Export experience</b><span>Documentation and packing for international buyers</span></div>
-      <div class="item"><b>Direct communication</b><span>WhatsApp and email answered by the factory team</span></div>
+      <div class="item"><b>Direct communication</b><span>WhatsApp and email answered by the export sales team</span></div>
     </div>
   </section>
 
@@ -143,7 +143,7 @@ const organizationSchema = {
   <!-- Product categories -->
   <section class="section cloud" id="products">
     <div class="wrap">
-      <SectionHead eyebrow="Product range" title="Six product lines. One goal: zero breakage.">
+      <SectionHead eyebrow="Product range" title="Eight product lines. One goal: zero breakage.">
         <p>Every product is manufactured to order — tell us what you ship and we recommend the specification.</p>
       </SectionHead>
       <div class="card-grid">
@@ -222,10 +222,14 @@ const organizationSchema = {
   <!-- Manufacturing teaser -->
   <section class="section">
     <div class="wrap two-col">
-      <div class="photo-ph" style="min-height:280px">
-        <b>Photo placeholder</b>
-        <span>Required shot: wide, well-lit view of the production floor (sealing line or inflation testing)</span>
-      </div>
+      <img
+        class="teaser-photo"
+        src="/images/factory-production-floor-01.webp"
+        alt="Production floor with converting machinery and palletized film rolls staged between lines"
+        width="800"
+        height="800"
+        loading="lazy"
+      />
       <div>
         <SectionHead eyebrow="Manufacturing &amp; quality" title="A factory you can question." />
         <p>

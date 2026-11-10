@@ -9,7 +9,7 @@ import { site } from '@data/site';
 
 <Base
   title={`About ${site.brand} | ${site.legalName}`}
-  description="Shuoyou Packaging, trading brand of Guangzhou Shuoyou Technology Co., Ltd. — factory-direct manufacturer of air-column protective packaging in Guangzhou."
+  description="Shuoyou Packaging — export supplier of made-to-order air-column protective packaging, produced at an ISO 9001-certified facility in Huizhou."
 >
   <div class="page-hero on-dark">
     <div class="col-rhythm" aria-hidden="true"></div>
@@ -17,8 +17,9 @@ import { site } from '@data/site';
       <span class="eyebrow">About us</span>
       <h1>The factory behind the packaging.</h1>
       <p>
-        {site.brand} ({site.legalName}) manufactures air-column and inflatable protective packaging
-        in {site.city}, {site.country}, for international B2B buyers.
+        {site.brand} ({site.legalName}) supplies air-column and inflatable protective packaging to
+        international B2B buyers from {site.city}, {site.country} — made to order at a certified
+        production facility in Huizhou.
       </p>
     </div>
   </div>
@@ -30,19 +31,24 @@ import { site } from '@data/site';
         <SectionHead title="Who we are" />
         <p>
           <b>{site.brand}</b> is the trading brand of <b>{site.legalName}</b>
-          {!site.legalNameConfirmed && <Tbd label="legal-name spelling to be verified" />}, a
-          manufacturer of air-column and inflatable protective packaging based in {site.city},
-          {site.country}.
+          {!site.legalNameConfirmed && <Tbd label="legal-name spelling to be verified" />}, the
+          export sales company for a range of air-column and inflatable protective packaging,
+          based in {site.city}, {site.country}.
         </p>
         <p>
-          We make the packaging that keeps fragile goods intact through parcel networks and export
-          shipping: air column bags, air cushion film, void fill air bags, bubble film, edge
-          protection, and the machines that inflate them at your packing station.
+          We supply the packaging that keeps fragile goods intact through parcel networks and
+          export shipping: air column bags, air cushion film, void fill air bags, bubble film,
+          edge protection, the machines that inflate them at your packing station — plus kraft
+          paper packaging and stretch film &amp; tape.
         </p>
         <p>
-          The business is factory-direct and export-oriented: custom sizing from your product
-          dimensions, OEM printing, samples before bulk orders, and direct communication with the
-          factory sales team by email and WhatsApp.
+          Production runs at the Huizhou facility of <b>Huizhou Kai Yi Chen Packaging Materials
+          Co., Ltd.</b>, the ISO 9001:2015-certified factory we work with — certificates are
+          published with numbers and scope on the
+          <a href="/manufacturing/#compliance">Manufacturing &amp; Quality page</a>. The business
+          is export-oriented and built on direct communication: custom sizing from your product
+          dimensions, OEM printing, samples before bulk orders, and one sales contact by email
+          and WhatsApp from first inquiry to shipping documents.
         </p>
       </div>
       <div>
@@ -53,7 +59,8 @@ import { site } from '@data/site';
             <tr><th scope="row">Legal name</th><td>{site.legalName} ({site.legalNameZh})</td></tr>
             <tr><th scope="row">Trading brand</th><td>{site.brand}</td></tr>
             <tr><th scope="row">Registered office</th><td>{site.address ?? <Tbd />}</td></tr>
-            <tr><th scope="row">Factory</th><td>{site.factoryAddress ?? <Tbd />}</td></tr>
+            <tr><th scope="row">Production facility</th><td>{site.factoryAddress ?? <Tbd />}</td></tr>
+            <tr><th scope="row">Facility operated by</th><td>Huizhou Kai Yi Chen Packaging Materials Co., Ltd.</td></tr>
             <tr><th scope="row">Founded</th><td>{site.foundedYear ?? <Tbd />}</td></tr>
             <tr><th scope="row">Export markets served</th><td>{site.exportMarkets.join(', ')}</td></tr>
             <tr><th scope="row">Business license no.</th><td><Tbd /></td></tr>
@@ -86,9 +93,9 @@ import { site } from '@data/site';
           </p>
         </div>
         <div class="industry-card">
-          <h3>Direct factory communication</h3>
+          <h3>One direct contact</h3>
           <p>
-            You correspond with the factory's own sales team — by email or WhatsApp — from first
+            You correspond with the same export sales team — by email or WhatsApp — from first
             inquiry through shipping documents.
           </p>
         </div>
@@ -97,7 +104,7 @@ import { site } from '@data/site';
   </section>
 
   <QuoteBand
-    title="Talk to the factory."
+    title="Talk to the sales team."
     text="Ask for a specification, a sample, or production photos — whichever proves the most to you."
     secondaryLabel="Contact sales"
   />
