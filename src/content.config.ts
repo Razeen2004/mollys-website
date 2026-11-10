@@ -33,7 +33,7 @@ const categories = defineCollection({
     order: z.number(),
     shortDescription: z.string(),
     /** Key of the inline SVG illustration in ProductArt.astro. */
-    art: z.enum(['columns', 'film-roll', 'pillows', 'bubbles', 'edge', 'machine']),
+    art: z.enum(['columns', 'film-roll', 'pillows', 'bubbles', 'edge', 'machine', 'kraft', 'stretch']),
     /** Main category photo (sidebar + homepage card); ProductArt renders when absent. */
     image: photo.optional(),
     /** Additional category photos rendered as a gallery on the category page. */

@@ -60,6 +60,8 @@ export const categoryOrder = [
   'air-bubble-film',
   'edge-corner-protection',
   'air-cushion-machines',
+  'kraft-paper-packaging',
+  'stretch-film-and-tape',
 ] as const;
 
 /** Builds a wa.me link once the number is confirmed; null otherwise. */

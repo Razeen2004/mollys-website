@@ -1,12 +1,12 @@
 ---
 /**
- * Inline SVG illustrations for the six product categories — original,
+ * Inline SVG illustrations for the product categories — original,
  * documentation-style line art in brand colors. These are stand-ins with
  * honest labeling until real product photography exists (the surrounding
  * card shows a "photo placeholder" tag).
  */
 interface Props {
-  art: 'columns' | 'film-roll' | 'pillows' | 'bubbles' | 'edge' | 'machine';
+  art: 'columns' | 'film-roll' | 'pillows' | 'bubbles' | 'edge' | 'machine' | 'kraft' | 'stretch';
   size?: number;
 }
 const { art, size = 120 } = Astro.props;
@@ -73,6 +73,34 @@ const h = Math.round(size * 0.78);
         stroke-linecap="round"
         opacity="0.5"
       />
+    </svg>
+  )
+}
+{
+  art === 'kraft' && (
+    <svg width={size} height={h} viewBox="0 0 120 94" aria-hidden="true">
+      <circle cx="34" cy="38" r="24" fill="#fff" stroke="#16406E" stroke-width="3" />
+      <circle cx="34" cy="38" r="7" fill="#D6EEF2" stroke="#16406E" stroke-width="2" />
+      <path d="M34 62h62" stroke="#16406E" stroke-width="3" stroke-linecap="round" />
+      <g fill="none" stroke="#4FB3C9" stroke-width="2.5">
+        <path d="M62 70l7 8 7-8 7 8 7-8 7 8" />
+        <path d="M62 78l7 8 7-8 7 8 7-8 7 8" opacity="0.55" />
+      </g>
+    </svg>
+  )
+}
+{
+  art === 'stretch' && (
+    <svg width={size} height={h} viewBox="0 0 120 94" aria-hidden="true">
+      <g fill="#fff" stroke="#16406E" stroke-width="3">
+        <rect x="26" y="40" width="26" height="22" rx="3" />
+        <rect x="54" y="40" width="26" height="22" rx="3" />
+        <rect x="36" y="18" width="34" height="20" rx="3" />
+      </g>
+      <path d="M20 64h72" stroke="#16406E" stroke-width="3" stroke-linecap="round" />
+      <path d="M22 70h12M38 70h12M54 70h12M70 70h12" stroke="#16406E" stroke-width="3" />
+      <path d="M14 14v62M14 20l84 10M14 70l84-10" stroke="#4FB3C9" stroke-width="3" stroke-linecap="round" />
+      <circle cx="14" cy="45" r="8" fill="#D6EEF2" stroke="#16406E" stroke-width="2.5" />
     </svg>
   )
 }

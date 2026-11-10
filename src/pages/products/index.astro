@@ -17,20 +17,22 @@ const shipToProduct = [
   { ship: 'Small fragile items, sets', start: 'Air Bubble Film', href: '/products/air-bubble-film/' },
   { ship: 'Panels, furniture, appliances', start: 'Edge & Corner Protection', href: '/products/edge-corner-protection/' },
   { ship: 'A busy packing station', start: 'Air Cushion Machines + film', href: '/products/air-cushion-machines/' },
+  { ship: 'Paper-wrapped e-commerce orders', start: 'Kraft Paper Packaging', href: '/products/kraft-paper-packaging/' },
+  { ship: 'Palletized export cartons', start: 'Stretch Film & Packing Tape', href: '/products/stretch-film-and-tape/' },
 ];
 ---
 
 <Base
   title="Protective Packaging Products — Air Column Bags, Cushion Film, Void Fill"
-  description="Six factory-direct product lines: air column bags, cushion film, void fill bags, bubble film, edge protection, and air cushion machines — made to order."
+  description="Eight product lines: air column bags, cushion film, void fill, bubble film, edge protection, machines, kraft paper packaging, and stretch film with tape."
 >
   <div class="page-hero on-dark">
     <div class="col-rhythm" aria-hidden="true"></div>
     <div class="wrap">
       <span class="eyebrow">Products</span>
-      <h1>Six product lines, manufactured to order.</h1>
+      <h1>Eight product lines, made to order.</h1>
       <p>
-        Every product below is made to your specification — size, thickness, printing — and sampled
+        Every line below is quoted to your specification — sizes, thickness, printing — and sampled
         before bulk production. Not sure which fits? Start with what you ship.
       </p>
     </div>
@@ -70,10 +72,21 @@ const shipToProduct = [
         {
           categories.map((c) => (
             <a class="card" href={`/products/${c.id}/`} id={c.id}>
-              <div class="card-img">
-                <span class="ph-tag">photo placeholder</span>
-                <ProductArt art={c.data.art} />
-              </div>
+              {c.data.image ? (
+                <img
+                  class="card-photo"
+                  src={c.data.image.src}
+                  alt={c.data.image.alt}
+                  width={c.data.image.width}
+                  height={c.data.image.height}
+                  loading="lazy"
+                />
+              ) : (
+                <div class="card-img">
+                  <span class="ph-tag">photo placeholder</span>
+                  <ProductArt art={c.data.art} />
+                </div>
+              )}
               <div class="card-body">
                 <h3>{c.data.name}</h3>
                 <p>{c.data.shortDescription}</p>
