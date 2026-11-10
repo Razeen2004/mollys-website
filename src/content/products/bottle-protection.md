@@ -4,17 +4,29 @@ category: air-column-bags
 shortDescription: Column wraps sized to your bottle — wine, spirits, olive oil, jars — that absorb impact from every side during parcel and export shipping.
 gallery:
   - shot: Bottle inserted in inflated bag
-    alt: Air column bag inflated around a wine bottle, showing full column coverage
-    placeholder: true
+    alt: Wine bottle inside an inflated air column bag standing next to an open shipping carton lined with air column material
+    src: /images/bottle-protection-inflated-bag-with-carton.webp
+    width: 800
+    height: 800
+    placeholder: false
   - shot: Bag flat, before inflation
-    alt: Flat uninflated bottle air column bag showing valve strip
-    placeholder: true
+    alt: Flat uninflated air column bag showing the one-way valve strip across the top
+    src: /images/air-column-bag-flat-before-inflation.webp
+    width: 800
+    height: 800
+    placeholder: false
   - shot: Valve close-up
-    alt: Close-up of the inflation valve strip on a bottle air column bag
-    placeholder: true
+    alt: Close-up of the one-way inflation valve row on an uninflated air column bag
+    src: /images/air-column-bag-inflation-valve-closeup.webp
+    width: 800
+    height: 800
+    placeholder: false
   - shot: Carton packing example
-    alt: Six protected bottles packed in an export carton with air column bags
-    placeholder: true
+    alt: Export carton packed with wine bottles, each sealed in its own air column bag
+    src: /images/bottles-packed-export-carton.webp
+    width: 800
+    height: 800
+    placeholder: false
 factPills:
   - Single and multi-bottle formats
   - Sized to your bottle

@@ -3,6 +3,28 @@ name: Air Column Bags
 order: 1
 shortDescription: Inflatable columns that wrap bottles, electronics, and fragile goods in a shock-absorbing wall of air.
 art: columns
+image:
+  src: /images/air-column-bags-product-range.webp
+  alt: Air column bags in different shapes and sizes protecting bottles, boxes, jars and fresh fruit
+  width: 640
+  height: 640
+photos:
+  - src: /images/air-column-bag-cosmetics-bottle.webp
+    alt: Cosmetics bottle inside an inflated air column bag, shown with a hand pump and an unwrapped bottle
+    width: 800
+    height: 800
+  - src: /images/air-column-roll-wine-bottle-pump.webp
+    alt: Uncut air column roll, inflated sheet and a wrapped wine bottle with a hand inflation pump
+    width: 800
+    height: 800
+  - src: /images/air-column-rolls-size-range.webp
+    alt: Inflated air column rolls in several heights and diameters grouped together
+    width: 800
+    height: 800
+  - src: /images/air-column-roll-valve-strip-closeup.webp
+    alt: Hand holding the valve edge of a partially inflated air column roll, showing individual chambers
+    width: 800
+    height: 800
 formats:
   - Pre-cut bags shaped to your product
   - Uncut rolls for in-house cutting

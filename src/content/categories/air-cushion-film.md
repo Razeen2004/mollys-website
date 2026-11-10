@@ -3,6 +3,28 @@ name: Air Cushion Film
 order: 2
 shortDescription: Roll film inflated on demand for wrapping products and filling cartons — light, fast, space-saving.
 art: film-roll
+image:
+  src: /images/air-cushion-film-roll-four-row.webp
+  alt: Roll of inflated four-row air cushion film partly unrolled
+  width: 640
+  height: 640
+photos:
+  - src: /images/air-cushion-film-two-row.webp
+    alt: Two-row air cushion film inflated into paired cushions, shown as roll and folded stack
+    width: 800
+    height: 800
+  - src: /images/air-cushion-film-four-row-hands.webp
+    alt: Hands holding a strip of inflated four-row air cushion film
+    width: 800
+    height: 800
+  - src: /images/air-cushion-bubble-film-roll.webp
+    alt: Roll of inflated bubble-pattern air cushion film next to an uninflated film roll
+    width: 800
+    height: 800
+  - src: /images/air-cushion-film-produce-box.webp
+    alt: Box of fresh oranges lined and cushioned with bubble-pattern air cushion film
+    width: 800
+    height: 600
 formats:
   - Pillow film for void fill
   - Cushion / bubble-pattern film for wrapping

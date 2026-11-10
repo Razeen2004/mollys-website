@@ -18,6 +18,14 @@ const faqEntry = z.object({
   confirmed: z.boolean().default(false),
 });
 
+/** A real photograph placed on the site (path under /public). */
+const photo = z.object({
+  src: z.string(),
+  alt: z.string(),
+  width: z.number(),
+  height: z.number(),
+});
+
 const categories = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/categories' }),
   schema: z.object({
@@ -26,6 +34,10 @@ const categories = defineCollection({
     shortDescription: z.string(),
     /** Key of the inline SVG illustration in ProductArt.astro. */
     art: z.enum(['columns', 'film-roll', 'pillows', 'bubbles', 'edge', 'machine']),
+    /** Main category photo (sidebar + homepage card); ProductArt renders when absent. */
+    image: photo.optional(),
+    /** Additional category photos rendered as a gallery on the category page. */
+    photos: z.array(photo).default([]),
     formats: z.array(z.string()).default([]),
     applications: z.array(z.string()).default([]),
     advantages: z.array(z.string()).default([]),
@@ -52,6 +64,8 @@ const products = defineCollection({
           shot: z.string(),
           alt: z.string(),
           src: z.string().optional(),
+          width: z.number().optional(),
+          height: z.number().optional(),
           placeholder: z.boolean().default(true),
         })
       )

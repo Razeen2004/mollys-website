@@ -3,6 +3,24 @@ name: Edge & Corner Protection
 order: 5
 shortDescription: Inflatable guards for the impact points of panels, furniture, appliances, and boxed products.
 art: edge
+image:
+  src: /images/corner-protector-panel.webp
+  alt: Inflatable corner protectors fitted on all four corners of a flat panel
+  width: 640
+  height: 640
+photos:
+  - src: /images/corner-protector-framed-art.webp
+    alt: Framed artwork with inflatable air column corner protectors on each corner
+    width: 800
+    height: 800
+  - src: /images/corner-protector-frame-back.webp
+    alt: Back of a picture frame protected with inflatable corner protectors
+    width: 800
+    height: 800
+  - src: /images/corner-protector-canvas-painting.webp
+    alt: Canvas painting fitted with inflatable corner protectors ready for packing
+    width: 800
+    height: 800
 formats:
   - Inflatable corner guards
   - Inflatable edge sleeves for panel goods

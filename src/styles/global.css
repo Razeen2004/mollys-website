@@ -888,6 +888,14 @@ a:hover {
   padding: var(--sp-4);
 }
 
+/* Real product photo in a card (replaces .card-img placeholder) */
+.card-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+
 .card-img .ph-tag {
   position: absolute;
   top: 0.5rem;

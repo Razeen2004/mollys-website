@@ -3,6 +3,24 @@ name: Void Fill Air Bags
 order: 3
 shortDescription: Fast-fill air pillows that stop products moving inside parcels at e-commerce and 3PL packing stations.
 art: pillows
+image:
+  src: /images/air-pillow-roll-and-chain.webp
+  alt: Uninflated air pillow film roll beside a chain of inflated void-fill air pillows
+  width: 640
+  height: 640
+photos:
+  - src: /images/air-pillows-flat-and-inflated.webp
+    alt: Void-fill air pillow shown flat before inflation and fully inflated
+    width: 800
+    height: 800
+  - src: /images/air-pillow-hand-pressure-test.webp
+    alt: Hand squeezing an inflated air pillow to show seal strength
+    width: 800
+    height: 800
+  - src: /images/air-pillow-machine-dispensing.webp
+    alt: Air pillow machine inflating a continuous chain of void-fill pillows from film roll
+    width: 800
+    height: 800
 formats:
   - Air pillow chains in roll form
 applications:

@@ -69,7 +69,13 @@ const productSchema = {
               g.placeholder || !g.src ? (
                 <PhotoPlaceholder shot={g.shot} minHeight={i === 0 ? '260px' : '120px'} />
               ) : (
-                <img src={g.src} alt={g.alt} loading={i === 0 ? 'eager' : 'lazy'} width="600" height="450" />
+                <img
+                  src={g.src}
+                  alt={g.alt}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  width={g.width ?? 800}
+                  height={g.height ?? 800}
+                />
               )
             )
           }

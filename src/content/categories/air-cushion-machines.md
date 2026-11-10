@@ -3,6 +3,28 @@ name: Air Cushion Machines
 order: 6
 shortDescription: Compact machines that inflate film at your packing line — supplied with matched film and after-sales support.
 art: machine
+image:
+  src: /images/air-cushion-machine-h035.webp
+  alt: Compact desktop air cushion machine (model H035) inflating a run of air cushions
+  width: 640
+  height: 640
+photos:
+  - src: /images/air-cushion-machine-018n.webp
+    alt: Air cushion machine (model 018N) producing inflated cushion film
+    width: 750
+    height: 750
+  - src: /images/air-cushion-machine-c10.webp
+    alt: Air cushion machine (model C10) with film roll feeding an output ramp of air pillows
+    width: 750
+    height: 750
+  - src: /images/air-cushion-machine-h18.webp
+    alt: Air column inflation machine (model H18) with vertical film guide post
+    width: 800
+    height: 800
+  - src: /images/air-cushion-machine-q15d.webp
+    alt: Air cushion machine (model Q15D) inflating cushion film on a stand
+    width: 800
+    height: 800
 formats:
   - Benchtop machines for packing stations
 applications:

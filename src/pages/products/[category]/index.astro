@@ -74,10 +74,23 @@ const products = (await getCollection('products')).filter(
         </div>
       </div>
       <div>
-        <div class="card-img" style="border-radius:var(--radius-lg);min-height:240px;position:relative">
-          <span class="ph-tag">photo placeholder — straight-on product shot</span>
-          <ProductArt art={data.art} size={220} />
-        </div>
+        {
+          data.image ? (
+            <img
+              class="category-photo"
+              src={data.image.src}
+              alt={data.image.alt}
+              width={data.image.width}
+              height={data.image.height}
+              loading="eager"
+            />
+          ) : (
+            <div class="card-img" style="border-radius:var(--radius-lg);min-height:240px;position:relative">
+              <span class="ph-tag">photo placeholder — straight-on product shot</span>
+              <ProductArt art={data.art} size={220} />
+            </div>
+          )
+        }
         {
           data.advantages.length > 0 && (
             <>
@@ -93,6 +106,27 @@ const products = (await getCollection('products')).filter(
       </div>
     </div>
   </section>
+
+  {
+    data.photos.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <SectionHead title="Product photos" />
+          <div class="photo-grid">
+            {data.photos.map((p) => (
+              <img
+                src={p.src}
+                alt={p.alt}
+                width={p.width}
+                height={p.height}
+                loading="lazy"
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   {
     data.specs.length > 0 && (
@@ -135,19 +169,33 @@ const products = (await getCollection('products')).filter(
         <div class="wrap">
           <SectionHead title={`${data.name} — product pages`} />
           <div class="card-grid">
-            {products.map((p) => (
+            {products.map((p) => {
+              const photo = p.data.gallery.find((g) => !g.placeholder && g.src);
+              return (
               <a class="card" href={`/products/${category.id}/${p.id}/`}>
+                {photo ? (
+                  <img
+                    class="card-photo"
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={photo.width ?? 800}
+                    height={photo.height ?? 800}
+                    loading="lazy"
+                  />
+                ) : (
                 <div class="card-img">
                   <span class="ph-tag">photo placeholder</span>
                   <ProductArt art={data.art} />
                 </div>
+                )}
                 <div class="card-body">
                   <h3>{p.data.name}</h3>
                   <p>{p.data.shortDescription}</p>
                   <span class="link-arrow">View product</span>
                 </div>
               </a>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -191,3 +239,21 @@ const products = (await getCollection('products')).filter(
 
   <QuoteBand product={data.name} />
 </Base>
+
+<style>
+  .category-photo {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+  }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+  }
+  .photo-grid img {
+    width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+  }
+</style>

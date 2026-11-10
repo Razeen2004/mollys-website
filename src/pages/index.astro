@@ -150,10 +150,21 @@ const organizationSchema = {
         {
           categories.map((c) => (
             <a class="card" href={`/products/${c.id}/`}>
-              <div class="card-img">
-                <span class="ph-tag">photo placeholder</span>
-                <ProductArt art={c.data.art} />
-              </div>
+              {c.data.image ? (
+                <img
+                  class="card-photo"
+                  src={c.data.image.src}
+                  alt={c.data.image.alt}
+                  width={c.data.image.width}
+                  height={c.data.image.height}
+                  loading="lazy"
+                />
+              ) : (
+                <div class="card-img">
+                  <span class="ph-tag">photo placeholder</span>
+                  <ProductArt art={c.data.art} />
+                </div>
+              )}
               <div class="card-body">
                 <h3>{c.data.name}</h3>
                 <p>{c.data.shortDescription}</p>
