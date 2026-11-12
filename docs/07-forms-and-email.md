@@ -13,6 +13,24 @@
 3. **Sales team** replies directly from the mailbox — the buyer's reply lands in the
    normal email thread. No CRM, no database, nothing else to maintain.
 
+## Email roles — who is what (read before setup)
+
+| Role | Value | Needs a real mailbox? | Needs DNS? |
+|---|---|---|---|
+| **Verified sending domain** | `gzshuoyou.com`, verified in Resend | — | Yes: Resend's DKIM (+ SPF/return-path) TXT/CNAME records |
+| **Sending address** (`QUOTES_FROM_EMAIL`) | e.g. `quotes@gzshuoyou.com` | **No** — Resend sends from any address on the verified domain; the mailbox does not have to exist | covered by domain verification |
+| **Sales recipient** (`SALES_EMAIL`) | `mollyxu@gzshuoyou.com` | **Yes** — this is where quotes arrive; must be a working inbox | its existing MX records (unchanged) |
+| **Reply-To** | the buyer's email (validated server-side) | — | — |
+
+Key implications: Resend does **not** host or create any mailbox — it only sends.
+Adding Resend's DNS records does **not** touch the domain's MX records, so existing
+company email keeps working; still, whoever edits DNS should confirm the MX records
+are left untouched. A DMARC record (`_dmarc` TXT, e.g. `v=DMARC1; p=none; rua=…`) is
+recommended for deliverability if the domain has none. Buyers get an on-page success
+confirmation; no automatic confirmation email is sent to the buyer (deliberate:
+avoids backscatter spam and keeps the pipeline one-directional — can be added
+post-launch if wanted).
+
 ## Why Resend (and alternatives)
 
 Chosen: **Resend** — simplest reliable transactional API (one HTTPS call, free tier
@@ -53,8 +71,9 @@ outcome — **never** names, emails, or message content.
 
 ## Testing it
 
-- `npm test` — 17 unit/E2E tests cover validation, Turnstile failure, rate limiting,
-  duplicates, delivery failure, and header-injection neutralization.
+- `npm test` — 20 unit/E2E tests cover validation, Turnstile failure, rate limiting,
+  duplicates, delivery failure, header-injection neutralization, and the weight/
+  sample-request email rows.
 - Local end-to-end with the real function: `npx wrangler pages dev dist` after
   creating `.dev.vars` (copy keys from `.env.example`).
 - After first production deploy: submit one real quote and confirm receipt + Reply-To.
