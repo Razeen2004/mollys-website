@@ -37,7 +37,7 @@ function chipDetail(value: string): string | undefined {
               row.value
             ) : (
               <>
-                <Tbd />
+                <Tbd label="confirmed at quotation" />
                 {chipDetail(row.value) && <span class="spec-note"> {chipDetail(row.value)}</span>}
               </>
             )}

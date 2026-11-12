@@ -71,7 +71,7 @@ faqs:
     answer: For many light and medium-weight items, yes — the honeycomb layer cushions and grips the product. For heavy or highly fragile items we often recommend combining it with air column bags. Request samples and test with your own products.
     confirmed: true
 related:
-  - air-column-bags
+  - stretch-film-and-tape
   - void-fill-air-bags
 seo:
   title: Kraft Paper Packaging — Honeycomb Wrap, Sleeves & Mailers

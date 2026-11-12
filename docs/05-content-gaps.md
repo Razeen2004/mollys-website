@@ -1,10 +1,13 @@
 # 05 — Content-Gap Report & Information Needed from Molly
 
-**Updated 2026-11-10** after Molly delivered 15 photo/document archives (audited in
-`molly-website/_asset-audit/ASSET-AUDIT-REPORT.md`; integration traced in
-`_asset-audit/asset-manifest.json`). Previous update 2026-07-20 (questionnaire).
-Resolved items moved to the bottom. Unverified facts still render as amber
-**"to confirm"** chips — search content for `[TO CONFIRM` and pages for `<Tbd`.
+**Updated 2026-11-12** (Phase 3). Previous updates: 2026-11-10 (Phase 2 asset
+integration — factory photos, certification fact cards, kraft + stretch categories
+published; see `_asset-audit/PHASE2-IMPLEMENTATION-REPORT.md`), 2026-07-20
+(questionnaire). Resolved items moved to the bottom. Unverified facts still render
+as amber chips (now worded for customers: **"confirmed at quotation"** on spec
+tables, **"being verified"** on FAQ answers, **"pending verification"** elsewhere) —
+the internal enumeration is unchanged: search content for `[TO CONFIRM` and pages
+for `<Tbd`.
 
 ## 🔴 Blocking — needed before launch
 
@@ -17,7 +20,7 @@ Resolved items moved to the bottom. Unverified facts still render as amber
 
 | # | Item | Notes |
 |---|---|---|
-| 3 | ~~Product photography~~ **RESOLVED 2026-11-10** — 27 photos live (bottle-protection gallery complete; category photos for 5 of 6 lines). Still open: **air bubble film** photos (none delivered) and **factory photo attribution** — 15 factory shots are optimized and staged in `_asset-audit/prepared/factory/` but blocked on confirming the Shuoyou ↔ Huizhou Kai Yi Chen relationship. | see `FACTORY-PHOTO-PLACEMENT-PLAN.md` |
+| 3 | ~~Product photography~~ **mostly RESOLVED** — product galleries live for 7 of 8 categories; factory photos published 2026-11-10 with the approved "produced at the Huizhou facility of Huizhou Kai Yi Chen…" attribution. Still open: **air bubble film** photos (none delivered — the category page shows a placeholder). | `air-bubble-film.md` |
 | 3b | **High-res hero/banner shots** — delivered photos are 800×800 product shots; no wide hero imagery yet. | homepage hero, category heroes |
 | 4 | **MOQ per product** — answered "later". | spec rows + FAQ `moq` |
 | 5 | **Specs for the other five product lines** (cushion film, void fill, bubble film, edge protection, machines) — all "later". | `src/content/categories/*.md` |
@@ -26,10 +29,11 @@ Resolved items moved to the bottom. Unverified facts still render as amber
 
 ## 🟡 Adds proof — publish when verified
 
-8. Certifications — scans now delivered (ISO 9001, CE/SGS machine verification, RoHS ×2,
-GRS page 1/3) but **all are held by Huizhou Kai Yi Chen Packaging Materials Co., Ltd.**,
-a separate entity; publication blocked on relationship wording + GRS appendix
-(see `_asset-audit/prepared/CERTIFICATION-PRESENTATION-PLAN.md`) · 9. Business/export license numbers ·
+8. Certifications — ~~publication blocked~~ **published 2026-11-10** as fact cards
+(ISO 9001, CE/SGS machine verification, RoHS ×2) attributed to Huizhou Kai Yi Chen
+as the certificate holder; raw scans stay out of the public build. Still open:
+**GRS** stays unpublished until the appendix pages arrive and its full scope is
+verified (`src/data/certifications.ts`, `published: false`) · 9. Business/export license numbers ·
 10. Factory size, lines, staff, capacity · 11. Drop-test data · 12. Legal review of
 privacy policy & terms + effective dates · 13. Column diameter options and valve type
 (air column bags) · 14. Film made in-house vs converted ("later" — affects Manufacturing

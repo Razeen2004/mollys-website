@@ -31,7 +31,13 @@ const products = (await getCollection('products')).filter(
 );
 ---
 
-<Base title={data.seo.title} description={data.seo.description}>
+<Base
+  title={data.seo.title}
+  description={data.seo.description}
+  ogImage={data.image
+    ? { src: data.image.src, width: data.image.width, height: data.image.height }
+    : undefined}
+>
   <div class="page-hero on-dark">
     <div class="col-rhythm" aria-hidden="true"></div>
     <div class="wrap">
@@ -134,8 +140,8 @@ const products = (await getCollection('products')).filter(
         <div class="wrap">
           <SectionHead title="Specifications">
             <p>
-              Amber items are pending factory confirmation — ask in your quote request and we
-              include them in the quotation.
+              Items marked "confirmed at quotation" are specified per order — tell us your
+              requirement in the quote request and we confirm the exact value in your quotation.
             </p>
           </SectionHead>
           <SpecTable caption={`${data.name} — specification overview`} rows={data.specs} />
