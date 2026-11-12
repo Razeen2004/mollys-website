@@ -38,7 +38,9 @@ export interface QuoteSubmission {
   productType: string;
   productProtected: string;
   dimensions: string;
+  weight: string;
   quantity: string;
+  sampleRequest: string;
   deliveryDate: string;
   destination: string;
   printing: string;
@@ -58,7 +60,9 @@ const FIELD_LIMITS: Record<keyof Omit<QuoteSubmission, 'turnstileToken'>, number
   productType: 100,
   productProtected: 200,
   dimensions: 120,
+  weight: 120,
   quantity: 120,
+  sampleRequest: 10,
   deliveryDate: 30,
   destination: 200,
   printing: 300,
@@ -95,7 +99,9 @@ export function parseSubmission(raw: Record<string, unknown>): QuoteSubmission {
     productType: get('productType'),
     productProtected: get('productProtected'),
     dimensions: get('dimensions'),
+    weight: get('weight'),
     quantity: get('quantity'),
+    sampleRequest: get('sampleRequest'),
     deliveryDate: get('deliveryDate'),
     destination: get('destination'),
     printing: get('printing'),
@@ -149,7 +155,9 @@ export function buildEmailText(s: QuoteSubmission, id: string): string {
     row('Packaging product', s.productType) +
     row('Product being protected', s.productProtected) +
     row('Approximate dimensions', s.dimensions) +
+    row('Product weight', s.weight) +
     row('Estimated quantity', s.quantity) +
+    row('Sample requested', s.sampleRequest === 'yes' ? 'Yes — free sample, buyer pays shipping' : '') +
     row('Required delivery date', s.deliveryDate) +
     row('Shipping destination', s.destination) +
     row('Printing requirements', s.printing) +

@@ -65,9 +65,9 @@ const id = (name: string) => `${idPrefix}-${name}`;
       <span class="error-msg" id={id('email-err')}>Please enter a valid email address.</span>
     </div>
     <div class="field">
-      <label for={id('phone')}>Telephone / WhatsApp</label>
+      <label for={id('phone')}>WhatsApp / WeChat / telephone</label>
       <input id={id('phone')} type="tel" name="phone" autocomplete="tel" maxlength="40" />
-      <span class="hint">Include the country code, e.g. +49…</span>
+      <span class="hint">Include the country code (e.g. +49…), or your WeChat ID.</span>
     </div>
     <div class="field" data-required>
       <label for={id('country')}>Country <span class="req" aria-hidden="true">*</span></label>
@@ -90,6 +90,11 @@ const id = (name: string) => `${idPrefix}-${name}`;
       <label for={id('dimensions')}>Approximate dimensions</label>
       <input id={id('dimensions')} name="dimensions" maxlength="120" placeholder="L × W × H, e.g. 30 × 8 × 8 cm" />
       <span class="hint">Approximate is fine — we confirm before production.</span>
+    </div>
+    <div class="field">
+      <label for={id('weight')}>Product weight</label>
+      <input id={id('weight')} name="weight" maxlength="120" placeholder="e.g. 1.2 kg per unit" />
+      <span class="hint">Protection is engineered around weight, not just size.</span>
     </div>
     <div class="field">
       <label for={id('quantity')}>Estimated order quantity</label>
@@ -116,8 +121,14 @@ const id = (name: string) => `${idPrefix}-${name}`;
     }
     <div class="field full">
       <label for={id('message')}>Additional details</label>
-      <textarea id={id('message')} name="message" maxlength="5000" placeholder="What are you packing? Product weight, fragile points, timeline — and tell us if you want a sample."></textarea>
+      <textarea id={id('message')} name="message" maxlength="5000" placeholder="What are you packing? Fragile points, timeline, any other requirements…"></textarea>
       <span class="hint">Have photos or drawings? Mention them here — we will ask for them by email or WhatsApp.</span>
+    </div>
+    <div class="field consent full">
+      <input id={id('sampleRequest')} type="checkbox" name="sampleRequest" value="yes" />
+      <label for={id('sampleRequest')}>
+        Send a free sample with the quotation (you cover the shipping cost).
+      </label>
     </div>
     <div class="field consent full" data-required>
       <input id={id('consent')} type="checkbox" name="consent" value="yes" required aria-required="true" />
