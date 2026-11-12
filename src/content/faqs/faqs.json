@@ -28,8 +28,8 @@
     "group": "ordering",
     "order": 1,
     "question": "What is the minimum order quantity?",
-    "answer": "MOQ depends on the product and whether it is a standard or custom size. Published MOQ figures per product are being confirmed — state your quantity in the quote request and we will confirm feasibility directly.",
-    "confirmed": false
+    "answer": "MOQ depends on the product and on whether it is a standard or a custom size — there is no single site-wide figure. State your required quantity in the quote request and we confirm feasibility and pricing for exactly that quantity.",
+    "confirmed": true
   },
   {
     "id": "samples",
