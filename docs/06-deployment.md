@@ -53,6 +53,14 @@ Functions → KV bindings → bind as **`RATE_LIMIT`**. Without it the function 
 (Turnstile + honeypot + fill-time remain); with it you get per-IP limits (5/hour) and
 duplicate suppression (10 min).
 
+The API **fails open** on KV problems, by design: a missing binding skips the
+rate-limit/duplicate checks entirely, and a KV runtime error is caught and logged while
+the submission proceeds — a legitimate lead is never lost to KV trouble. This is
+acceptable because spam control does not depend on KV: Turnstile fails **closed**
+(missing secret → HTTP 500, failed verification → 403), and honeypot/fill-time/field
+caps run before any KV access. Use a separate KV namespace for staging so tests never
+touch production rate-limit data.
+
 ### 7. Custom domain
 Pages project → Custom domains → add `www.<domain>` (and apex redirect). Cloudflare
 issues TLS automatically. HSTS is already sent via `public/_headers`.

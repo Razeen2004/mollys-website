@@ -32,8 +32,17 @@ Setup:
    `RESEND_API_KEY` (temporarily), `QUOTES_FROM_EMAIL` (the verified sender),
    `SALES_EMAIL` = **the tester's inbox**, not the sales mailbox.
 2. Push a trivial branch (e.g. `staging-test`) → note the preview URL.
-3. Optionally enable Cloudflare Access on `*.pages.dev` for the project if extra
-   access control is wanted (not required; the URL is unguessable).
+3. **Protect the deployment before loading real credentials.** Preview URLs are
+   unguessable but still public — anyone who has the URL can open the page. Noindex
+   and robots.txt control indexing, not access; they are not security. The
+   project's default `<project>.pages.dev` hostname is additionally **name-guessable**
+   and publicly reachable as soon as any production-branch deployment exists.
+   Before setting real staging credentials: enable the Pages Access policy for
+   preview deployments (project settings → "Enable access policy") and extend the
+   Access application to cover `<project>.pages.dev` itself; then verify from a
+   logged-out browser/incognito window that both the preview URL and the project
+   hostname prompt for authentication. Keep this in place until the go-live gate
+   (docs/14 step 11).
 
 Local alternative (no Cloudflare account needed, still real function code):
 `npm run build && npx wrangler pages dev dist` with a `.dev.vars` file (names in
@@ -66,7 +75,7 @@ approvals.
 |---|---|---|---|
 | N1 | Missing required fields | submit empty form | inline client errors; no network call |
 | N2 | Missing Turnstile token | `fetch POST /api/quote` from the browser console with valid JSON but no `turnstileToken` | 400/403 JSON error; failure banner path |
-| N3 | Invalid Turnstile token | same, `turnstileToken: "junk"` | 403 "Spam-protection check failed"; log `rejected (turnstile)` |
+| N3 | Invalid / reused Turnstile token | same, `turnstileToken: "junk"`; then re-POST a token already consumed by an earlier submission (Turnstile tokens are single-use) | 403 "Spam-protection check failed" in both cases; log `rejected (turnstile)` |
 | N4 | Honeypot | console POST with `website: "x"` + otherwise valid | 400 opaque "could not be verified" |
 | N5 | Duplicate suppression | submit the same email+message twice within 10 min (real form) | 2nd returns success banner but **only one email arrives**; log `duplicate suppressed` |
 | N6 | Rate limit | 6 distinct submissions from one IP within an hour (vary message) | 6th → 429 banner "Too many requests"; log `rejected (rate limit)` (requires KV bound) |

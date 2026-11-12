@@ -21,8 +21,16 @@ References: docs/06 (setup values), docs/13 (test procedure), docs/07 (email rol
 
 4. **[GATE — Molly]** Push the repo to GitHub (private), connect Cloudflare Pages
    (docs/06 §1–2: build `npm run build`, output `dist`, production branch `main`).
-   The first production deployment will serve on `<project>.pages.dev` only — the
-   real domain is not attached yet, and `pages.dev` is not in any DNS/search index.
+   The first production deployment then serves on `<project>.pages.dev`. That
+   hostname is **publicly reachable and name-guessable**, and a `main` build on it
+   is indexable (`CF_PAGES_BRANCH=main` → robots allow) — obscurity is not
+   protection. So before or immediately after connecting the repo, put a
+   Cloudflare Access application in front of `<project>.pages.dev` and its preview
+   subdomains and keep it there until gate 11 (then remove it for go-live).
+   Alternative: delay the first `main` deployment and run Phases B–C entirely from
+   a non-`main` staging branch. Canonical URLs point at
+   `https://www.gzshuoyou.com` either way, which limits SEO damage but is not an
+   access control.
 5. Create Turnstile widget (domain + `*.pages.dev`), KV namespace bound as
    `RATE_LIMIT`, and set all env vars per docs/06 §5 (secrets encrypted; **values
    never leave the Cloudflare UI**).
