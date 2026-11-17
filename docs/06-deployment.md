@@ -50,8 +50,12 @@ Preview deployments without the Resend key fail loudly (HTTP 500 with a visible
 ### 6. Optional: rate-limit KV
 Workers & Pages → KV → create namespace `quote-rate-limit`. Pages project → Settings →
 Functions → KV bindings → bind as **`RATE_LIMIT`**. Without it the function still works
-(Turnstile + honeypot + fill-time remain); with it you get per-IP limits (5/hour) and
-duplicate suppression (10 min).
+(Turnstile + honeypot + fill-time remain); with it you get per-IP limits (5 delivered
+quotes/hour) and duplicate suppression (an identical submission within 10 min). Both
+keys are written only **after** Resend accepts the email, so a retry after a delivery
+failure is never swallowed and failures never use up a buyer's quota. Keys are HMAC-SHA-256
+hashes keyed with `TURNSTILE_SECRET_KEY`: neither IPs nor form content are stored in
+readable or brute-forceable form (rotating that secret simply resets the counters).
 
 The API **fails open** on KV problems, by design: a missing binding skips the
 rate-limit/duplicate checks entirely, and a KV runtime error is caught and logged while

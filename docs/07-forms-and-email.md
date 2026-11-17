@@ -7,9 +7,11 @@
    disabled while sending (duplicate-click guard).
 2. **Pages Function** (`functions/api/quote.ts`):
    sanitize (control chars stripped, hard length caps) → validate (authoritative) →
-   **Turnstile server-side verification** (`siteverify`, with IP) → optional KV rate
-   limit (5/IP/hour, hashed IPs) + duplicate suppression (email+message hash, 10 min) →
-   **Resend API** email to `SALES_EMAIL` with `Reply-To` = the buyer.
+   **Turnstile server-side verification** (`siteverify`, with IP) → optional KV checks:
+   duplicate suppression (keyed hash of every content field, 10 min) and rate limit
+   (5 delivered quotes/IP/hour, keyed-hash IPs) → **Resend API** email to `SALES_EMAIL`
+   with `Reply-To` = the buyer → only then are the KV keys written, so a failed delivery
+   never marks a retry as a duplicate or counts against the limit.
 3. **Sales team** replies directly from the mailbox — the buyer's reply lands in the
    normal email thread. No CRM, no database, nothing else to maintain.
 
@@ -71,9 +73,12 @@ outcome — **never** names, emails, or message content.
 
 ## Testing it
 
-- `npm test` — 20 unit/E2E tests cover validation, Turnstile failure, rate limiting,
-  duplicates, delivery failure, header-injection neutralization, and the weight/
-  sample-request email rows.
+- `npm test` — 30 unit/E2E tests cover validation, Turnstile failure (incl. network
+  errors), rate limiting, duplicates, retry after delivery failure, KV fail-open, clock
+  skew, keyed hashing, header-injection neutralization, and the weight/sample-request
+  email rows.
+- `npm run test:csp` (part of `npm run verify`; needs local Chrome) — serves the build
+  with the production CSP and fails on any violation or any styling difference.
 - Local end-to-end with the real function: `npx wrangler pages dev dist` after
   creating `.dev.vars` (copy keys from `.env.example`).
 - After first production deploy: submit one real quote and confirm receipt + Reply-To.

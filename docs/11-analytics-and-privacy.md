@@ -20,7 +20,8 @@ with the amber chip.
 | Data | Purpose | Third party | Retention |
 |---|---|---|---|
 | Quote-form fields (name, company, email, phone, country, product details, message) | Answering the inquiry — single purpose | Cloudflare (transport/function), Resend (email delivery) | Sales mailbox, business-correspondence retention `[TO CONFIRM]` |
-| IP address | Spam protection: Turnstile verification; rate limiting (stored **hashed**, ≤1 h TTL, only if KV enabled) | Cloudflare | ≤ 1 hour (hashed) |
+| IP address | Spam protection: Turnstile verification; rate limiting (stored as a **keyed hash**, ≤1 h TTL, only if KV enabled) | Cloudflare | ≤ 1 hour (keyed hash) |
+| Submission fingerprint | Duplicate suppression: one keyed hash of all form fields, written only after delivery (only if KV enabled) | Cloudflare | 10 minutes (keyed hash; content not recoverable) |
 | Function logs | Delivery monitoring | Cloudflare | Submission ID, country, product type, outcome — **no PII** |
 | Turnstile browser signals | Human verification | Cloudflare | per Cloudflare policy |
 | Cookies | — | none set by the site | — |

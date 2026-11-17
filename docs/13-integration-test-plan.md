@@ -77,7 +77,7 @@ approvals.
 | N2 | Missing Turnstile token | `fetch POST /api/quote` from the browser console with valid JSON but no `turnstileToken` | 400/403 JSON error; failure banner path |
 | N3 | Invalid / reused Turnstile token | same, `turnstileToken: "junk"`; then re-POST a token already consumed by an earlier submission (Turnstile tokens are single-use) | 403 "Spam-protection check failed" in both cases; log `rejected (turnstile)` |
 | N4 | Honeypot | console POST with `website: "x"` + otherwise valid | 400 opaque "could not be verified" |
-| N5 | Duplicate suppression | submit the same email+message twice within 10 min (real form) | 2nd returns success banner but **only one email arrives**; log `duplicate suppressed` |
+| N5 | Duplicate suppression | submit the identical form twice within 10 min (real form, after the first was delivered); then change any one field and submit again | 2nd returns success banner but **only one email arrives**; log `duplicate suppressed`. The changed 3rd submission **is delivered** |
 | N6 | Rate limit | 6 distinct submissions from one IP within an hour (vary message) | 6th → 429 banner "Too many requests"; log `rejected (rate limit)` (requires KV bound) |
 | N7 | Email delivery down | temporarily set `RESEND_API_KEY` to an invalid value, redeploy preview, submit | **failure banner with contact fallback — never a success**; log `DELIVERY FAILED (resend 401)`; restore the key afterwards |
 | N8 | Misconfiguration | remove `SALES_EMAIL` from Preview, redeploy, submit | 500 "form is not fully configured"; log `SERVER MISCONFIGURED`; restore |
