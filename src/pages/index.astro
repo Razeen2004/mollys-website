@@ -123,7 +123,7 @@ const organizationSchema = {
         {
           routerTiles.map((tile) => (
             <button class="route-btn" type="button" aria-pressed="false" data-rec={tile.rec} data-why={tile.why}>
-              <span class="ic" style="color:var(--teal-600)">
+              <span class="ic u-c-teal">
                 <Icon name={tile.icon} />
               </span>
               <b>{tile.title}</b>
@@ -188,7 +188,7 @@ const organizationSchema = {
         <li><span class="num">05</span><b>Production</b><p>Bulk manufacturing with quality checks.</p></li>
         <li><span class="num">06</span><b>Shipping</b><p>Export packing and documents to your forwarder.</p></li>
       </ol>
-      <p style="margin-top:1.5rem">
+      <p class="u-mt-15">
         Free samples in about 5 days; production typically 7–15 days from order confirmation —
         <a href="/custom-packaging/">see the full custom process</a>.
       </p>
@@ -205,7 +205,7 @@ const organizationSchema = {
         {
           industries.map((ind) => (
             <div class="industry-card">
-              <span style="color:var(--teal-600)">
+              <span class="u-c-teal">
                 <Icon name={ind.data.icon} />
               </span>
               <h3>{ind.data.name}</h3>
@@ -252,14 +252,14 @@ const organizationSchema = {
       <div>
         <SectionHead eyebrow="Request a quote" title="Send your product dimensions. Get a specification and price." as="h2" />
         <p>The more you tell us, the faster and more accurate the quote:</p>
-        <ul class="check-list" style="color:#dbe6f2">
+        <ul class="check-list u-c-mist">
           <li>Product size, weight, and a photo</li>
           <li>Estimated quantity and destination country</li>
           <li>Sample needs and printing requirements</li>
         </ul>
         <div class="msg-example">
           <b>A good first message looks like this:</b>
-          <p style="margin:0.5rem 0 0">
+          <p class="u-m-05-0-0">
             "We ship olive-oil bottles, 750 ml, about 3,000 per month to Germany. Bottle size
             30 × 8 × 8 cm, 1.2 kg. Please recommend packaging and send a price."
           </p>

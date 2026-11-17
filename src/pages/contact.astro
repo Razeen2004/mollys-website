@@ -18,18 +18,18 @@ const wa = whatsappLink('Hello, I have a question about your packaging products.
       <span class="eyebrow">Contact</span>
       <h1>Talk to the export sales team.</h1>
       <p>
-        The fastest route to a price is the <a href="/request-quote/" style="color:#fff">quote form</a> —
+        The fastest route to a price is the <a class="u-c-white" href="/request-quote/">quote form</a> —
         for everything else, use any channel below.
       </p>
     </div>
   </div>
   <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact', href: '/contact/' }]} />
 
-  <section class="section" style="padding-top:1rem">
+  <section class="section u-pt-1">
     <div class="wrap">
       <div class="channel-grid">
         <div class="industry-card">
-          <h2 style="font-size:1.1rem;margin:0">Email</h2>
+          <h2 class="u-fs-11 u-m-0">Email</h2>
           <p>
             {
               site.salesEmail ? (
@@ -45,7 +45,7 @@ const wa = whatsappLink('Hello, I have a question about your packaging products.
           </p>
         </div>
         <div class="industry-card">
-          <h2 style="font-size:1.1rem;margin:0">WhatsApp</h2>
+          <h2 class="u-fs-11 u-m-0">WhatsApp</h2>
           <p>
             {
               wa ? (
@@ -57,14 +57,14 @@ const wa = whatsappLink('Hello, I have a question about your packaging products.
           </p>
         </div>
         <div class="industry-card">
-          <h2 style="font-size:1.1rem;margin:0">Quote requests</h2>
+          <h2 class="u-fs-11 u-m-0">Quote requests</h2>
           <p>
             <a href="/request-quote/">Use the quote form</a> — it asks exactly the questions the
             sales team needs, so you get a specification, not a follow-up email.
           </p>
         </div>
         <div class="industry-card">
-          <h2 style="font-size:1.1rem;margin:0">Office hours</h2>
+          <h2 class="u-fs-11 u-m-0">Office hours</h2>
           <p>{site.officeHours} — inquiries answered {site.responseTime}.</p>
         </div>
       </div>

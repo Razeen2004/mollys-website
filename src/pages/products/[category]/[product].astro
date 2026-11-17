@@ -61,14 +61,14 @@ const productSchema = {
     ]}
   />
 
-  <section class="section" style="padding-top:0.5rem">
+  <section class="section u-pt-05">
     <div class="wrap two-col">
       <div>
         <div class="gallery-grid">
           {
             data.gallery.map((g, i) =>
               g.placeholder || !g.src ? (
-                <PhotoPlaceholder shot={g.shot} minHeight={i === 0 ? '260px' : '120px'} />
+                <PhotoPlaceholder shot={g.shot} size={i === 0 ? 'tall' : 'short'} />
               ) : (
                 <img
                   src={g.src}
@@ -84,7 +84,7 @@ const productSchema = {
       </div>
       <div>
         <span class="eyebrow">{category.data.name}</span>
-        <h1 style="font-size:clamp(1.75rem,3.5vw,2.5rem)">{data.name}</h1>
+        <h1 class="u-fs-product-title">{data.name}</h1>
         <p class="lead">{data.shortDescription}</p>
         {
           data.factPills.length > 0 && (
@@ -95,7 +95,7 @@ const productSchema = {
             </ul>
           )
         }
-        <div class="cta-row" style="margin:1.5rem 0">
+        <div class="cta-row u-m-15-0">
           <a class="btn btn-primary" href={`/request-quote/?product=${encodeURIComponent(category.data.name)}`}>
             Request a Quote
           </a>
@@ -135,7 +135,7 @@ const productSchema = {
         }
         {
           data.sizes.length > 0 && (
-            <div style="margin-top:1.5rem">
+            <div class="u-mt-15">
               <SpecTable caption="Available sizes" rows={data.sizes} />
             </div>
           )
@@ -161,7 +161,7 @@ const productSchema = {
           {data.suitableFor.length > 0 && (
             <div>
               <SectionHead title="Suitable for" />
-              <ul class="pills" style="font-size:1rem">
+              <ul class="pills u-fs-1">
                 {data.suitableFor.map((s) => (
                   <li>{s}</li>
                 ))}
@@ -180,7 +180,7 @@ const productSchema = {
   {
     data.faqs.length > 0 && (
       <section class="section cloud">
-        <div class="wrap" style="max-width:52rem">
+        <div class="wrap u-mw-52">
           <SectionHead title="Buying questions" />
           <FaqList faqs={data.faqs} />
         </div>

@@ -102,6 +102,22 @@ for (const file of pages) {
     }
   }
 
+  // ---- Nothing the production CSP would block (see public/_headers) ----
+  // style-src 'self' blocks style="" attributes and inline <style>; script-src
+  // blocks inline scripts and on* handlers. These only fail on Cloudflare, never
+  // in `astro dev`, so they must be caught here. tests/csp-check.mjs covers it in a browser.
+  const styled = document.querySelectorAll('[style]');
+  if (styled.length) fail(rel, `${styled.length} style="" attribute(s) — blocked by CSP; use a class (first: <${styled[0].tagName.toLowerCase()}>)`);
+  else ok();
+  if (document.querySelector('style')) fail(rel, 'inline <style> tag — blocked by CSP');
+  else ok();
+  for (const s of document.querySelectorAll('script:not([src])')) {
+    if (s.getAttribute('type') !== 'application/ld+json') fail(rel, 'inline <script> — blocked by CSP');
+  }
+  const handler = [...document.querySelectorAll('*')].find((el) => [...el.attributes].some((a) => /^on/i.test(a.name)));
+  if (handler) fail(rel, `inline event handler on <${handler.tagName.toLowerCase()}> — blocked by CSP`);
+  else ok();
+
   // ---- No template leakage ----
   if (/\bundefined\b/.test(document.body?.textContent ?? '') || html.includes('[object Object]')) {
     fail(rel, 'template leakage ("undefined"/"[object Object]") in output');

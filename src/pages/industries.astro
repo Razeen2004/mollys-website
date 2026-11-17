@@ -26,14 +26,14 @@ const industries = await getCollection('industries');
   </div>
   <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Industries', href: '/industries/' }]} />
 
-  <section class="section" style="padding-top:1rem">
+  <section class="section u-pt-1">
     <div class="wrap">
       <div class="industry-list">
         {
           industries.map((ind) => (
             <article class="industry-block" id={ind.data.id}>
               <div class="head">
-                <span class="ic" style="color:var(--teal-600)">
+                <span class="ic u-c-teal">
                   <Icon name={ind.data.icon} size={30} />
                 </span>
                 <h2>{ind.data.name}</h2>
@@ -58,7 +58,7 @@ const industries = await getCollection('industries');
   </section>
 
   <section class="section cloud">
-    <div class="wrap" style="max-width:50rem;text-align:center">
+    <div class="wrap u-mw-50 u-ta-center">
       <SectionHead title="Your industry not listed?" center>
         <p>
           The packaging is engineered from the product, not the industry label. Send dimensions,

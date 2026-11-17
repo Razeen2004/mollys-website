@@ -25,13 +25,13 @@ const wa = whatsappLink('Hello, I would like a quote for protective packaging.')
   </div>
   <Breadcrumbs crumbs={[{ label: 'Home', href: '/' }, { label: 'Request a Quote', href: '/request-quote/' }]} />
 
-  <section class="section" style="padding-top:1rem">
+  <section class="section u-pt-1">
     <div class="wrap quote-layout">
       <QuoteForm />
       <aside class="quote-aside" aria-label="What happens next">
         <div class="aside-card">
-          <h2 style="font-size:1.1rem">What happens next</h2>
-          <ol style="padding-left:1.1rem;margin:0">
+          <h2 class="u-fs-11">What happens next</h2>
+          <ol class="u-pl-11 u-m-0">
             <li>Your request goes straight to the export sales team.</li>
             <li>
               We reply by email
@@ -41,7 +41,7 @@ const wa = whatsappLink('Hello, I would like a quote for protective packaging.')
           </ol>
         </div>
         <div class="aside-card">
-          <h2 style="font-size:1.1rem">Prefer WhatsApp?</h2>
+          <h2 class="u-fs-11">Prefer WhatsApp?</h2>
           {
             wa ? (
               <p>
@@ -54,15 +54,15 @@ const wa = whatsappLink('Hello, I would like a quote for protective packaging.')
               </p>
             )
           }
-          <p class="msg-example" style="background:var(--cloud);border-color:var(--line);color:var(--ink)">
-            <b style="color:var(--navy-700)">A good first message:</b><br />
+          <p class="msg-example u-bg-cloud u-bc-line u-c-ink">
+            <b class="u-c-navy">A good first message:</b><br />
             "We ship olive-oil bottles, 750 ml, about 3,000 per month to Germany. Bottle size
             30 × 8 × 8 cm, 1.2 kg. Please recommend packaging and send a price."
           </p>
         </div>
         <div class="aside-card">
-          <h2 style="font-size:1.1rem">Photos &amp; drawings</h2>
-          <p style="margin:0">
+          <h2 class="u-fs-11">Photos &amp; drawings</h2>
+          <p class="u-m-0">
             The form deliberately has no file upload. Mention your photos in the message — we reply
             by email and you attach them there, or send them by WhatsApp.
           </p>

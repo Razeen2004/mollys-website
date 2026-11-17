@@ -1543,3 +1543,46 @@ a:hover {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Utilities — replace former inline style="" attributes, which the CSP
+   (style-src 'self') blocks on Cloudflare. !important reproduces the precedence
+   an inline style had over component and media-query rules.
+   ------------------------------------------------------------------------- */
+.u-pt-1 { padding-top: 1rem !important; }
+.u-pt-05 { padding-top: 0.5rem !important; }
+.u-pl-11 { padding-left: 1.1rem !important; }
+.u-mt-05 { margin-top: 0.5rem !important; }
+.u-mt-075 { margin-top: 0.75rem !important; }
+.u-mt-1 { margin-top: 1rem !important; }
+.u-mt-15 { margin-top: 1.5rem !important; }
+.u-mt-2 { margin-top: 2rem !important; }
+.u-mb-1 { margin-bottom: 1rem !important; }
+.u-m-0 { margin: 0 !important; }
+.u-m-05-0-0 { margin: 0.5rem 0 0 !important; }
+.u-m-075-0-0 { margin: 0.75rem 0 0 !important; }
+.u-m-15-0 { margin: 1.5rem 0 !important; }
+.u-mw-40 { max-width: 40rem !important; }
+.u-mw-46 { max-width: 46rem !important; }
+.u-mw-50 { max-width: 50rem !important; }
+.u-mw-52 { max-width: 52rem !important; }
+.u-minh-50vh { min-height: 50vh !important; }
+.u-minh-240 { min-height: 240px !important; }
+.u-ta-center { text-align: center !important; }
+.u-jc-center { justify-content: center !important; }
+.u-relative { position: relative !important; }
+.u-fs-1 { font-size: 1rem !important; }
+.u-fs-11 { font-size: 1.1rem !important; }
+.u-fs-125 { font-size: 1.25rem !important; }
+.u-fs-product-title { font-size: clamp(1.75rem,3.5vw,2.5rem) !important; }
+.u-c-white { color: #fff !important; }
+.u-c-mist { color: #dbe6f2 !important; }
+.u-c-teal { color: var(--teal-600) !important; }
+.u-c-navy { color: var(--navy-700) !important; }
+.u-c-ink { color: var(--ink) !important; }
+.u-bg-cloud { background: var(--cloud) !important; }
+.u-bc-mist { border-color: #c3d2e2 !important; }
+.u-bc-line { border-color: var(--line) !important; }
+.u-br-lg { border-radius: var(--radius-lg) !important; }
+.photo-ph--tall { min-height: 260px !important; }
+.photo-ph--short { min-height: 120px !important; }

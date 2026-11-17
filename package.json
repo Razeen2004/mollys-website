@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.18"
   },
   "scripts": {
     "dev": "astro dev",
@@ -15,7 +15,8 @@
     "generate:og": "node scripts/generate-og-image.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
     "test:site": "node tests/site-checks.mjs",
-    "verify": "npm run check && npm run build && npm test && npm run test:site"
+    "test:csp": "node tests/csp-check.mjs",
+    "verify": "npm run check && npm run build && npm test && npm run test:site && npm run test:csp"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.4.1",
