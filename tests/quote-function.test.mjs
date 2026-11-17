@@ -137,3 +137,97 @@ test('validation failure returns 400 before any external call', async () => {
   assert.equal(res.status, 400);
   assert.equal(resendCalls.length, 0);
 });
+
+// ---- Regression tests from the 2026-11-16 full-site audit ----
+
+test('retry after a delivery failure is delivered, not suppressed as a duplicate', async () => {
+  const kv = makeKV();
+  const env = { ...ENV, RATE_LIMIT: kv };
+  resendStatus = 500;
+  const first = await run(validBody(), env);
+  assert.equal(first.status, 502);
+  resendStatus = 200;
+  const retry = await run(validBody(), env);
+  assert.equal(retry.status, 200);
+  assert.equal(resendCalls.length, 2, 'the retry must reach Resend');
+});
+
+test('a different quote from the same buyer with an empty message is not a duplicate', async () => {
+  const kv = makeKV();
+  const env = { ...ENV, RATE_LIMIT: kv };
+  await run(validBody({ message: '', productType: 'Air Column Bags' }), env);
+  const res = await run(validBody({ message: '', productType: 'Air Cushion Film' }), env);
+  assert.equal(res.status, 200);
+  assert.equal(resendCalls.length, 2, 'both distinct requests must be delivered');
+});
+
+test('duplicates and failed deliveries do not consume rate-limit quota', async () => {
+  const kv = makeKV();
+  const env = { ...ENV, RATE_LIMIT: kv };
+  resendStatus = 500;
+  for (let i = 0; i < 5; i++) await run(validBody({ message: `fail${i}` }), env);
+  resendStatus = 200;
+  const res = await run(validBody({ message: 'after outage' }), env);
+  assert.equal(res.status, 200, 'an outage must not lock the buyer out');
+});
+
+test('KV errors fail open: the lead is still delivered', async () => {
+  const broken = {
+    async get() { throw new Error('kv down'); },
+    async put() { throw new Error('kv down'); },
+  };
+  const res = await run(validBody(), { ...ENV, RATE_LIMIT: broken });
+  assert.equal(res.status, 200);
+  assert.equal(resendCalls.length, 1);
+});
+
+test('a client clock running ahead of the server is accepted', async () => {
+  const res = await run(validBody({ startedAt: String(Date.now() + 5 * 60_000) }));
+  assert.equal(res.status, 200);
+});
+
+test('a JSON null body returns a structured 400, not an exception', async () => {
+  const res = await onRequest({
+    request: new Request('https://example.com/api/quote', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: 'null',
+    }),
+    env: ENV,
+    next: async () => new Response(null),
+  });
+  assert.equal(res.status, 400);
+  assert.ok((await res.json()).error);
+});
+
+test('a Turnstile network failure returns a structured 403, not an exception', async () => {
+  globalThis.fetch = async (url, init) => {
+    if (String(url).includes('turnstile')) throw new TypeError('network down');
+    resendCalls.push(JSON.parse(init.body));
+    return new Response('{}', { status: 200 });
+  };
+  const res = await run(validBody());
+  assert.equal(res.status, 403);
+  assert.ok((await res.json()).error);
+  assert.equal(resendCalls.length, 0);
+});
+
+test('405 response advertises the allowed method', async () => {
+  const res = await run(undefined, ENV, 'GET');
+  assert.equal(res.headers.get('Allow'), 'POST');
+});
+
+test('KV keys are keyed hashes: not a plain SHA-256 of the IP, and secret-dependent', async () => {
+  const { createHash } = await import('node:crypto');
+  const plainIpHash = createHash('sha256').update('1.2.3.4').digest('hex');
+  const kvA = makeKV();
+  const kvB = makeKV();
+  await run(validBody(), { ...ENV, RATE_LIMIT: kvA });
+  await run(validBody(), { ...ENV, TURNSTILE_SECRET_KEY: 'other-secret', RATE_LIMIT: kvB });
+  const keysA = [...kvA._store.keys()];
+  const keysB = [...kvB._store.keys()];
+  assert.equal(keysA.length, 2);
+  assert.ok(keysA.every((k) => !k.includes(plainIpHash)), 'IP stored as an unkeyed hash (brute-forceable)');
+  assert.ok(keysA.every((k) => !k.includes('ada@example.com')));
+  assert.ok(keysA.every((k) => !keysB.includes(k)), 'hash does not depend on the server secret');
+});
