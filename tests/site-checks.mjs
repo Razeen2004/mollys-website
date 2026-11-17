@@ -55,12 +55,13 @@ for (const file of pages) {
   const desc = document.querySelector('meta[name="description"]')?.getAttribute('content');
   if (!desc) fail(rel, 'missing meta description');
   else {
-    if (desc.length > 165) fail(rel, `meta description too long (${desc.length})`);
+    if (desc.length > 160) fail(rel, `meta description too long (${desc.length})`);
     if (seenDescriptions.has(desc) && !is404) fail(rel, `duplicate description (also on ${seenDescriptions.get(desc)})`);
     seenDescriptions.set(desc, rel);
     ok();
   }
-  if (!document.querySelector('link[rel="canonical"]')) fail(rel, 'missing canonical');
+  const hasCanonical = Boolean(document.querySelector('link[rel="canonical"]'));
+  if (is404 ? hasCanonical : !hasCanonical) fail(rel, is404 ? '404 must not declare a canonical' : 'missing canonical');
   else ok();
   if (!document.querySelector('meta[property="og:title"]')) fail(rel, 'missing og:title');
   else ok();

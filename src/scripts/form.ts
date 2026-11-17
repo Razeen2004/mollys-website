@@ -77,6 +77,7 @@ function initForm(form: HTMLFormElement): void {
   const startedAtInput = form.querySelector<HTMLInputElement>('[data-started-at]');
   const turnstileSlot = form.querySelector<HTMLElement>('[data-turnstile]');
   if (!submitBtn || !turnstileSlot) return;
+  submitBtn.disabled = false;
 
   // Minimum-fill-time signal for the server's bot check.
   if (startedAtInput) startedAtInput.value = String(Date.now());

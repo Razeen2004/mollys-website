@@ -67,7 +67,7 @@ specs:
     value: '[TO CONFIRM]'
     confirmed: false
   - label: Drop-test data
-    value: '[TO CONFIRM — publish when test reports exist]'
+    value: '[TO CONFIRM]'
     confirmed: false
 packagingShipping:
   label: Packaging & shipping

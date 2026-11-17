@@ -17,6 +17,7 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-# The quote endpoint must never be cached
+# Static-asset rule only: _headers does not apply to Pages Function responses.
+# functions/api/quote.ts sets its own headers (JSON, no caching).
 /api/*
   Cache-Control: no-store
