@@ -490,10 +490,11 @@ a:hover {
   }
 }
 
-@media (max-width: 30rem) {
+/* Phones: the sticky bottom bar already carries "Request a Quote", so the
+   header button is dropped to avoid showing it twice (bar shows below 47.5rem). */
+@media (max-width: 47.4375rem) {
   .header-actions .btn {
-    padding-inline: 0.9rem;
-    font-size: 0.875rem;
+    display: none;
   }
 }
 
