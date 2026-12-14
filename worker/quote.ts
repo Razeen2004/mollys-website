@@ -1,6 +1,6 @@
 /// <reference types="@cloudflare/workers-types" />
 /**
- * Quote-request endpoint — Cloudflare Pages Function.
+ * Quote-request endpoint — Cloudflare Worker route (called from worker/index.ts).
  *
  * Flow: parse → honeypot/min-fill-time → server-side validation → Turnstile
  * verification → rate limit + duplicate check (KV, optional) → email via
@@ -21,7 +21,7 @@
  * logged — never names, emails, phone numbers, or message content.
  */
 
-interface Env {
+export interface QuoteEnv {
   TURNSTILE_SECRET_KEY?: string;
   RESEND_API_KEY?: string;
   SALES_EMAIL?: string;
@@ -202,9 +202,22 @@ function duplicateFingerprint(s: QuoteSubmission): string {
   return JSON.stringify(content);
 }
 
-async function handlePost(request: Request, env: Env): Promise<Response> {
+async function handlePost(request: Request, env: QuoteEnv): Promise<Response> {
   const id = crypto.randomUUID().slice(0, 8);
   const ip = request.headers.get('CF-Connecting-IP');
+
+  // Same-origin only: browsers always send Origin on cross-site POSTs.
+  const origin = request.headers.get('Origin');
+  if (origin && origin !== new URL(request.url).origin) {
+    console.log(`quote ${id}: rejected (origin)`);
+    return json(403, { error: 'Request origin not allowed.' });
+  }
+  if (!(request.headers.get('Content-Type') ?? '').toLowerCase().startsWith('application/json')) {
+    return json(415, { error: 'Invalid request.' });
+  }
+  if (Number(request.headers.get('Content-Length') ?? '0') > 32_768) {
+    return json(413, { error: 'Request too large.' });
+  }
 
   let raw: Record<string, unknown>;
   try {
@@ -313,9 +326,9 @@ async function handlePost(request: Request, env: Env): Promise<Response> {
 }
 
 /** Single entry point: POST is the only supported method. */
-export const onRequest: PagesFunction<Env> = async (context) => {
-  if (context.request.method !== 'POST') {
+export async function handleQuoteRequest(request: Request, env: QuoteEnv): Promise<Response> {
+  if (request.method !== 'POST') {
     return json(405, { error: 'Method not allowed.' }, { Allow: 'POST' });
   }
-  return handlePost(context.request, context.env);
-};
+  return handlePost(request, env);
+}

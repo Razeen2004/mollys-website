@@ -3,7 +3,7 @@
 Production website for **Shuoyou Packaging** (trading brand of Guangzhou Shuoyou
 Technology Co., Ltd. / 广州硕优科技有限公司), a factory-direct manufacturer of air-column
 and inflatable protective packaging. Built with Astro + TypeScript, deployed via
-GitHub → Cloudflare Pages, with one Pages Function powering the quote-request form.
+GitHub → Cloudflare Workers (Static Assets), with one Worker route powering the quote-request form.
 
 > ✅ **Name resolved 2026-07-20:** the business license confirms "Shuoyou" (the project
 > brief's "Shouyou" was a typo). Logo, content, and domain (`gzshuoyou.com`) are updated.
@@ -39,7 +39,7 @@ src/
   pages/              routes (file-based; products/[category]/[product] is dynamic)
   scripts/            the only client JS: nav, homepage router, quote form (~2 KB gz)
   styles/             tokens.css (design tokens) + global.css (component system)
-functions/api/quote.ts  Cloudflare Pages Function: validation, Turnstile, rate limit, email
+worker/                Cloudflare Worker (static assets + /api/quote); see DEPLOYMENT.md
 public/_headers         CSP + security headers      public/brand/  approved logo files
 tests/                  unit + function + post-build + responsive + interaction suites
 docs/                   the full project record (see below)

@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 /**
  * Quote-request form. Rendered full on /request-quote/ and compact on the
  * homepage. Submits to the Cloudflare Pages Function at /api/quote (see
- * functions/api/quote.ts): server-side validation, Turnstile verification,
+ * worker/quote.ts): server-side validation, Turnstile verification,
  * rate limiting, and email delivery. Client behavior in src/scripts/form.ts.
  *
  * No file-upload field by design: secure multipart handling (size limits,

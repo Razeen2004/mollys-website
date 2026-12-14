@@ -10,7 +10,7 @@ import {
   parseSubmission,
   validateSubmission,
   buildEmailText,
-} from '../functions/api/quote.ts';
+} from '../worker/quote.ts';
 
 const now = 1_000_000_000_000;
 

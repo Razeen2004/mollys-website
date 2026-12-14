@@ -25,12 +25,10 @@ const ogImageWidth = ogImageProp?.width ?? 1200;
 const ogImageHeight = ogImageProp?.height ?? 630;
 
 /**
- * Indexation safeguard: only the production branch may be indexed.
- * Cloudflare Pages sets CF_PAGES_BRANCH at build time; local/preview builds
- * (any branch other than main) are built with noindex.
+ * Indexation safeguard: only builds with DEPLOY_ENV=production may be indexed.
+ * Unset/anything else (staging, local) is built with noindex.
  */
-const branch = process.env.CF_PAGES_BRANCH;
-const isProduction = branch === 'main';
+const isProduction = process.env.DEPLOY_ENV === 'production';
 const robots = noindex || !isProduction ? 'noindex, nofollow' : 'index, follow';
 
 const jsonLdBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];

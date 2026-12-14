@@ -1,11 +1,11 @@
 /**
- * End-to-end tests of the quote Pages Function with fetch mocked: Turnstile
+ * End-to-end tests of the quote handler with fetch mocked: Turnstile
  * verification outcomes, missing configuration, delivery failure, rate
  * limiting via a fake KV, and the happy path.
  */
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { onRequest } from '../functions/api/quote.ts';
+import { handleQuoteRequest } from '../worker/quote.ts';
 
 const realFetch = globalThis.fetch;
 let turnstileOk = true;
@@ -73,7 +73,7 @@ function validBody(overrides = {}) {
 }
 
 const run = (body, env = ENV, method = 'POST') =>
-  onRequest({ request: makeRequest(body, method), env, next: async () => new Response(null) });
+  handleQuoteRequest(makeRequest(body, method), env);
 
 test('happy path delivers email and returns ok', async () => {
   const res = await run(validBody());
@@ -187,15 +187,14 @@ test('a client clock running ahead of the server is accepted', async () => {
 });
 
 test('a JSON null body returns a structured 400, not an exception', async () => {
-  const res = await onRequest({
-    request: new Request('https://example.com/api/quote', {
+  const res = await handleQuoteRequest(
+    new Request('https://example.com/api/quote', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: 'null',
     }),
-    env: ENV,
-    next: async () => new Response(null),
-  });
+    ENV
+  );
   assert.equal(res.status, 400);
   assert.ok((await res.json()).error);
 });
@@ -230,4 +229,20 @@ test('KV keys are keyed hashes: not a plain SHA-256 of the IP, and secret-depend
   assert.ok(keysA.every((k) => !k.includes(plainIpHash)), 'IP stored as an unkeyed hash (brute-forceable)');
   assert.ok(keysA.every((k) => !k.includes('ada@example.com')));
   assert.ok(keysA.every((k) => !keysB.includes(k)), 'hash does not depend on the server secret');
+});
+
+test('cross-origin POST is rejected', async () => {
+  const req = new Request('https://example.com/api/quote', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example' },
+    body: JSON.stringify(validBody()),
+  });
+  const res = await handleQuoteRequest(req, ENV);
+  assert.equal(res.status, 403);
+  assert.equal(resendCalls.length, 0);
+});
+
+test('non-JSON content type is rejected', async () => {
+  const req = new Request('https://example.com/api/quote', { method: 'POST', body: 'x' });
+  assert.equal((await handleQuoteRequest(req, ENV)).status, 415);
 });

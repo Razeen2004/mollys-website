@@ -1,0 +1,46 @@
+// Cloudflare Workers + Static Assets. Contains NO account identifiers and NO secrets,
+// so the same file deploys to any Cloudflare account. See DEPLOYMENT.md.
+//
+//   Top level  = PRODUCTION  (worker "shuoyou-packaging", gzshuoyou.com)
+//   env.staging = STAGING    (worker "shuoyou-packaging-staging", *.workers.dev)
+//
+// Bindings and secrets are NOT inherited by environments, so each is declared per env.
+// Secrets (set with `wrangler secret put` or the dashboard, never here):
+//   TURNSTILE_SECRET_KEY, RESEND_API_KEY, SALES_EMAIL, QUOTES_FROM_EMAIL
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "shuoyou-packaging",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Only API calls invoke the Worker; pages/images/CSS/JS never do (free + fast).
+    "run_worker_first": ["/api/*"]
+  },
+
+  // RATE_LIMIT KV: no `id` -> Wrangler creates it on first deploy (automatic provisioning).
+  "kv_namespaces": [{ "binding": "RATE_LIMIT" }],
+
+  // Production custom domains: only activate once gzshuoyou.com is on the deploying account.
+  "routes": [
+    { "pattern": "www.gzshuoyou.com", "custom_domain": true },
+    { "pattern": "gzshuoyou.com", "custom_domain": true }
+  ],
+
+  "env": {
+    "staging": {
+      "name": "shuoyou-packaging-staging",
+      "workers_dev": true,
+      "preview_urls": false,
+      "routes": [],
+      "kv_namespaces": [{ "binding": "RATE_LIMIT" }]
+    }
+  }
+}

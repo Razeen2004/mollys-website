@@ -1,7 +1,7 @@
 /**
  * Quote-form client behavior: Turnstile loading, inline validation, submit
  * via fetch to /api/quote, success/failure states, duplicate-submit guard.
- * Server-side validation in functions/api/quote.ts is authoritative — this
+ * Server-side validation in worker/quote.ts is authoritative — this
  * layer exists for fast feedback only.
  */
 

@@ -6,7 +6,7 @@ import type { APIRoute } from 'astro';
  * (belt to the per-page noindex suspenders).
  */
 export const GET: APIRoute = ({ site }) => {
-  const isProduction = process.env.CF_PAGES_BRANCH === 'main';
+  const isProduction = process.env.DEPLOY_ENV === 'production';
   const body = isProduction
     ? `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${new URL('sitemap-index.xml', site).href}\n`
     : `User-agent: *\nDisallow: /\n`;
