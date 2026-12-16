@@ -3,6 +3,7 @@
 //
 //   Top level  = PRODUCTION  (worker "shuoyou-packaging", gzshuoyou.com)
 //   env.staging = STAGING    (worker "shuoyou-packaging-staging", *.workers.dev)
+//   env.renew   = REDESIGN PREVIEW (worker "shuoyou-packaging-renew", *.workers.dev)
 //
 // Bindings and secrets are NOT inherited by environments, so each is declared per env.
 // Secrets (set with `wrangler secret put` or the dashboard, never here):
@@ -37,6 +38,14 @@
   "env": {
     "staging": {
       "name": "shuoyou-packaging-staging",
+      "workers_dev": true,
+      "preview_urls": false,
+      "routes": [],
+      "kv_namespaces": [{ "binding": "RATE_LIMIT" }]
+    },
+    // Side-by-side preview of the redesigned ("renew") site; leaves the staging Worker untouched.
+    "renew": {
+      "name": "shuoyou-packaging-renew",
       "workers_dev": true,
       "preview_urls": false,
       "routes": [],
