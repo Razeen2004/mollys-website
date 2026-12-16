@@ -310,3 +310,17 @@
   .rn-topbar .rn-wrap{justify-content:center}
   .rn-topbar .rn-channels{gap:28px}
 }
+
+/* Scroll reveal (see scripts/reveal.ts). Only elements the script marks are ever hidden. */
+[data-rv]{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+[data-rv].rn-in-view{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){[data-rv]{opacity:1;transform:none;transition:none}}
+
+/* Guide recommendation panel: stack the button under the text on tablets, everything on phones */
+@media (max-width:1100px){
+  .rn-rec{grid-template-columns:minmax(0,170px) minmax(0,1fr)}
+  .rn-rec .rn-btn{grid-column:1 / -1;justify-self:start}
+}
+@media (max-width:560px){
+  .rn-rec{grid-template-columns:1fr}
+}
