@@ -303,3 +303,10 @@
 
 /* Button text stays white inside the header/footer (their generic `a{color:inherit}` rules are more specific than .rn-btn-a) */
 .rn-nav .rn-btn-a,.rn-ft .rn-btn-a,.rn-nav .rn-btn-a:hover,.rn-ft .rn-btn-a:hover{color:#fff}
+
+/* Phones: the top bar carries only email + WhatsApp. */
+@media (max-width:47.4375rem){
+  .rn-topbar .rn-legal{display:none}
+  .rn-topbar .rn-wrap{justify-content:center}
+  .rn-topbar .rn-channels{gap:28px}
+}
