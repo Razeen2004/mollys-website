@@ -1,17 +1,21 @@
 ---
 import { whatsappLink } from '@data/site';
+import { getLang, localePath } from '../i18n';
+import { ui } from '../i18n/ui';
 
 /** Mobile-only sticky conversion bar. WhatsApp slot activates once the number exists. */
-const wa = whatsappLink('Hello, I would like a quote for protective packaging.');
+const lang = getLang(Astro.url);
+const u = ui(lang);
+const wa = whatsappLink(u.waHello);
 ---
 
-<div class="sticky-bar" aria-label="Quick actions">
+<div class="sticky-bar" aria-label={u.quickActions}>
   {
     wa ? (
       <a href={wa} rel="noopener">WhatsApp</a>
     ) : (
-      <a href="/contact/">Contact</a>
+      <a href={localePath('/contact/', lang)}>{u.contactWord}</a>
     )
   }
-  <a class="quote" href="/request-quote/">Request a Quote</a>
+  <a class="quote" href={localePath('/request-quote/', lang)}>{u.requestQuote}</a>
 </div>

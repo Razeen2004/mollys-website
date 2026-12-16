@@ -15,6 +15,33 @@ declare global {
   }
 }
 
+const ZH = document.documentElement.lang.toLowerCase().startsWith('zh');
+const MSG = ZH
+  ? {
+      noSpam: ' 垃圾信息防护组件无法加载。 ',
+      completeCheck: ' 请先完成按钮上方的垃圾信息防护验证。 ',
+      sending: '发送中…',
+      network: ' 网络错误。 ',
+      generic: ' 请检查填写内容后重试。 ',
+      server: {
+        'Request origin not allowed.': ' 请求来源不被允许。 ',
+        'Invalid request.': ' 请求无效。 ',
+        'Request too large.': ' 请求内容过大。 ',
+        'The quote form is not fully configured yet. Please contact us by email or WhatsApp instead.': ' 报价表单暂未完成配置，请改用邮件或 WhatsApp 联系我们。 ',
+        'Spam-protection check failed. Please reload the page and try again.': ' 垃圾信息验证未通过，请刷新页面后重试。 ',
+        'Too many requests. Please try again later or email us directly.': ' 请求过于频繁，请稍后再试或直接发送邮件。 ',
+        'Your request could not be delivered right now.': ' 您的询价暂时无法送达。 ',
+      } as Record<string, string>,
+    }
+  : {
+      noSpam: ' Spam protection could not load. ',
+      completeCheck: ' Please complete the spam-protection check above the button. ',
+      sending: 'Sending…',
+      network: ' Network error. ',
+      generic: ' ',
+      server: {} as Record<string, string>,
+    };
+
 const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
 function loadTurnstile(): Promise<NonNullable<Window['turnstile']>> {
@@ -103,7 +130,7 @@ function initForm(form: HTMLFormElement): void {
       // Turnstile blocked/unreachable: the server will reject without a
       // token, so surface the fallback path instead of a dead submit.
       if (failureBanner && failureReason) {
-        failureReason.textContent = ' Spam protection could not load. ';
+        failureReason.textContent = MSG.noSpam;
         failureBanner.classList.add('show');
       }
     });
@@ -131,8 +158,7 @@ function initForm(form: HTMLFormElement): void {
     const token = window.turnstile?.getResponse(widgetId);
     if (!token) {
       if (failureBanner && failureReason) {
-        failureReason.textContent =
-          ' Please complete the spam-protection check above the button. ';
+        failureReason.textContent = MSG.completeCheck;
         failureBanner.classList.add('show');
         failureBanner.focus();
       }
@@ -142,7 +168,7 @@ function initForm(form: HTMLFormElement): void {
     submitBtn.setAttribute('aria-busy', 'true');
     submitBtn.disabled = true;
     const originalLabel = submitBtn.textContent;
-    submitBtn.textContent = 'Sending…';
+    submitBtn.textContent = MSG.sending;
 
     try {
       const data = Object.fromEntries(new FormData(form).entries());
@@ -161,14 +187,14 @@ function initForm(form: HTMLFormElement): void {
         successBanner?.focus();
       } else {
         if (failureReason) {
-          failureReason.textContent = body.error ? ` ${body.error} ` : ' ';
+          failureReason.textContent = body.error ? (MSG.server[body.error] ?? (ZH ? MSG.generic : ` ${body.error} `)) : MSG.generic;
         }
         window.turnstile?.reset(widgetId);
         failureBanner?.classList.add('show');
         failureBanner?.focus();
       }
     } catch {
-      if (failureReason) failureReason.textContent = ' Network error. ';
+      if (failureReason) failureReason.textContent = MSG.network;
       failureBanner?.classList.add('show');
       failureBanner?.focus();
     } finally {

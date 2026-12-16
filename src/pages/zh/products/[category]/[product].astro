@@ -1,0 +1,235 @@
+---
+import { getCollection } from 'astro:content';
+import { getCategories, getProducts } from '../../../../i18n/content';
+
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import SectionHead from '@components/SectionHead.astro';
+import ProductArt from '@components/ProductArt.astro';
+import SpecTable from '@components/SpecTable.astro';
+import FaqList from '@components/FaqList.astro';
+import PhotoPlaceholder from '@components/PhotoPlaceholder.astro';
+import QuoteBand from '@components/QuoteBand.astro';
+import { site } from '@data/site';
+
+export async function getStaticPaths() {
+  const products = await getProducts('zh'); return products.map((product) => ({
+    params: { category: product.data.category.id, product: product.id },
+    props: { product },
+  }));
+}
+
+interface Props { product: Awaited<ReturnType<typeof getProducts>>[number]; }
+const { product } = Astro.props;
+const data = product.data;
+
+const allCategories = await getCategories('zh');
+const enCategoryName = (await getCollection('categories')).find((c) => c.id === product.data.category.id)!.data.name;
+const category = allCategories.find((c) => c.id === data.category.id)!;
+const related = allCategories.filter((c) => data.related.includes(c.id));
+
+/** Order & sample rows: only rows with data render; unconfirmed get chips. */
+const orderRows = [data.moq, data.leadTime, data.sampleAvailability, data.packagingShipping].filter(
+  (row): row is NonNullable<typeof row> => Boolean(row)
+);
+
+/**
+ * Product schema — intentionally minimal: only verified facts, no offers,
+ * no invented ratings (see docs/06-seo.md).
+ */
+const productSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: data.name,
+  description: data.shortDescription,
+  brand: { '@type': 'Brand', name: site.brand },
+  // No `manufacturer` field: the legal manufacturer is the factory entity, and
+  // per-product attribution is published only once verified per product line.
+  category: category.data.name,
+};
+---
+
+<Base title={data.seo.title} description={data.seo.description} jsonLd={productSchema}>
+  <Breadcrumbs
+    crumbs={[
+      { label: '首页', href: '/zh/' },
+      { label: '产品中心', href: '/zh/products/' },
+      { label: category.data.name, href: `/products/${category.id}/` },
+      { label: data.name, href: `/products/${category.id}/${product.id}/` },
+    ]}
+  />
+
+  <section class="section u-pt-05">
+    <div class="wrap two-col">
+      <div>
+        <div class="gallery-grid">
+          {
+            data.gallery.map((g, i) =>
+              g.placeholder || !g.src ? (
+                <PhotoPlaceholder shot={g.shot} size={i === 0 ? 'tall' : 'short'} />
+              ) : (
+                <img
+                  src={g.src}
+                  alt={g.alt}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  width={g.width ?? 800}
+                  height={g.height ?? 800}
+                />
+              )
+            )
+          }
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">{category.data.name}</span>
+        <h1 class="u-fs-product-title">{data.name}</h1>
+        <p class="lead">{data.shortDescription}</p>
+        {
+          data.factPills.length > 0 && (
+            <ul class="pills">
+              {data.factPills.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+          )
+        }
+        <div class="cta-row u-m-15-0">
+          <a class="btn btn-primary" href={`/zh/request-quote/?product=${encodeURIComponent(enCategoryName)}`}>
+            获取报价
+          </a>
+          <a class="btn btn-secondary" href={`/zh/request-quote/?product=${encodeURIComponent(enCategoryName)}`}>
+            申请样品
+          </a>
+        </div>
+        {
+          orderRows.length > 0 && (
+            <SpecTable caption="订购信息" rows={orderRows.map((r) => ({ label: r.label, value: r.value, confirmed: r.confirmed }))} />
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section cloud">
+    <div class="wrap two-col">
+      <div>
+        <SectionHead title="产品概述" />
+        {data.body?.map((para: string) => <p>{para}</p>)}
+        {
+          data.advantages.length > 0 && (
+            <ul class="check-list">
+              {data.advantages.map((a) => (
+                <li>{a}</li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+      <div>
+        {
+          data.specs.length > 0 && (
+            <SpecTable caption="技术规格" rows={data.specs} />
+          )
+        }
+        {
+          data.sizes.length > 0 && (
+            <div class="u-mt-15">
+              <SpecTable caption="可选尺寸" rows={data.sizes} />
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    (data.customization.length > 0 || data.suitableFor.length > 0) && (
+      <section class="section">
+        <div class="wrap two-col">
+          {data.customization.length > 0 && (
+            <div>
+              <SectionHead title="定制选项" />
+              <ul class="check-list">
+                {data.customization.map((c) => (
+                  <li>{c}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {data.suitableFor.length > 0 && (
+            <div>
+              <SectionHead title="适用于" />
+              <ul class="pills u-fs-1">
+                {data.suitableFor.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+              <p>
+                其他产品？<a href="/zh/custom-packaging/">发送尺寸给我们</a>——每一款袋子都是订单生产。
+              </p>
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    data.faqs.length > 0 && (
+      <section class="section cloud">
+        <div class="wrap u-mw-52">
+          <SectionHead title="采购常见问题" />
+          <FaqList faqs={data.faqs} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    related.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <SectionHead title="相关产品" />
+          <div class="card-grid">
+            {related.map((r) => (
+              <a class="card" href={`/zh/products/${r.id}/`}>
+                <div class="card-img">
+                  <ProductArt art={r.data.art} />
+                </div>
+                <div class="card-body">
+                  <h3>{r.data.name}</h3>
+                  <p>{r.data.shortDescription}</p>
+                  <span class="link-arrow">查看分类</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <QuoteBand
+    product={enCategoryName}
+    title={`获取${data.name}的报价。`}
+    text="请发送产品的尺寸、重量和月用量——我们将回复推荐的规格方案、样品选项及直接报价。"
+  />
+</Base>
+
+<style>
+  .gallery-grid {
+    display: grid;
+    gap: var(--sp-3);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 30rem) {
+    .gallery-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gallery-grid > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

@@ -1,0 +1,130 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import SectionHead from '@components/SectionHead.astro';
+import QuoteBand from '@components/QuoteBand.astro';
+---
+
+<Base
+  title="定制充气包装——依据您的产品尺寸设计"
+  description="只需提供三项尺寸，我们就能设计包装：方案推荐、打样、批量生产。可定制尺寸、气柱数量和 OEM 印刷，订单生产。"
+>
+  <div class="page-hero on-dark">
+    <div class="wrap">
+      <span class="eyebrow">定制包装</span>
+      <h1>三个数字，开启每一款设计。</h1>
+      <p>
+        长、宽、高。再告诉我们重量和产品是什么，我们就围绕它设计包装——先推荐方案，再打样，然后批量生产。
+      </p>
+    </div>
+  </div>
+  <Breadcrumbs crumbs={[{ label: '首页', href: '/zh/' }, { label: '定制包装', href: '/zh/custom-packaging/' }]} />
+
+  <section class="section u-pt-1">
+    <div class="wrap two-col">
+      <div>
+        <SectionHead title="请提供以下信息" />
+        <ul class="check-list">
+          <li><b>产品尺寸</b>——长 × 宽 × 高（大致即可）</li>
+          <li><b>产品重量</b>——防护方案取决于重量，而不仅是尺寸</li>
+          <li><b>产品是什么</b>——附照片最有帮助</li>
+          <li><b>月用量或订单数量</b>——决定产品形式和价格</li>
+          <li><b>目的国</b>——影响纸箱及出口包装建议</li>
+          <li><b>印刷要求</b>——标志、颜色、图案位置（选填）</li>
+        </ul>
+        <p>
+          公制或英制单位均可——请注明您使用的单位。投产前我们会确认所有尺寸。
+        </p>
+        <a class="btn btn-primary" href="/zh/request-quote/">发送您的产品尺寸</a>
+      </div>
+      <figure class="dims-fig" aria-label="示意图：所需的三项产品尺寸——长、宽、高">
+        <svg viewBox="0 0 400 300" aria-hidden="true">
+          <g stroke="#16406E" stroke-width="2.5" fill="#fff">
+            <path d="M90 110 L230 110 L230 230 L90 230 Z"></path>
+            <path d="M90 110 L150 60 L290 60 L230 110 Z" fill="#E7EDF3"></path>
+            <path d="M230 110 L290 60 L290 180 L230 230 Z" fill="#D6EEF2"></path>
+          </g>
+          <g stroke="#C2410C" stroke-width="1.4" fill="none">
+            <line x1="90" y1="252" x2="230" y2="252"></line>
+            <line x1="90" y1="246" x2="90" y2="258"></line>
+            <line x1="230" y1="246" x2="230" y2="258"></line>
+            <line x1="66" y1="110" x2="66" y2="230"></line>
+            <line x1="60" y1="110" x2="72" y2="110"></line>
+            <line x1="60" y1="230" x2="72" y2="230"></line>
+            <line x1="310" y1="66" x2="310" y2="186"></line>
+          </g>
+          <text x="140" y="275" font-size="13" fill="#C2410C">L = 长</text>
+          <text x="20" y="175" font-size="13" fill="#C2410C" transform="rotate(-90 30 175)">H = 高</text>
+          <text x="318" y="130" font-size="13" fill="#C2410C">W</text>
+        </svg>
+        <figcaption>每款设计的起点：这三项尺寸。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section cloud">
+    <div class="wrap">
+      <SectionHead eyebrow="流程" title="从尺寸到送达的纸箱。" />
+      <ol class="steps six">
+        <li><span class="num">01</span><b>发送尺寸</b><p>产品尺寸、重量、数量、目的地。</p></li>
+        <li><span class="num">02</span><b>方案推荐</b><p>提出包装类型、气柱数量和膜材规格。</p></li>
+        <li><span class="num">03</span><b>打样</b><p>在您的真实产品上充气，并做跌落测试。</p></li>
+        <li><span class="num">04</span><b>确认</b><p>确认规格、印刷和条款。</p></li>
+        <li><span class="num">05</span><b>生产</b><p>批量生产，并进行过程检查。</p></li>
+        <li><span class="num">06</span><b>发运</b><p>出口包装，并将单据交给您的货代。</p></li>
+      </ol>
+      <p class="u-mt-15">
+        免费样品（运费由您承担）约 5 天寄出；批量生产通常需要订单确认后 7–15 天。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <SectionHead title="可以定制什么" />
+        <ul class="check-list">
+          <li>袋子尺寸和气柱数量——按产品定制</li>
+          <li>形式：预裁袋、未裁切卷材或纸箱内衬式设计</li>
+          <li>膜厚与产品重量和运输风险相匹配（气柱产品线：50–100 微米）</li>
+          <li>OEM / 品牌印刷</li>
+          <li>多件及套装包装（如多瓶装）</li>
+        </ul>
+      </div>
+      <div>
+        <SectionHead title="样品关" />
+        <p>
+          批量订单不必靠“赌”。投产前，您会收到按您规格制作的样品——把它充气包在真实产品上，自己做跌落测试，并检查是否适合您的纸箱和打包流程。
+        </p>
+        <p>
+          样品免费——您只需承担运费——通常约 5 天寄出。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <QuoteBand
+    title="发送您的产品尺寸。"
+    text="长、宽、高、重量、数量——这些就足够开始了。我们将回复推荐的规格方案和样品选项。"
+  />
+</Base>
+
+<style>
+  .dims-fig {
+    margin: 0;
+    background: var(--cloud);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-5);
+  }
+
+  .dims-fig figcaption {
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--slate);
+  }
+
+  .dims-fig text {
+    font-family: var(--font-body);
+  }
+</style>

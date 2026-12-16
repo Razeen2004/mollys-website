@@ -1,0 +1,132 @@
+---
+import { getIndustries } from '../../i18n/content';
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import SectionHead from '@components/SectionHead.astro';
+import Icon from '@components/Icon.astro';
+import QuoteBand from '@components/QuoteBand.astro';
+
+const industries = await getIndustries('zh');
+---
+
+<Base
+  title="行业与应用——谁在使用气柱包装"
+  description="气柱及充气包装如何在运输中保护电子产品、瓶装、化妆品、玻璃器皿、汽车零部件、家电和电商包裹。"
+>
+  <div class="page-hero on-dark">
+    <div class="wrap">
+      <span class="eyebrow">行业与应用</span>
+      <h1>围绕您的货物而设计。</h1>
+      <p>
+        每个行业的损坏方式各不相同。下面每个板块先点明损坏原因——再给出能够避免它的包装。
+      </p>
+    </div>
+  </div>
+  <Breadcrumbs crumbs={[{ label: '首页', href: '/zh/' }, { label: '行业应用', href: '/zh/industries/' }]} />
+
+  <section class="section u-pt-1">
+    <div class="wrap">
+      <div class="industry-list">
+        {
+          industries.map((ind) => (
+            <article class="industry-block" id={ind.data.id}>
+              <div class="head">
+                <span class="ic u-c-teal">
+                  <Icon name={ind.data.icon} size={30} />
+                </span>
+                <h2>{ind.data.name}</h2>
+              </div>
+              <p class="risk">
+                <b>风险：</b> {ind.data.risk}
+              </p>
+              <p>
+                <b>我们的方案：</b> {ind.data.recommendation}
+              </p>
+              <p class="links">
+                {ind.data.productLinks.map((l) => (
+                  <a href={`/zh${l.href}`}>{l.label}</a>
+                ))}
+                <a class="quote-link" href="/zh/request-quote/">获取报价 →</a>
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section cloud">
+    <div class="wrap u-mw-50 u-ta-center">
+      <SectionHead title="没有找到您的行业？" center>
+        <p>
+          包装是根据产品而设计的，而不是根据行业标签。请发送尺寸、重量和照片——我们围绕它来设计。
+        </p>
+      </SectionHead>
+      <a class="btn btn-primary" href="/zh/custom-packaging/">了解定制包装如何运作</a>
+    </div>
+  </section>
+
+  <QuoteBand />
+</Base>
+
+<style>
+  .industry-list {
+    display: grid;
+    gap: var(--sp-5);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 47.5rem) {
+    .industry-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .industry-block {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-5);
+    scroll-margin-top: 90px;
+  }
+
+  .industry-block .head {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-3);
+  }
+
+  .industry-block h2 {
+    font-size: 1.25rem;
+    margin: 0;
+  }
+
+  .industry-block .ic {
+    display: inline-flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    background: var(--teal-100);
+    flex-shrink: 0;
+  }
+
+  .industry-block .risk {
+    color: var(--slate);
+  }
+
+  .industry-block .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-4);
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .industry-block .quote-link {
+    margin-left: auto;
+    color: var(--orange-600);
+  }
+</style>

@@ -1,5 +1,7 @@
 ---
 import Tbd from './Tbd.astro';
+import { getLang } from '../i18n';
+import { ui } from '../i18n/ui';
 
 /**
  * Specification table. Unconfirmed rows show the amber "to confirm" chip in
@@ -18,9 +20,10 @@ interface Props {
   stack?: boolean;
 }
 const { caption, rows, stack = true } = Astro.props;
+const u = ui(getLang(Astro.url));
 
 function chipDetail(value: string): string | undefined {
-  const m = value.match(/^\[TO CONFIRM(?:\s*[—-]\s*(.+?))?\]$/);
+  const m = value.match(/^\[(?:TO CONFIRM|待确认)(?:\s*[—-]\s*(.+?))?\]$/);
   return m ? (m[1] ?? undefined) : undefined;
 }
 ---
@@ -37,7 +40,7 @@ function chipDetail(value: string): string | undefined {
               row.value
             ) : (
               <>
-                <Tbd label="confirmed at quotation" />
+                <Tbd label={u.tbdConfirmedAtQuote} />
                 {chipDetail(row.value) && <span class="spec-note"> {chipDetail(row.value)}</span>}
               </>
             )}

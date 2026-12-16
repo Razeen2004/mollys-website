@@ -4,10 +4,13 @@
  * site renders through this component so placeholders can be enumerated
  * (grep for `<Tbd` in code, `[TO CONFIRM` in content).
  */
+import { getLang } from '../i18n';
+import { ui } from '../i18n/ui';
+
 interface Props {
   label?: string;
 }
-const { label = 'pending verification' } = Astro.props;
+const { label = ui(getLang(Astro.url)).tbdDefault } = Astro.props;
 ---
 
 <span class="tbd">{label}</span>

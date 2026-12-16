@@ -1,5 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
+import { getLang, localePath } from '../i18n';
+import { getCategories } from '../i18n/content';
 
 /**
  * Quote-request form. Rendered full on /request-quote/ and compact on the
@@ -19,9 +21,71 @@ interface Props {
 }
 const { compact = false, idPrefix = compact ? 'qc' : 'q' } = Astro.props;
 
-const categories = (await getCollection('categories')).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const lang = getLang(Astro.url);
+const zh = lang === 'zh';
+const p = (path: string) => localePath(path, lang);
+/** English names are the submitted values (the sales team reads English); labels are localized. */
+const categoryValues = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+const categoryLabels = Object.fromEntries((await getCategories(lang)).map((c) => [c.id, c.data.name]));
+
+/** UI strings */
+const T = zh
+  ? {
+      thanksStrong: '感谢您——您的询价已发送。',
+      thanks: '我们的销售团队将通过邮件回复您。如有产品照片，请直接回复我们的邮件并附上照片——这有助于我们更快给出推荐方案。',
+      failStrong: '抱歉——您的询价未能发送。',
+      failTail: '请重试，或直接与我们联系——邮箱和 WhatsApp 见',
+      contactPage: '联系页面',
+      name: '姓名', nameHint: '方便我们称呼与回复您。', nameErr: '请填写您的姓名。',
+      company: '公司', companyHint: '选填——帮助我们更有针对性地报价。',
+      email: '商务邮箱', emailHint: '报价单及样品详情将发送至此邮箱。', emailErr: '请填写有效的邮箱地址。',
+      phone: 'WhatsApp / 微信 / 电话', phoneHint: '请包含国家区号（如 +49…），或填写您的微信号。',
+      country: '国家/地区', countryHint: '货物的使用或送达地——会影响包装与运输建议。', countryErr: '请填写您的国家或地区。',
+      product: '包装产品', select: '请选择…', notSure: '不确定——请为我推荐', productHint: '不确定？选择“不确定”，我们会为您推荐。',
+      protectedLabel: '需要保护的产品', protectedPh: '例如：750 毫升葡萄酒瓶', protectedHint: '包装内将放入什么产品。',
+      dims: '大致尺寸', dimsPh: '长 × 宽 × 高，厘米', dimsHint: '大致即可——投产前我们会再确认。',
+      weight: '产品重量', weightPh: '例如：每件 1.2 千克', weightHint: '防护方案取决于重量，而不仅是尺寸。',
+      qty: '预计订购数量', qtyPh: '例如：每月 3,000 件', qtyHint: '大概数字即可用于报价——可按单次或每月填写。',
+      delivery: '要求交货日期', deliveryHint: '时间灵活可留空。',
+      destination: '目的地', destinationPh: '港口或城市，例如：汉堡', destinationHint: '用于提供出口包装与单据方面的建议。',
+      printing: '定制印刷要求', printingPh: '标志、颜色、图案位置——无需印刷可留空', printingHint: '可提供 OEM / 品牌印刷；不需要请留空。',
+      message: '补充说明', messagePh: '您要包装什么产品？易碎部位、交期及其他要求……', messageHint: '有照片或图纸？请在此说明——我们会通过邮件或 WhatsApp 向您索取。',
+      sample: '随报价单寄送免费样品（运费由您承担）。',
+      consentPre: '我同意您使用我的信息回复本次询价，详见', consentLink: '隐私政策', consentErr: '请先确认后再发送。',
+      honeypot: '此栏请留空',
+      testKey: 'Turnstile 测试密钥已启用', testKeyTail: '——上线前请设置',
+      submit: '获取报价',
+      notePre: '您的信息仅用于回复本次询价——详见', noteLink: '隐私政策',
+      noscript: '此表单需要启用 JavaScript 以进行垃圾信息防护。如无法启用，请直接发送邮件或通过 WhatsApp 联系我们——见',
+    }
+  : {
+      thanksStrong: 'Thank you — your request has been sent.',
+      thanks: 'Our sales team will reply to your email. If you have product photos, reply to our email with them attached — photos help us recommend faster.',
+      failStrong: 'Sorry — your request could not be sent.',
+      failTail: 'Please try again, or contact us directly instead — see the',
+      contactPage: 'contact page',
+      name: 'Name', nameHint: 'So we know who to reply to.', nameErr: 'Please enter your name.',
+      company: 'Company', companyHint: 'Optional — helps us tailor the quotation.',
+      email: 'Business email', emailHint: 'Your quotation and sample details are sent here.', emailErr: 'Please enter a valid email address.',
+      phone: 'WhatsApp / WeChat / telephone', phoneHint: 'Include the country code (e.g. +49…), or your WeChat ID.',
+      country: 'Country', countryHint: 'Where the goods are used or delivered — it affects packing and freight advice.', countryErr: 'Please enter your country.',
+      product: 'Packaging product', select: 'Select…', notSure: 'Not sure — recommend for me', productHint: 'Not sure? Choose “Not sure” and we will recommend one.',
+      protectedLabel: 'Product being protected', protectedPh: 'e.g. 750 ml wine bottles', protectedHint: 'What will go inside the packaging.',
+      dims: 'Approximate dimensions', dimsPh: 'L × W × H, cm', dimsHint: 'Approximate is fine — we confirm before production.',
+      weight: 'Product weight', weightPh: 'e.g. 1.2 kg per unit', weightHint: 'Protection is engineered around weight, not just size.',
+      qty: 'Estimated order quantity', qtyPh: 'e.g. 3,000 pcs / month', qtyHint: 'A rough number is enough to price it — per order or per month.',
+      delivery: 'Required delivery date', deliveryHint: 'Leave empty if flexible.',
+      destination: 'Shipping destination', destinationPh: 'Port or city, e.g. Hamburg', destinationHint: 'Used to advise on export packing and documents.',
+      printing: 'Custom printing requirements', printingPh: 'Logo, colors, artwork placement — or leave empty', printingHint: 'OEM / branded printing is available; leave empty if you do not need it.',
+      message: 'Additional details', messagePh: 'What are you packing? Fragile points, timeline, any other requirements…', messageHint: 'Have photos or drawings? Mention them here — we will ask for them by email or WhatsApp.',
+      sample: 'Send a free sample with the quotation (you cover the shipping cost).',
+      consentPre: 'I agree that my details are used to answer this inquiry, as described in the', consentLink: 'privacy policy', consentErr: 'Please confirm before sending.',
+      honeypot: 'Leave this field empty',
+      testKey: 'Turnstile test key active', testKeyTail: '— set',
+      submit: 'Request a Quote',
+      notePre: 'Your details are used only to answer this inquiry — see the', noteLink: 'privacy policy',
+      noscript: 'This form needs JavaScript for spam protection. Without it, please email or WhatsApp us instead — see the',
+    };
 
 /**
  * Turnstile site key. In dev/preview builds without a configured key we fall
@@ -38,121 +102,119 @@ const id = (name: string) => `${idPrefix}-${name}`;
 
 <form class="form-card quote-form rn-form" method="post" action="/api/quote" novalidate data-quote-form>
   <div class="form-banner success" role="status" tabindex="-1" data-success>
-    <strong>Thank you — your request has been sent.</strong> Our sales team will reply
-    to your email. If you have product photos, reply to our email with them attached —
-    photos help us recommend faster.
+    <strong>{T.thanksStrong}</strong> {T.thanks}
   </div>
   <div class="form-banner error" role="alert" tabindex="-1" data-failure>
-    <strong>Sorry — your request could not be sent.</strong>
+    <strong>{T.failStrong}</strong>
     <span data-failure-reason></span>
-    Please try again, or contact us directly instead — see the
-    <a href="/contact/">contact page</a> for email and WhatsApp.
+    {T.failTail}
+    <a href={p('/contact/')}>{T.contactPage}</a>{zh ? '。' : ' for email and WhatsApp.'}
   </div>
 
   <div class="form-grid">
     <div class="field" data-required>
-      <label for={id('name')}>Name <span class="req" aria-hidden="true">*</span></label>
+      <label for={id('name')}>{T.name} <span class="req" aria-hidden="true">*</span></label>
       <input id={id('name')} name="name" autocomplete="name" maxlength="200" required aria-required="true" />
-      <span class="hint">So we know who to reply to.</span>
-      <span class="error-msg" id={id('name-err')}>Please enter your name.</span>
+      <span class="hint">{T.nameHint}</span>
+      <span class="error-msg" id={id('name-err')}>{T.nameErr}</span>
     </div>
     <div class="field">
-      <label for={id('company')}>Company</label>
+      <label for={id('company')}>{T.company}</label>
       <input id={id('company')} name="company" autocomplete="organization" maxlength="200" />
-      <span class="hint">Optional — helps us tailor the quotation.</span>
+      <span class="hint">{T.companyHint}</span>
     </div>
     <div class="field" data-required>
-      <label for={id('email')}>Business email <span class="req" aria-hidden="true">*</span></label>
+      <label for={id('email')}>{T.email} <span class="req" aria-hidden="true">*</span></label>
       <input id={id('email')} type="email" name="email" autocomplete="email" maxlength="254" required aria-required="true" />
-      <span class="hint">Your quotation and sample details are sent here.</span>
-      <span class="error-msg" id={id('email-err')}>Please enter a valid email address.</span>
+      <span class="hint">{T.emailHint}</span>
+      <span class="error-msg" id={id('email-err')}>{T.emailErr}</span>
     </div>
     <div class="field">
-      <label for={id('phone')}>WhatsApp / WeChat / telephone</label>
+      <label for={id('phone')}>{T.phone}</label>
       <input id={id('phone')} type="tel" name="phone" autocomplete="tel" maxlength="40" />
-      <span class="hint">Include the country code (e.g. +49…), or your WeChat ID.</span>
+      <span class="hint">{T.phoneHint}</span>
     </div>
     <div class="field" data-required>
-      <label for={id('country')}>Country <span class="req" aria-hidden="true">*</span></label>
+      <label for={id('country')}>{T.country} <span class="req" aria-hidden="true">*</span></label>
       <input id={id('country')} name="country" autocomplete="country-name" maxlength="100" required aria-required="true" />
-      <span class="hint">Where the goods are used or delivered — it affects packing and freight advice.</span>
-      <span class="error-msg" id={id('country-err')}>Please enter your country.</span>
+      <span class="hint">{T.countryHint}</span>
+      <span class="error-msg" id={id('country-err')}>{T.countryErr}</span>
     </div>
     <div class="field">
-      <label for={id('productType')}>Packaging product</label>
+      <label for={id('productType')}>{T.product}</label>
       <select id={id('productType')} name="productType" data-product-select>
-        <option value="">Select…</option>
-        {categories.map((c) => <option value={c.data.name}>{c.data.name}</option>)}
-        <option value="Not sure">Not sure — recommend for me</option>
+        <option value="">{T.select}</option>
+        {categoryValues.map((c) => <option value={c.data.name}>{categoryLabels[c.id]}</option>)}
+        <option value="Not sure">{T.notSure}</option>
       </select>
-      <span class="hint">Not sure? Choose “Not sure” and we will recommend one.</span>
+      <span class="hint">{T.productHint}</span>
     </div>
     <div class="field">
-      <label for={id('productProtected')}>Product being protected</label>
-      <input id={id('productProtected')} name="productProtected" maxlength="200" placeholder="e.g. 750 ml wine bottles" />
-      <span class="hint">What will go inside the packaging.</span>
+      <label for={id('productProtected')}>{T.protectedLabel}</label>
+      <input id={id('productProtected')} name="productProtected" maxlength="200" placeholder={T.protectedPh} />
+      <span class="hint">{T.protectedHint}</span>
     </div>
     <div class="field">
-      <label for={id('dimensions')}>Approximate dimensions</label>
-      <input id={id('dimensions')} name="dimensions" maxlength="120" placeholder="L × W × H, cm" />
-      <span class="hint">Approximate is fine — we confirm before production.</span>
+      <label for={id('dimensions')}>{T.dims}</label>
+      <input id={id('dimensions')} name="dimensions" maxlength="120" placeholder={T.dimsPh} />
+      <span class="hint">{T.dimsHint}</span>
     </div>
     <div class="field">
-      <label for={id('weight')}>Product weight</label>
-      <input id={id('weight')} name="weight" maxlength="120" placeholder="e.g. 1.2 kg per unit" />
-      <span class="hint">Protection is engineered around weight, not just size.</span>
+      <label for={id('weight')}>{T.weight}</label>
+      <input id={id('weight')} name="weight" maxlength="120" placeholder={T.weightPh} />
+      <span class="hint">{T.weightHint}</span>
     </div>
     <div class="field">
-      <label for={id('quantity')}>Estimated order quantity</label>
-      <input id={id('quantity')} name="quantity" maxlength="120" placeholder="e.g. 3,000 pcs / month" />
-      <span class="hint">A rough number is enough to price it — per order or per month.</span>
+      <label for={id('quantity')}>{T.qty}</label>
+      <input id={id('quantity')} name="quantity" maxlength="120" placeholder={T.qtyPh} />
+      <span class="hint">{T.qtyHint}</span>
     </div>
     {
       !compact && (
         <>
           <div class="field">
-            <label for={id('deliveryDate')}>Required delivery date</label>
+            <label for={id('deliveryDate')}>{T.delivery}</label>
             <input id={id('deliveryDate')} type="date" name="deliveryDate" />
-            <span class="hint">Leave empty if flexible.</span>
+            <span class="hint">{T.deliveryHint}</span>
           </div>
           <div class="field">
-            <label for={id('destination')}>Shipping destination</label>
-            <input id={id('destination')} name="destination" maxlength="200" placeholder="Port or city, e.g. Hamburg" />
-      <span class="hint">Used to advise on export packing and documents.</span>
+            <label for={id('destination')}>{T.destination}</label>
+            <input id={id('destination')} name="destination" maxlength="200" placeholder={T.destinationPh} />
+      <span class="hint">{T.destinationHint}</span>
           </div>
           <div class="field full">
-            <label for={id('printing')}>Custom printing requirements</label>
-            <input id={id('printing')} name="printing" maxlength="300" placeholder="Logo, colors, artwork placement — or leave empty" />
-      <span class="hint">OEM / branded printing is available; leave empty if you do not need it.</span>
+            <label for={id('printing')}>{T.printing}</label>
+            <input id={id('printing')} name="printing" maxlength="300" placeholder={T.printingPh} />
+      <span class="hint">{T.printingHint}</span>
           </div>
         </>
       )
     }
     <div class="field full">
-      <label for={id('message')}>Additional details</label>
-      <textarea id={id('message')} name="message" maxlength="5000" placeholder="What are you packing? Fragile points, timeline, any other requirements…"></textarea>
-      <span class="hint">Have photos or drawings? Mention them here — we will ask for them by email or WhatsApp.</span>
+      <label for={id('message')}>{T.message}</label>
+      <textarea id={id('message')} name="message" maxlength="5000" placeholder={T.messagePh}></textarea>
+      <span class="hint">{T.messageHint}</span>
     </div>
     <div class="field consent full">
       <input id={id('sampleRequest')} type="checkbox" name="sampleRequest" value="yes" />
       <label for={id('sampleRequest')}>
-        Send a free sample with the quotation (you cover the shipping cost).
+        {T.sample}
       </label>
     </div>
     <div class="field consent full" data-required>
       <input id={id('consent')} type="checkbox" name="consent" value="yes" required aria-required="true" />
       <label for={id('consent')}>
-        I agree that my details are used to answer this inquiry, as described in the
-        <a href="/privacy-policy/">privacy policy</a>.
+        {T.consentPre}
+        <a href={p('/privacy-policy/')}>{T.consentLink}</a>{zh ? '。' : '.'}
         <span class="req" aria-hidden="true">*</span>
-        <span class="error-msg" id={id('consent-err')}>Please confirm before sending.</span>
+        <span class="error-msg" id={id('consent-err')}>{T.consentErr}</span>
       </label>
     </div>
   </div>
 
   <!-- Honeypot: hidden from real users; bots that fill it are rejected server-side. -->
   <div class="hp-field" aria-hidden="true">
-    <label for={id('website')}>Leave this field empty</label>
+    <label for={id('website')}>{T.honeypot}</label>
     <input id={id('website')} name="website" tabindex="-1" autocomplete="off" />
   </div>
   <input type="hidden" name="startedAt" value="" data-started-at />
@@ -161,22 +223,21 @@ const id = (name: string) => `${idPrefix}-${name}`;
   {
     usingTestKey && (
       <p class="form-note">
-        <span class="tbd">Turnstile test key active</span> — set
-        <code>PUBLIC_TURNSTILE_SITE_KEY</code> before launch.
+        <span class="tbd">{T.testKey}</span> {T.testKeyTail}
+        <code>PUBLIC_TURNSTILE_SITE_KEY</code>{zh ? '。' : ' before launch.'}
       </p>
     )
   }
 
   {/* Disabled until form.ts runs: a no-JS submit would post form data the JSON endpoint rejects. */}
-  <button class="btn btn-primary btn-block" type="submit" data-submit disabled>Request a Quote</button>
+  <button class="btn btn-primary btn-block" type="submit" data-submit disabled>{T.submit}</button>
   <p class="form-note u-m-075-0-0">
-    Your details are used only to answer this inquiry — see the
-    <a href="/privacy-policy/">privacy policy</a>.
+    {T.notePre}
+    <a href={p('/privacy-policy/')}>{T.noteLink}</a>{zh ? '。' : '.'}
   </p>
   <noscript>
     <p class="form-note">
-      This form needs JavaScript for spam protection. Without it, please email or
-      WhatsApp us instead — see the <a href="/contact/">contact page</a>.
+      {T.noscript} <a href={p('/contact/')}>{T.contactPage}</a>{zh ? '。' : '.'}
     </p>
   </noscript>
 </form>

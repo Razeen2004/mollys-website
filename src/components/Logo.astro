@@ -1,8 +1,10 @@
 ---
 import { site } from '@data/site';
+import { getLang, localePath } from '../i18n';
+const lang = getLang(Astro.url);
 ---
 
-<a class="rn-brand" href="/" aria-label={`${site.brand} — home`}>
+<a class="rn-brand" href={localePath('/', lang)} aria-label={lang === 'zh' ? `${site.brand}（硕优包装）— 首页` : `${site.brand} — home`}>
   <svg width="38" height="38" viewBox="0 0 64 64" aria-hidden="true">
     <path
       class="rn-brand-shield"
@@ -13,5 +15,5 @@ import { site } from '@data/site';
     <rect x="28.25" y="18" width="7.5" height="30.5" rx="3.75" fill="#fff"></rect>
     <rect x="38.75" y="18" width="7.5" height="26" rx="3.75" fill="#fff"></rect>
   </svg>
-  <span class="rn-brand-w"><b>Shuoyou</b><span>Packaging</span></span>
+  <span class="rn-brand-w"><b>Shuoyou</b><span>{lang === 'zh' ? '硕优包装' : 'Packaging'}</span></span>
 </a>

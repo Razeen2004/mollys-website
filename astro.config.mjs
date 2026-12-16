@@ -13,16 +13,16 @@ export default defineConfig({
   trailingSlash: 'always',
   output: 'static',
   i18n: {
-    // English-only at launch; additional locales become /es/…, /de/… without
-    // moving any English URL (see docs/09-cms-and-multilingual-plan.md).
+    // English at the root (unchanged URLs); Simplified Chinese under /zh/.
     defaultLocale: 'en',
-    locales: ['en'],
+    locales: ['en', 'zh'],
     routing: { prefixDefaultLocale: false },
   },
   integrations: [
     sitemap({
       // Legal pages are reachable but not sitemap-worthy.
       filter: (page) => !page.includes('/privacy-policy/') && !page.includes('/terms/'),
+      i18n: { defaultLocale: 'en', locales: { en: 'en', zh: 'zh-CN' } },
     }),
   ],
   build: {

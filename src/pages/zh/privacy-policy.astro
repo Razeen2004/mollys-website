@@ -1,0 +1,66 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Tbd from '@components/Tbd.astro';
+import { site } from '@data/site';
+---
+
+<Base
+  title="隐私政策"
+  description="硕优包装如何处理通过本网站提交的信息：询价、联系方式，以及不使用追踪 Cookie。"
+>
+  <Breadcrumbs crumbs={[{ label: '首页', href: '/zh/' }, { label: '隐私政策', href: '/zh/privacy-policy/' }]} />
+  <section class="section legal u-pt-05">
+    <div class="wrap u-mw-46">
+      <h1>隐私政策</h1>
+      <p class="notice honesty">
+        <b>草案，待法律审核。</b>本政策准确描述了本网站的实际行为，但尚未经律师针对公司目标市场进行审核 <Tbd label="需法律审核" />。生效日期：<Tbd label="上线时确定" />
+      </p>
+
+      <h2>我们是谁</h2>
+      <p>
+        本网站由{site.legalNameZh}（“我们”）运营，经营品牌为硕优包装（{site.brand}），位于中国广州。联系邮箱：{site.salesEmail ?? '销售邮箱'} {!site.salesEmail && <Tbd label="待确认" />}。
+      </p>
+
+      <h2>我们收集什么信息，以及原因</h2>
+      <p>
+        <b>报价及联系表单提交。</b>当您提交报价表单时，我们会收到您填写的信息：姓名、公司、邮箱地址、电话 / WhatsApp 号码、国家/地区，以及您提供的产品和运输信息。我们使用这些信息只有一个目的：回复您的询价并准备报价单。
+      </p>
+      <p>
+        <b>技术处理。</b>表单提交会经过 Cloudflare（我们的托管及垃圾信息防护服务商），并由事务性邮件服务商送达我们的销售邮箱。您的 IP 地址仅为垃圾信息防护和限流而被临时处理；仅以哈希形式短暂存储。我们会记录一条技术性提交记录（随机编号、您的国家/地区、产品类型和送达结果），其中不含姓名、邮箱地址或留言内容。
+      </p>
+
+      <h2>我们不会做什么</h2>
+      <ul>
+        <li>不使用广告或追踪 Cookie。本网站自身不设置任何 Cookie。</li>
+        <li>不使用可识别您身份的数据分析 <Tbd label="如添加分析工具需更新" /></li>
+        <li>除上述处理服务商外，不向第三方出售或分享您的信息。</li>
+      </ul>
+
+      <h2>垃圾信息防护</h2>
+      <p>
+        报价表单由 Cloudflare Turnstile 保护，它可能处理浏览器的技术信号以区分真人与机器人。详情请参阅 Cloudflare 的隐私文档。
+      </p>
+
+      <h2>信息保存期限</h2>
+      <p>
+        询价邮件作为准备和跟进报价所需的日常业务往来，保存在我们的销售邮箱中。保存期限：<Tbd label="待法律审核后确定" />
+      </p>
+
+      <h2>您的权利</h2>
+      <p>
+        您可以随时通过上述邮箱，要求访问、更正或删除您发送给我们的个人信息。根据您所在的司法辖区（如欧盟 / GDPR），您可能还享有其他法定权利 <Tbd label="针对不同辖区的措辞——需法律审核" />。
+      </p>
+
+      <h2>变更</h2>
+      <p>本政策如有变更，将在本页面发布，并注明新的生效日期。</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal h2 {
+    font-size: 1.2rem;
+    margin-top: var(--sp-6);
+  }
+</style>

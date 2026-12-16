@@ -1,0 +1,307 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import SectionHead from '@components/SectionHead.astro';
+import Tbd from '@components/Tbd.astro';
+import QuoteBand from '@components/QuoteBand.astro';
+import { getCertifications } from '../../i18n/content';
+
+const published = getCertifications('zh');
+
+/** Factory photography — taken at the Huizhou Kai Yi Chen facility. */
+const factoryShots = [
+  {
+    src: '/images/factory-production-floor-01.webp',
+    w: 800, h: 800,
+    alt: '生产车间，加工设备之间码放着托盘装的薄膜卷',
+    caption: '生产车间——加工线与薄膜卷',
+  },
+  {
+    src: '/images/factory-production-floor-02.webp',
+    w: 800, h: 800,
+    alt: '生产大厅中，一条分切加工线正在加工宽幅薄膜卷',
+    caption: '运行中的薄膜加工线',
+  },
+  {
+    src: '/images/factory-inflation-seal-testing-station-01.webp',
+    w: 800, h: 800,
+    alt: '操作员在测试工位用台式充气机为气垫卷材充气',
+    caption: '充气测试工位',
+  },
+  {
+    src: '/images/factory-inflation-seal-testing-station-03.webp',
+    w: 800, h: 800,
+    alt: '充气后，双手检查已充气气垫膜的热封处',
+    caption: '充气后手工检查封口完整性',
+  },
+  {
+    src: '/images/factory-quality-inspection-bench-with-a-worker-01.webp',
+    w: 800, h: 800,
+    alt: '操作员在检验台用钢尺测量已充气的气垫',
+    caption: '品控台尺寸检查',
+  },
+  {
+    src: '/images/factory-quality-inspection-bench-with-a-worker-02.webp',
+    w: 800, h: 800,
+    alt: '品控台上用数显卡尺测量薄膜厚度',
+    caption: '用卡尺测量薄膜厚度',
+  },
+  {
+    src: '/images/factory-warehouse-with-packed-cartons-ready-to-ship-01.webp',
+    w: 800, h: 800,
+    alt: '已打包带、码垛好的出口纸箱，等待出货',
+    caption: '已装箱待发运的纸箱',
+  },
+  {
+    src: '/images/factory-warehouse-with-packed-cartons-ready-to-ship-06.webp',
+    w: 800, h: 800,
+    alt: '仓库大厅中，大卷薄膜存放在托盘上',
+    caption: '仓库中的薄膜库存',
+  },
+] as const;
+---
+
+<Base
+  title="生产与品质控制"
+  description="硕优供应的气柱包装如何生产与测试——工艺步骤、过程品质检查，以及 ISO 9001、CE 和 RoHS 文件。"
+>
+  <div class="page-hero on-dark">
+    <div class="wrap">
+      <span class="eyebrow">生产与品质</span>
+      <h1>一家可以放心追问的工厂。</h1>
+      <p>
+        我们公开包装的制作与测试方式——只声明我们能够证明的内容。凡标为琥珀色的项目均待核实，将在有凭证后才发布，而不会提前。
+      </p>
+    </div>
+  </div>
+  <Breadcrumbs crumbs={[{ label: '首页', href: '/zh/' }, { label: '生产与品质', href: '/zh/manufacturing/' }]} />
+
+  <section class="section u-pt-1">
+    <div class="wrap">
+      <SectionHead eyebrow="生产" title="包装是如何制成的。" />
+      <ol class="steps">
+        <li>
+          <span class="num">01</span><b>膜材</b>
+          <p>选用多层薄膜，兼顾保气性和抗穿刺性。气柱产品线：PE + PA 复合膜（70% PE，30% PA），50–100 微米。其他产品线的薄膜按产品规定，并在您的报价单中注明。</p>
+        </li>
+        <li>
+          <span class="num">02</span><b>印刷</b>
+          <p>如有订购，在成型之前完成 OEM / 品牌印刷。</p>
+        </li>
+        <li>
+          <span class="num">03</span><b>成型与封口</b>
+          <p>气柱和阀门采用热封。</p>
+        </li>
+        <li>
+          <span class="num">04</span><b>充气测试</b>
+          <p>对袋子充气，以检验阀门功能和封口完整性。</p>
+        </li>
+        <li>
+          <span class="num">05</span><b>最终检验</b>
+          <p>对照订单检查尺寸、印刷质量和装箱数量。</p>
+        </li>
+        <li>
+          <span class="num">06</span><b>出口包装</b>
+          <p>紧凑的平板包装、纸箱唛头，并为您的货代准备好单据。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section cloud" id="quality">
+    <div class="wrap two-col">
+      <div>
+        <SectionHead eyebrow="品质控制" title="检查什么，何时检查。" />
+        <ul class="check-list">
+          <li>充气测试时检查阀门功能和封口完整性</li>
+          <li>对照确认样品检查尺寸</li>
+          <li>对照确认稿检查印刷颜色和位置</li>
+          <li>发货前检查纸箱数量和包装</li>
+        </ul>
+        <p class="notice honesty">
+          <b>诚信声明：</b>详细的品控流程、抽样比例及任何认证，只有在工厂提供文件确认后才会在此公布。欢迎索取生产照片或任一产品的样品——这份邀请本身就是我们的品质承诺。
+        </p>
+      </div>
+      <div>
+        <SectionHead eyebrow="核实后公布" title="我们不会编造的事实。" />
+        <ul class="tbd-list">
+          <li>工厂规模、产线和员工人数 <Tbd /></li>
+          <li>月产能 <Tbd /></li>
+          <li>跌落测试 / 防护测试数据 <Tbd /></li>
+          <li>封口工艺参数和品控抽样比例 <Tbd /></li>
+        </ul>
+        <p>
+          每一项一经核实就会立即出现在本页——绝不提前一天。已按此方式核实的信息：成立于 2012 年；已向澳大利亚、巴西、法国和新西兰出口；生产地在广东惠州。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="compliance">
+    <div class="wrap">
+      <SectionHead eyebrow="品质与合规" title="证书与测试报告，及其实际适用范围。">
+        <p>
+          展示的是文件、编号和真实范围——而不是堆砌的徽章。以下文件由生产工厂<b>惠州市凯一晨包装材料有限公司</b>（惠州市博罗县）持有，硕优的这些产品线由该工厂生产。持有人名称与各文件上的印刷内容完全一致，因此部分写作“Kaiyichen”。
+        </p>
+      </SectionHead>
+      <div class="cert-grid">
+        {
+          published.map((c) => (
+            <article class="cert-card">
+              <h3>{c.title}</h3>
+              <p class="cert-kind">{c.kind}</p>
+              <dl>
+                <dt>持有人</dt>
+                <dd>{c.holder}</dd>
+                {c.fields.map((f) => (
+                  <>
+                    <dt>{f.label}</dt>
+                    <dd>{f.value}</dd>
+                  </>
+                ))}
+              </dl>
+              <p class="cert-note">{c.note}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="notice u-mt-15">
+        这里列出证书和报告编号，便于您向颁发机构核实。证书文件不在本网站公开；测试报告可在报价时应要求提供。
+      </p>
+    </div>
+  </section>
+
+  <section class="section cloud">
+    <div class="wrap">
+      <SectionHead eyebrow="图片" title="走进生产基地。">
+        <p>
+          拍摄于惠州市凯一晨包装材料有限公司位于惠州市博罗县的生产基地——图中展示的产线就在这里运行。
+        </p>
+      </SectionHead>
+      <div class="shot-grid">
+        {
+          factoryShots.map((s) => (
+            <figure class="shot">
+              <img src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" />
+              <figcaption>{s.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <QuoteBand
+    title="尽管问我们最棘手的问题。"
+    text="材料规格、封口测试、包装细节——请在询价时提出，我们会在报价单中逐一回答。"
+    secondaryLabel="联系销售"
+  />
+</Base>
+
+<style>
+  .tbd-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--sp-4);
+  }
+
+  .tbd-list li {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .shot-grid {
+    display: grid;
+    gap: var(--sp-4);
+    grid-template-columns: 1fr;
+  }
+
+  .shot {
+    margin: 0;
+  }
+
+  .shot img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    display: block;
+  }
+
+  .shot figcaption {
+    font-size: 0.85rem;
+    color: var(--slate);
+    padding-top: 0.5rem;
+  }
+
+  .cert-grid {
+    display: grid;
+    gap: var(--sp-4);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 48rem) {
+    .cert-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .cert-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: var(--sp-4);
+  }
+
+  .cert-card h3 {
+    margin: 0 0 0.25rem;
+  }
+
+  .cert-kind {
+    margin: 0 0 0.9rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--teal-600);
+    font-weight: 600;
+  }
+
+  .cert-card dl {
+    margin: 0 0 0.9rem;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.35rem 0.9rem;
+    font-size: 0.92rem;
+  }
+
+  .cert-card dt {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .cert-card dd {
+    margin: 0;
+  }
+
+  .cert-note {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--slate);
+    border-top: 1px solid var(--line);
+    padding-top: 0.75rem;
+  }
+
+  @media (min-width: 37.5rem) {
+    .shot-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .shot-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

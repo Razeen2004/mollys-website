@@ -1,0 +1,92 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import QuoteForm from '@components/QuoteForm.astro';
+import Tbd from '@components/Tbd.astro';
+import { site, whatsappLink } from '@data/site';
+
+const wa = whatsappLink('你好，我想咨询防护包装的报价。');
+---
+
+<Base
+  title="获取报价——气柱及充气包装"
+  description="直接获取气柱及充气包装的报价。发送尺寸、数量和目的地——获得规格方案和价格。"
+>
+  <div class="page-hero on-dark">
+    <div class="wrap">
+      <span class="eyebrow">获取报价</span>
+      <h1>告诉我们您运输什么，工程设计交给我们。</h1>
+      <p>
+        只有姓名、邮箱和国家/地区为必填项——其余内容只是让报价更快、更准确。
+      </p>
+    </div>
+  </div>
+  <Breadcrumbs crumbs={[{ label: '首页', href: '/zh/' }, { label: '获取报价', href: '/zh/request-quote/' }]} />
+
+  <section class="section u-pt-1">
+    <div class="wrap quote-layout">
+      <QuoteForm />
+      <aside class="quote-aside" aria-label="后续流程">
+        <div class="aside-card">
+          <h2 class="u-fs-11">后续流程</h2>
+          <ol class="u-pl-11 u-m-0">
+            <li>您的询价将直接送达外贸销售团队。</li>
+            <li>我们将通过邮件在 12 小时内回复。</li>
+            <li>您将收到推荐的规格方案和价格；如有需要，还可获得样品选项。</li>
+          </ol>
+        </div>
+        <div class="aside-card">
+          <h2 class="u-fs-11">更习惯 WhatsApp？</h2>
+          {
+            wa ? (
+              <p>
+                直接给我们留言：<a href={wa} rel="noopener">打开 WhatsApp 对话</a>。
+              </p>
+            ) : (
+              <p>
+                WhatsApp 号码 <Tbd label="待确认" />——确认后将显示在此处和页眉中。
+              </p>
+            )
+          }
+          <p class="msg-example u-bg-cloud u-bc-line u-c-ink">
+            <b class="u-c-navy">一条好的首次留言：</b><br />
+            “我们每月向德国发运约 3,000 瓶 750 毫升橄榄油。瓶子尺寸 30 × 8 × 8 厘米，重 1.2 千克。请推荐包装并报价。”
+          </p>
+        </div>
+        <div class="aside-card">
+          <h2 class="u-fs-11">照片与图纸</h2>
+          <p class="u-m-0">
+            本表单特意不设文件上传。请在留言中提及您的照片——我们通过邮件回复后，您可在邮件中附上，或通过 WhatsApp 发送。
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .quote-layout {
+    display: grid;
+    gap: var(--sp-6);
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  @media (min-width: 57.5rem) {
+    .quote-layout {
+      grid-template-columns: 1.5fr 1fr;
+    }
+  }
+
+  .aside-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: var(--sp-5);
+    margin-bottom: var(--sp-4);
+    background: #fff;
+  }
+
+  .aside-card li {
+    margin-bottom: 0.5rem;
+  }
+</style>

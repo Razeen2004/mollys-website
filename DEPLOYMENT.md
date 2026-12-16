@@ -122,3 +122,11 @@ Git: revert the commit on `main`; Workers Builds redeploys.
 `npm audit` monthly; update with `npm outdated`. Content edits: see `docs/08-content-editing.md`.
 Known: `npm audit` reports advisories in Astro ≤7.4.6 (mostly SSR/dev-server features this static site does not use);
 upgrading Astro 5 → 7 is a major migration and is deferred pending approval.
+
+## Languages (English + Simplified Chinese)
+
+- English lives at the root (`/…`, URLs unchanged); Simplified Chinese lives under `/zh/…`.
+- The language switcher (top right of the header) links each page to its counterpart. `hreflang` alternates and the sitemap are generated automatically.
+- Chinese pages are `src/pages/zh/**` (copies of the English pages with translated text). Product, category, FAQ, industry and certificate translations are overlays in `src/i18n/zh/*.ts`; shared UI strings are in `src/i18n/ui.ts` and `QuoteForm.astro`.
+- When you change English copy, make the matching change in the Chinese file. Spec values marked `[待确认]` stay unconfirmed exactly like `[TO CONFIRM]`.
+- Quote form submissions keep English product names as values, so the sales team sees the same data from both languages.

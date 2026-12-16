@@ -8,6 +8,8 @@ interface Props {
   /** Frame height; a class rather than a style attribute, which the CSP blocks. */
   size?: 'tall' | 'short';
 }
+import { getLang } from '../i18n';
+const zh = getLang(Astro.url) === 'zh';
 const { shot, size } = Astro.props;
 ---
 
@@ -17,6 +19,6 @@ const { shot, size } = Astro.props;
     <circle cx="9" cy="10" r="1.8"></circle>
     <path d="M3 16l5-4 4 3 3-2 6 4"></path>
   </svg>
-  <b>Photo placeholder</b>
-  <span>Required shot: {shot}</span>
+  <b>{zh ? '图片占位' : 'Photo placeholder'}</b>
+  <span>{zh ? '需要拍摄：' : 'Required shot: '}{shot}</span>
 </div>

@@ -1,12 +1,19 @@
 ---
-import { getCollection } from 'astro:content';
 import { site, whatsappLink } from '@data/site';
 import Tbd from './Tbd.astro';
 import Logo from './Logo.astro';
+import { getLang, localePath } from '../i18n';
+import { ui } from '../i18n/ui';
+import { getCategories } from '../i18n/content';
 
-const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
+const lang = getLang(Astro.url);
+const u = ui(lang);
+const p = (path: string) => localePath(path, lang);
+const categories = await getCategories(lang);
 const wa = whatsappLink();
 const year = new Date().getFullYear();
+const legal = lang === 'zh' ? site.legalNameZh : site.legalName;
+const address = lang === 'zh' ? '广州市兴达农贸市场商业楼二楼' : site.address;
 ---
 
 <footer class="rn-ft">
@@ -14,57 +21,55 @@ const year = new Date().getFullYear();
     <div class="rn-split rn-ft-split">
       <div class="rn-a4">
         <Logo />
-        <p class="rn-ft-about">
-          Air-column and inflatable protective packaging for international B2B buyers — made to order in Guangdong.
-        </p>
+        <p class="rn-ft-about">{u.footerAbout}</p>
       </div>
       <nav class="rn-b8 rn-ft-cols" aria-label="Footer">
         <div>
-          <h2>Products</h2>
+          <h2>{u.products}</h2>
           <ul>
-            {categories.map((c) => <li><a href={`/products/${c.id}/`}>{c.data.name}</a></li>)}
+            {categories.map((c) => <li><a href={p(`/products/${c.id}/`)}>{c.data.name}</a></li>)}
           </ul>
         </div>
         <div>
-          <h2>Company</h2>
+          <h2>{u.company}</h2>
           <ul>
-            <li><a href="/about/">About Us</a></li>
-            <li><a href="/manufacturing/">Manufacturing &amp; Quality</a></li>
-            <li><a href="/industries/">Industries</a></li>
-            <li><a href="/custom-packaging/">Custom Packaging</a></li>
-            <li><a href="/faq/">FAQ</a></li>
-            <li><a href="/contact/">Contact</a></li>
+            <li><a href={p('/about/')}>{u.aboutUs}</a></li>
+            <li><a href={p('/manufacturing/')}>{u.mfgQuality}</a></li>
+            <li><a href={p('/industries/')}>{u.nav.industries}</a></li>
+            <li><a href={p('/custom-packaging/')}>{u.nav.custom}</a></li>
+            <li><a href={p('/faq/')}>{u.nav.faq}</a></li>
+            <li><a href={p('/contact/')}>{u.nav.contact}</a></li>
           </ul>
         </div>
         <div>
-          <h2>Contact</h2>
+          <h2>{u.nav.contact}</h2>
           <ul>
-            <li class="rn-ft-strong">{site.legalName}</li>
+            <li class="rn-ft-strong">{legal}</li>
             <li class="rn-ft-text">
-              {site.address ?? <>{site.city}, {site.country} <Tbd label="full address to confirm" /></>}
+              {address ?? <>{site.city}, {site.country} <Tbd label={u.fullAddressToConfirm} /></>}
             </li>
             <li>
               {
                 site.salesEmail ? (
                   <a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a>
                 ) : (
-                  <>Email <Tbd label="to confirm" /></>
+                  <>Email <Tbd label={u.toConfirm} /></>
                 )
               }
             </li>
-            <li>{wa ? <a href={wa} rel="noopener">WhatsApp</a> : <>WhatsApp <Tbd label="to confirm" /></>}</li>
-            <li class="rn-ft-cta"><a class="rn-btn rn-btn-a" href="/request-quote/">Request a Quote</a></li>
+            <li>{wa ? <a href={wa} rel="noopener">WhatsApp</a> : <>WhatsApp <Tbd label={u.toConfirm} /></>}</li>
+            <li class="rn-ft-cta"><a class="rn-btn rn-btn-a" href={p('/request-quote/')}>{u.requestQuote}</a></li>
           </ul>
         </div>
       </nav>
     </div>
     <div class="rn-ft-legal">
       <p>
-        © {year} {site.legalName} All rights reserved. {site.brand} is the trading brand of {site.legalName}
+        © {year} {legal} {u.rights} {u.tradingBrand(lang === 'zh' ? '硕优包装（Shuoyou Packaging）' : site.brand, legal)}
       </p>
       <p class="rn-ft-links">
-        <a href="/privacy-policy/">Privacy Policy</a>
-        <a href="/terms/">Terms of Use</a>
+        <a href={p('/privacy-policy/')}>{u.privacy}</a>
+        <a href={p('/terms/')}>{u.terms}</a>
       </p>
     </div>
   </div>

@@ -1,5 +1,7 @@
 ---
 import Tbd from './Tbd.astro';
+import { getLang } from '../i18n';
+import { ui } from '../i18n/ui';
 
 interface Faq {
   question: string;
@@ -10,6 +12,7 @@ interface Props {
   faqs: Faq[];
 }
 const { faqs } = Astro.props;
+const u = ui(getLang(Astro.url));
 ---
 
 {
@@ -22,7 +25,7 @@ const { faqs } = Astro.props;
           {!faq.confirmed && (
             <>
               {' '}
-              <Tbd label="being verified" />
+              <Tbd label={u.tbdBeingVerified} />
             </>
           )}
         </p>

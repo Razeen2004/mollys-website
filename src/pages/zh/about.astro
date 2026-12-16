@@ -1,0 +1,91 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import SectionHead from '@components/SectionHead.astro';
+import Tbd from '@components/Tbd.astro';
+import QuoteBand from '@components/QuoteBand.astro';
+import { site } from '@data/site';
+---
+
+<Base
+  title={`关于硕优包装 | ${site.legalNameZh}`}
+  description="硕优包装（Shuoyou Packaging）——订单生产气柱防护包装的出口供应商，产品由惠州 ISO 9001 认证工厂生产。"
+>
+  <div class="page-hero on-dark">
+    <div class="wrap">
+      <span class="eyebrow">关于我们</span>
+      <h1>包装背后的工厂。</h1>
+      <p>
+        硕优包装（{site.legalNameZh}，{site.legalName}）从中国广州向海外 B2B 客户供应气柱及充气式防护包装——在惠州的认证生产基地按订单生产。
+      </p>
+    </div>
+  </div>
+  <Breadcrumbs crumbs={[{ label: '首页', href: '/zh/' }, { label: '关于我们', href: '/zh/about/' }]} />
+
+  <section class="section u-pt-1">
+    <div class="wrap two-col">
+      <div>
+        <SectionHead title="我们是谁" />
+        <p>
+          <b>硕优包装（Shuoyou Packaging）</b>是<b>{site.legalNameZh}</b>的经营品牌 {!site.legalNameConfirmed && <Tbd label="公司名称写法待核实" />}，是一家位于中国广州、经营气柱及充气式防护包装系列产品的外贸销售公司。
+        </p>
+        <p>
+          我们供应让易碎品在快递网络和出口运输中完好无损的包装：气柱袋、气垫膜、填充气袋、气泡膜、边角防护，以及在您打包台为它们充气的机器——此外还有牛皮纸包装和缠绕膜与胶带。
+        </p>
+        <p>
+          生产在<b>惠州市凯一晨包装材料有限公司</b>位于惠州的工厂进行，这是与我们合作、通过 ISO 9001:2015 认证的工厂——证书编号和范围已公布在<a href="/zh/manufacturing/#compliance">生产与品质页面</a>。我们的业务以出口为导向，以直接沟通为基础：按您的产品尺寸定制、OEM 印刷、批量订单前先打样，并由同一位销售联系人通过邮件和 WhatsApp，从首次询价一直跟进到出货单据。
+        </p>
+      </div>
+      <div>
+        <SectionHead title="公司信息" />
+        <table class="spec-table stack">
+          <caption class="visually-hidden">公司信息</caption>
+          <tbody>
+            <tr><th scope="row">公司全称</th><td>{site.legalNameZh}（{site.legalName}）</td></tr>
+            <tr><th scope="row">经营品牌</th><td>硕优包装（{site.brand}）</td></tr>
+            <tr><th scope="row">注册地址</th><td>广州市兴达农贸市场商业楼二楼</td></tr>
+            <tr><th scope="row">生产基地</th><td>中国广东省惠州市</td></tr>
+            <tr><th scope="row">工厂运营方</th><td>惠州市凯一晨包装材料有限公司</td></tr>
+            <tr><th scope="row">成立时间</th><td>{site.foundedYear ?? <Tbd />} 年</td></tr>
+            <tr><th scope="row">已服务的出口市场</th><td>澳大利亚、巴西、法国、新西兰</td></tr>
+          </tbody>
+        </table>
+        <p class="form-note u-mt-075">
+          此表中的每一项信息都是核实后才发布的——详见我们在<a href="/zh/manufacturing/">生产与品质页面</a>上的诚信声明。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cloud">
+    <div class="wrap">
+      <SectionHead title="我们如何与出口客户合作" />
+      <div class="card-grid">
+        <div class="industry-card">
+          <h3>规格优先的报价</h3>
+          <p>
+            报价基于您产品的尺寸和重量，而不是通用价目表。您得到的是可以比较的规格方案，而不仅仅是一个数字。
+          </p>
+        </div>
+        <div class="industry-card">
+          <h3>先打样再批量</h3>
+          <p>
+            每一款定制设计都可以先打样，并在您的真实产品上测试，然后再决定是否投产。
+          </p>
+        </div>
+        <div class="industry-card">
+          <h3>一位直接联系人</h3>
+          <p>
+            从首次询价到出货单据，您始终与同一个外贸销售团队通过邮件或 WhatsApp 沟通。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <QuoteBand
+    title="与销售团队聊聊。"
+    text="索取规格方案、样品或生产照片——选择最能让您确信的方式。"
+    secondaryLabel="联系销售"
+  />
+</Base>

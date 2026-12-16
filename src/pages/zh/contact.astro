@@ -1,0 +1,117 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import SectionHead from '@components/SectionHead.astro';
+import Tbd from '@components/Tbd.astro';
+import { site, whatsappLink } from '@data/site';
+
+const wa = whatsappLink('你好，我想咨询贵司的包装产品。');
+---
+
+<Base
+  title={`联系硕优包装 | ${site.legalNameZh}`}
+  description="联系硕优包装外贸销售团队——通过邮件、WhatsApp 或报价表单咨询气柱及充气式防护包装。"
+>
+  <div class="page-hero on-dark">
+    <div class="wrap">
+      <span class="eyebrow">联系我们</span>
+      <h1>联系外贸销售团队。</h1>
+      <p>
+        获取报价最快的方式是填写<a class="u-c-white" href="/zh/request-quote/">报价表单</a>——其他事宜请使用下方任一渠道。
+      </p>
+    </div>
+  </div>
+  <Breadcrumbs crumbs={[{ label: '首页', href: '/zh/' }, { label: '联系我们', href: '/zh/contact/' }]} />
+
+  <section class="section u-pt-1">
+    <div class="wrap">
+      <div class="channel-grid">
+        <div class="industry-card">
+          <h2 class="u-fs-11 u-m-0">邮箱</h2>
+          <p>
+            {
+              site.salesEmail ? (
+                <>
+                  <a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a>
+                  <br />
+                  Molly——外贸销售经理
+                </>
+              ) : (
+                <>销售邮箱 <Tbd label="地址待确认" />——请先使用报价表单。</>
+              )
+            }
+          </p>
+        </div>
+        <div class="industry-card">
+          <h2 class="u-fs-11 u-m-0">WhatsApp</h2>
+          <p>
+            {
+              wa ? (
+                <a href={wa} rel="noopener">打开 WhatsApp 对话</a>
+              ) : (
+                <>号码 <Tbd label="待确认" />——核实后将显示在此处。</>
+              )
+            }
+          </p>
+        </div>
+        <div class="industry-card">
+          <h2 class="u-fs-11 u-m-0">询价</h2>
+          <p>
+            <a href="/zh/request-quote/">使用报价表单</a>——表单包含销售团队所需的全部问题，让您直接得到规格方案，而不是再收到一封追问邮件。
+          </p>
+        </div>
+        <div class="industry-card">
+          <h2 class="u-fs-11 u-m-0">办公时间</h2>
+          <p>周一至周日 8:30–22:00（北京时间，UTC+8）——询价将在 12 小时内回复。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cloud">
+    <div class="wrap two-col">
+      <div>
+        <SectionHead title="公司与地址" />
+        <table class="spec-table stack">
+          <caption class="visually-hidden">公司地址信息</caption>
+          <tbody>
+            <tr><th scope="row">公司全称</th><td>{site.legalNameZh} {!site.legalNameConfirmed && <Tbd label="写法待核实" />}（{site.legalName}）</td></tr>
+            <tr><th scope="row">经营品牌</th><td>硕优包装（{site.brand}）</td></tr>
+            <tr><th scope="row">注册地址</th><td>广州市兴达农贸市场商业楼二楼</td></tr>
+            <tr><th scope="row">生产基地</th><td>中国广东省惠州市</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <SectionHead title="来信之前" />
+        <p>为尽快获得有用的答复，请包含：</p>
+        <ul class="check-list">
+          <li>您运输的产品（附照片最有帮助）</li>
+          <li>产品尺寸和重量</li>
+          <li>预计数量和目的国</li>
+        </ul>
+        <a class="btn btn-primary" href="/zh/request-quote/">获取报价</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .channel-grid {
+    display: grid;
+    gap: var(--sp-4);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 37.5rem) {
+    .channel-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .channel-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

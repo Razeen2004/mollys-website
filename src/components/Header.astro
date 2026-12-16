@@ -1,39 +1,45 @@
 ---
-import { getCollection } from 'astro:content';
 import { site, whatsappLink } from '@data/site';
 import Tbd from './Tbd.astro';
 import Logo from './Logo.astro';
+import { getLang, localePath, counterpartPath } from '../i18n';
+import { ui } from '../i18n/ui';
+import { getCategories } from '../i18n/content';
 
-const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
-const wa = whatsappLink('Hello, I would like a quote for protective packaging.');
+const lang = getLang(Astro.url);
+const u = ui(lang);
+const p = (path: string) => localePath(path, lang);
+const categories = await getCategories(lang);
+const wa = whatsappLink(u.waHello);
 const currentPath = Astro.url.pathname;
+const switchHref = counterpartPath(currentPath, lang);
 
 const navLinks = [
-  { href: '/custom-packaging/', label: 'Custom Packaging' },
-  { href: '/industries/', label: 'Industries' },
-  { href: '/manufacturing/', label: 'Manufacturing' },
-  { href: '/about/', label: 'About' },
-  { href: '/faq/', label: 'FAQ' },
+  { href: p('/custom-packaging/'), label: u.nav.custom },
+  { href: p('/industries/'), label: u.nav.industries },
+  { href: p('/manufacturing/'), label: u.nav.manufacturing },
+  { href: p('/about/'), label: u.nav.about },
+  { href: p('/faq/'), label: u.nav.faq },
 ];
 const isCurrent = (href: string) => (currentPath === href ? 'page' : undefined);
 ---
 
 <div class="rn-topbar">
   <div class="rn-wrap">
-    <span class="rn-legal">{site.legalName} · protective packaging, made to order</span>
+    <span class="rn-legal">{lang === 'zh' ? `${site.legalNameZh} · ${u.tagline}` : `${site.legalName} · ${u.tagline}`}</span>
     <span class="rn-channels">
       {
         site.salesEmail ? (
           <a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a>
         ) : (
-          <span>Email <Tbd label="address to confirm" /></span>
+          <span>Email <Tbd label={u.emailToConfirm} /></span>
         )
       }
       {
         wa ? (
           <a href={wa} rel="noopener">WhatsApp</a>
         ) : (
-          <span>WhatsApp <Tbd label="number to confirm" /></span>
+          <span>WhatsApp <Tbd label={u.numberToConfirm} /></span>
         )
       }
     </span>
@@ -44,10 +50,10 @@ const isCurrent = (href: string) => (currentPath === href ? 'page' : undefined);
   <div class="rn-wrap">
     <div class="rn-nav-in">
       <Logo />
-      <nav aria-label="Primary" class="rn-nav-c">
+      <nav aria-label={u.primary} class="rn-nav-c">
         <div class="rn-ni">
           <button class="rn-t" type="button" aria-haspopup="true">
-            Products
+            {u.products}
             <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
               <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6"></path>
             </svg>
@@ -55,7 +61,7 @@ const isCurrent = (href: string) => (currentPath === href ? 'page' : undefined);
           <div class="rn-mega">
             {
               categories.map((c) => (
-                <a href={`/products/${c.id}/`}>
+                <a href={p(`/products/${c.id}/`)}>
                   {c.data.image ? (
                     <img src={c.data.image.src} alt="" width="64" height="48" loading="lazy" />
                   ) : (
@@ -75,7 +81,7 @@ const isCurrent = (href: string) => (currentPath === href ? 'page' : undefined);
                 </a>
               ))
             }
-            <a class="rn-mega-all" href="/products/">All products →</a>
+            <a class="rn-mega-all" href={p('/products/')}>{u.allProducts}</a>
           </div>
         </div>
         {
@@ -97,16 +103,29 @@ const isCurrent = (href: string) => (currentPath === href ? 'page' : undefined);
             </a>
           )
         }
-        <a class="rn-btn rn-btn-a rn-btn-nav" href="/request-quote/">Request a Quote</a>
-        <button class="rn-nav-m rn-btn rn-btn-o" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="rn-mnav" data-menu-toggle>
-          Menu
+        <a
+          class="rn-lang"
+          href={switchHref}
+          hreflang={lang === 'zh' ? 'en' : 'zh-CN'}
+          lang={lang === 'zh' ? 'en' : 'zh-CN'}
+          aria-label={u.langSwitchLabel}
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9Z"></path>
+          </svg>
+          {u.langSwitch}
+        </a>
+        <a class="rn-btn rn-btn-a rn-btn-nav" href={p('/request-quote/')}>{u.requestQuote}</a>
+        <button class="rn-nav-m rn-btn rn-btn-o" type="button" aria-label={u.openMenu} aria-expanded="false" aria-controls="rn-mnav" data-menu-toggle>
+          {u.menu}
         </button>
       </div>
     </div>
-    <nav id="rn-mnav" class="rn-mnav" aria-label="Mobile" hidden>
-      <a href="/products/">Products</a>
+    <nav id="rn-mnav" class="rn-mnav" aria-label={u.mobile} hidden>
+      <a href={p('/products/')}>{u.products}</a>
       {navLinks.map((l) => <a href={l.href}>{l.label}</a>)}
-      <a href="/contact/">Contact</a>
+      <a href={p('/contact/')}>{u.nav.contact}</a>
       {wa && <a href={wa} rel="noopener">WhatsApp</a>}
     </nav>
   </div>

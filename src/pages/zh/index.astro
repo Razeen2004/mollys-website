@@ -1,0 +1,370 @@
+---
+import { getCategories, getIndustries } from '../../i18n/content';
+import Base from '@layouts/Base.astro';
+import ProductArt from '@components/ProductArt.astro';
+import Icon from '@components/Icon.astro';
+import QuoteForm from '@components/QuoteForm.astro';
+import { site } from '@data/site';
+
+const categories = await getCategories('zh');
+const industries = await getIndustries('zh');
+const cat = (id: string) => {
+  const c = categories.find((x) => x.id === id);
+  if (!c) throw new Error(`Homepage: category "${id}" missing`);
+  return c;
+};
+const heroMain = cat('air-column-bags').data.image;
+const heroMachine = cat('air-cushion-machines').data.image;
+const imgFor = (id: string) => cat(id).data.image;
+
+/** Bento layout of the product range (design: 7/5 · 5/7 · 6/6 grid). Data comes from the content collection. */
+const bento = [
+  { type: 'big', id: 'air-column-bags' },
+  { type: 'stack', ids: ['air-cushion-film', 'void-fill-air-bags'] },
+  { type: 'stack', ids: ['air-bubble-film', 'edge-corner-protection'] },
+  { type: 'big', id: 'air-cushion-machines' },
+  { type: 'half', id: 'kraft-paper-packaging' },
+  { type: 'half', id: 'stretch-film-and-tape' },
+] as const;
+type Cat = (typeof categories)[number];
+
+const routerImages = ['air-column-bags', 'air-column-bags', 'void-fill-air-bags', 'edge-corner-protection'];
+
+const routerTiles = [
+  {
+    icon: 'bottle',
+    title: '瓶装与玻璃制品',
+    sub: '葡萄酒、烈酒、罐子、陶瓷',
+    rec: '推荐：气柱袋',
+    why: '按瓶子尺寸定制的气柱包裹，从各个方向吸收冲击。可提供多瓶装和纸箱内衬式设计。',
+  },
+  {
+    icon: 'chip',
+    title: '电子产品',
+    sub: '设备、零件、配件',
+    rec: '推荐：气柱袋 · 气垫膜',
+    why: '设备本体用气柱袋；配件及纸箱空隙用气垫膜——按您的纸箱尺寸匹配。',
+  },
+  {
+    icon: 'box',
+    title: '电商包裹',
+    sub: '日常发货、第三方仓配',
+    rec: '推荐：填充气袋 · 气泡膜',
+    why: '快速充气的气枕防止产品在包裹内晃动；气泡膜在打包台逐件包裹物品。',
+  },
+  {
+    icon: 'corner',
+    title: '板材与家具',
+    sub: '边缘、边角、家电',
+    rec: '推荐：边角防护',
+    why: '充气护具保护板材、家电和家具的受冲击部位——必要时配合气柱包裹使用。',
+  },
+] as const;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.legalNameZh,
+  alternateName: site.legalName,
+  description: '订单生产的气柱袋及充气式防护包装供应商。',
+  url: Astro.site?.href,
+  logo: new URL('/icon-512.png', Astro.site).href,
+  foundingDate: String(site.foundedYear),
+  email: site.salesEmail,
+  telephone: site.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '兴达农贸市场商业楼二楼',
+    addressLocality: site.city,
+    addressCountry: 'CN',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    email: site.salesEmail,
+    telephone: site.phone,
+    availableLanguage: ['en', 'zh'],
+  },
+};
+---
+
+
+<Base
+  title="气柱袋与充气式防护包装——订单定制生产"
+  description="气柱袋、气垫膜、填充气袋及充气式防护包装——广东订单生产，按尺寸定制，批量订单前先打样。"
+  jsonLd={organizationSchema}
+>
+  <div class="rn-root">
+    <!-- Hero -->
+    <section class="rn-hero rn-on-dark">
+      <div class="rn-wrap">
+        <div class="rn-hero-g">
+          <div class="rn-hero-t">
+            <p class="rn-eyebrow rn-hero-eyebrow rn-in">气柱防护包装 · 中国广州</p>
+            <h1 class="rn-h1 rn-in2">让易碎品完好送达。<span>这就是我们的全部使命。</span></h1>
+            <p class="rn-hero-lead rn-in3">
+              我们为出口商、电商卖家和订单履约企业提供定制生产的气柱袋、气垫膜和充气式防护包装——按您的产品尺寸制作，批量下单前先寄样品。
+            </p>
+            <div class="rn-hero-actions rn-in3">
+              <a class="rn-btn rn-btn-a" href="/zh/request-quote/">获取报价</a>
+              <a class="rn-btn rn-btn-l" href="/zh/products/">浏览产品</a>
+            </div>
+            <p class="rn-pts rn-in3">
+              <span><b>定制尺寸</b>，按您的尺寸制作</span>
+              <span><b>先打样</b>，再批量下单</span>
+              <span><b>OEM 印刷</b>可选</span>
+              <span><b>机器 + 薄膜</b>配套供应</span>
+            </p>
+          </div>
+          <div class="rn-hero-p rn-in2">
+            <div class="rn-mos">
+              {
+                heroMain && (
+                  <div class="rn-m rn-big">
+                    <img src={heroMain.src} alt={heroMain.alt} width={heroMain.width} height={heroMain.height} fetchpriority="high" />
+                  </div>
+                )
+              }
+              {
+                heroMachine && (
+                  <div class="rn-m rn-sm">
+                    <img src={heroMachine.src} alt={heroMachine.alt} width={heroMachine.width} height={heroMachine.height} />
+                  </div>
+                )
+              }
+              <div class="rn-m rn-sm">
+                <img
+                  src="/images/factory-production-floor-01.webp"
+                  alt="生产车间，加工设备之间码放着托盘装的薄膜卷"
+                  width="800"
+                  height="800"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="rn-ben-wrap" aria-label="客户选择我们的理由">
+      <div class="rn-wrap">
+        <div class="rn-ben">
+          <div><h3>定制生产</h3><p>尺寸、气柱数量和印刷均按订单定制</p></div>
+          <div><h3>先打样再批量</h3><p>先用您的真实产品测试防护效果</p></div>
+          <div><h3>出口经验</h3><p>为海外客户提供单据与出口包装</p></div>
+          <div><h3>直接沟通</h3><p>外贸销售团队通过 WhatsApp 和邮件直接回复</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packaging guide -->
+    <section class="rn-sec rn-section-white">
+      <div class="rn-wrap">
+        <div class="rn-split rn-split-start">
+          <div class="rn-a4 rn-guide-intro">
+            <p class="rn-eyebrow rn-eyebrow-mb">包装选型指南</p>
+            <h2 class="rn-h2">您要运输什么？</h2>
+            <p class="rn-lead">选择您的产品类型即可获得即时推荐——或发送尺寸，获取专业设计的方案。</p>
+          </div>
+          <div class="rn-b8">
+            <div class="rn-tl">
+              {
+                routerTiles.map((tile, i) => {
+                  const im = imgFor(routerImages[i]);
+                  return (
+                    <button
+                      class:list={['rn-tool', { 'rn-on': i === 0 }]}
+                      type="button"
+                      aria-pressed={i === 0 ? 'true' : 'false'}
+                      data-rec={tile.rec}
+                      data-why={tile.why}
+                      data-img={im?.src}
+                      data-img-alt={im?.alt}
+                    >
+                      <span class="rn-ic rn-tool-ic" aria-hidden="true">
+                        <Icon name={tile.icon} size={22} />
+                      </span>
+                      <b>{tile.title}</b>
+                      <span class="rn-s">{tile.sub}</span>
+                    </button>
+                  );
+                })
+              }
+            </div>
+            <div class="rn-rec" aria-live="polite">
+              {
+                imgFor(routerImages[0]) && (
+                  <img id="router-img" src={imgFor(routerImages[0])!.src} alt={imgFor(routerImages[0])!.alt} width="200" height="150" loading="lazy" />
+                )
+              }
+              <div>
+                <p class="rn-rec-t" id="router-title">{routerTiles[0].rec}</p>
+                <p class="rn-rec-d" id="router-text">{routerTiles[0].why}</p>
+              </div>
+              <a class="rn-btn rn-btn-a" href="/zh/request-quote/">获取精确规格与报价</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product range -->
+    <section class="rn-sec rn-section-bg" id="products">
+      <div class="rn-wrap">
+        <div class="rn-split rn-split-end">
+          <div class="rn-a7">
+            <p class="rn-eyebrow rn-eyebrow-mb">产品系列</p>
+            <h2 class="rn-h2">八大产品线，<em>一个目标：零破损。</em></h2>
+          </div>
+          <div class="rn-b5">
+            <p class="rn-lead">每款产品均为订单生产——告诉我们您运输什么，我们为您推荐规格方案。</p>
+          </div>
+        </div>
+
+        <div class="rn-g12 rn-g12-gap">
+          {
+            bento.map((cell) => {
+              const card = (c: Cat, cls: string) => (
+                <a class={`rn-pc ${cls}`} href={`/zh/products/${c.id}/`}>
+                  {c.data.image ? (
+                    <div class="rn-ph">
+                      <img src={c.data.image.src} alt={c.data.image.alt} width={c.data.image.width} height={c.data.image.height} loading="lazy" />
+                    </div>
+                  ) : (
+                    <div class="rn-ph rn-ph-art">
+                      <ProductArt art={c.data.art} />
+                      <span class="rn-ph-tag">示意图</span>
+                    </div>
+                  )}
+                  <div class="rn-tx">
+                    <h3>{c.data.name}</h3>
+                    <p>{c.data.shortDescription}</p>
+                    <span class="rn-more">查看分类 <i>→</i></span>
+                  </div>
+                </a>
+              );
+              if (cell.type === 'stack') {
+                return <div class="rn-s5 rn-stack">{cell.ids.map((id) => card(cat(id), 'rn-hz'))}</div>;
+              }
+              return card(cat(cell.id), cell.type === 'big' ? 'rn-v rn-big-t rn-s7' : 'rn-hz rn-s6');
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom process -->
+    <section class="rn-sec rn-section-white">
+      <div class="rn-wrap">
+        <div class="rn-split rn-split-start">
+          <div class="rn-a5 rn-sticky">
+            <p class="rn-eyebrow rn-eyebrow-mb">定制包装流程</p>
+            <h2 class="rn-h2">从您的尺寸，<em>到送达的纸箱。</em></h2>
+            <p class="rn-process-note">
+              约 5 天提供免费样品（运费由您承担）；生产周期通常为订单确认后 7–15 天——<a class="rn-text-link" href="/zh/custom-packaging/">查看完整定制流程</a>。
+            </p>
+          </div>
+          <ol class="rn-b7 rn-steps">
+            <li class="rn-step"><span class="rn-n">01</span><div><h3>发送尺寸</h3><p>产品尺寸、重量、数量、目的地。</p></div></li>
+            <li class="rn-step"><span class="rn-n">02</span><div><h3>方案推荐</h3><p>我们提出包装类型和规格建议。</p></div></li>
+            <li class="rn-step"><span class="rn-n">03</span><div><h3>打样</h3><p>在真实产品上测试贴合度和防护效果。</p></div></li>
+            <li class="rn-step"><span class="rn-n">04</span><div><h3>确认</h3><p>确认规格、印刷和订单条款。</p></div></li>
+            <li class="rn-step"><span class="rn-n">05</span><div><h3>生产</h3><p>批量生产并进行质量检查。</p></div></li>
+            <li class="rn-step"><span class="rn-n">06</span><div><h3>发运</h3><p>出口包装，并将单据交给您的货代。</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries -->
+    <section class="rn-sec rn-section-bg">
+      <div class="rn-wrap">
+        <div class="rn-split rn-split-end rn-tight">
+          <div class="rn-a7">
+            <p class="rn-eyebrow rn-eyebrow-mb">行业应用</p>
+            <h2 class="rn-h2">围绕您的货物而设计。</h2>
+          </div>
+          <div class="rn-b5">
+            <p class="rn-lead">为在运输中容易破碎、渗漏、刮花或磕凹的产品量身设计的防护。</p>
+          </div>
+        </div>
+        <div class="rn-ind">
+          {
+            industries.map((ind) => (
+              <div>
+                <h3>{ind.data.name}</h3>
+                <p>{ind.data.recommendation}</p>
+                <a href={`/zh/industries/#${ind.data.id}`}>
+                  了解我们如何保护 <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Manufacturing -->
+    <section class="rn-sec rn-on-dark rn-section-dark">
+      <div class="rn-wrap">
+        <div class="rn-split rn-split-center">
+          <div class="rn-a6">
+            <div class="rn-mfg-img">
+              <img
+                src="/images/factory-production-floor-01.webp"
+                alt="生产车间，加工设备之间码放着托盘装的薄膜卷"
+                width="800"
+                height="800"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <div class="rn-b6">
+            <p class="rn-eyebrow rn-eyebrow-mb">生产与品质</p>
+            <h2 class="rn-h2">一家<em>可以放心追问的工厂。</em></h2>
+            <p class="rn-lead rn-h2-lead">
+              我们公开包装的制作与测试方式——只声明我们能够证明的内容。欢迎索取生产照片、材料规格或任一产品的样品。
+            </p>
+            <ul class="rn-chk rn-chk-dark">
+              <li>生产过程中进行充气及封口完整性检查</li>
+              <li>每份报价均附材料规格</li>
+              <li>按您的产品尺寸定制</li>
+              <li>OEM 印刷与品牌包装</li>
+            </ul>
+            <a class="rn-btn rn-btn-l rn-btn-mt" href="/zh/manufacturing/">
+              查看生产与品控 <span class="rn-arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="rn-sec rn-section-white" id="quote">
+      <div class="rn-wrap">
+        <div class="rn-split rn-split-start">
+          <div class="rn-a5 rn-sticky">
+            <p class="rn-eyebrow rn-eyebrow-mb">获取报价</p>
+            <h2 class="rn-h2">发送您的产品尺寸，<em>获取规格方案与报价。</em></h2>
+            <p class="rn-lead rn-h2-lead">您提供的信息越多，报价越快、越准确：</p>
+            <ul class="rn-chk rn-l rn-chk-light">
+              <li>产品尺寸、重量和照片</li>
+              <li>预计数量和目的国</li>
+              <li>样品需求和印刷要求</li>
+            </ul>
+            <div class="rn-tint-box">
+              <b>一条好的首次留言大致如下：</b>
+              <p>
+                “我们每月向德国发运约 3,000 瓶 750 毫升橄榄油。瓶子尺寸 30 × 8 × 8 厘米，重 1.2 千克。请推荐包装并报价。”
+              </p>
+            </div>
+          </div>
+          <div class="rn-b7"><QuoteForm compact /></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="../../scripts/router.ts"></script>
+</Base>

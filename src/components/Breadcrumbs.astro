@@ -1,4 +1,6 @@
 ---
+import { getLang } from '../i18n';
+import { ui } from '../i18n/ui';
 /** Visible breadcrumbs + BreadcrumbList structured data. */
 interface Crumb {
   label: string;
@@ -8,6 +10,7 @@ interface Props {
   crumbs: Crumb[];
 }
 const { crumbs } = Astro.props;
+const u = ui(getLang(Astro.url));
 const siteUrl = Astro.site?.href.replace(/\/$/, '') ?? '';
 
 const jsonLd = {
@@ -22,7 +25,7 @@ const jsonLd = {
 };
 ---
 
-<nav class="breadcrumbs" aria-label="Breadcrumb">
+<nav class="breadcrumbs" aria-label={u.breadcrumb}>
   <div class="wrap">
     <ol>
       {

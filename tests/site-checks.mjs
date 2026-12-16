@@ -69,8 +69,22 @@ for (const file of pages) {
   else ok();
 
   // ---- Accessibility basics ----
-  if (document.documentElement.getAttribute('lang') !== 'en') fail(rel, 'missing/wrong lang attribute');
+  const isZh = rel.startsWith('/zh/');
+  if (document.documentElement.getAttribute('lang') !== (isZh ? 'zh-CN' : 'en')) fail(rel, 'missing/wrong lang attribute');
   else ok();
+  // ---- Language alternates: every indexable page links to its counterpart, which must exist ----
+  if (!is404) {
+    const alt = document.querySelector(`link[rel="alternate"][hreflang="${isZh ? 'en' : 'zh-CN'}"]`);
+    const self = document.querySelector(`link[rel="alternate"][hreflang="${isZh ? 'zh-CN' : 'en'}"]`);
+    if (!alt || !self) fail(rel, 'missing hreflang alternates');
+    else {
+      const path = new URL(alt.getAttribute('href')).pathname;
+      if (!existsSync(join(DIST, path, 'index.html'))) fail(rel, `hreflang target not built: ${path}`);
+      else ok();
+    }
+    if (!document.querySelector('a.rn-lang')) fail(rel, 'missing language switcher');
+    else ok();
+  }
   const h1s = document.querySelectorAll('h1');
   if (h1s.length !== 1) fail(rel, `expected exactly one <h1>, found ${h1s.length}`);
   else ok();

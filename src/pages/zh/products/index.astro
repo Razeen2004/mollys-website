@@ -1,0 +1,103 @@
+---
+import { getCategories } from '../../../i18n/content';
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import SectionHead from '@components/SectionHead.astro';
+import ProductArt from '@components/ProductArt.astro';
+import QuoteBand from '@components/QuoteBand.astro';
+
+const categories = await getCategories('zh');
+
+const shipToProduct = [
+  { ship: '葡萄酒、烈酒、玻璃瓶', start: '气柱袋', href: '/zh/products/air-column-bags/' },
+  { ship: '电子产品及设备', start: '气柱袋 + 气垫膜', href: '/zh/products/air-column-bags/' },
+  { ship: '日常电商包裹', start: '填充气袋', href: '/zh/products/void-fill-air-bags/' },
+  { ship: '小件易碎品、套装', start: '气泡膜', href: '/zh/products/air-bubble-film/' },
+  { ship: '板材、家具、家电', start: '边角防护', href: '/zh/products/edge-corner-protection/' },
+  { ship: '繁忙的打包台', start: '气垫机 + 薄膜', href: '/zh/products/air-cushion-machines/' },
+  { ship: '纸质包裹的电商订单', start: '牛皮纸包装', href: '/zh/products/kraft-paper-packaging/' },
+  { ship: '码垛的出口纸箱', start: '缠绕膜与封箱胶带', href: '/zh/products/stretch-film-and-tape/' },
+];
+---
+
+<Base
+  title="防护包装产品——气柱袋、气垫膜、填充气袋"
+  description="八大产品线：气柱袋、气垫膜、填充气袋、气泡膜、边角防护、气垫机、牛皮纸包装，以及缠绕膜与胶带。"
+>
+  <div class="page-hero on-dark">
+    <div class="col-rhythm" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">产品中心</span>
+      <h1>八大产品线，订单定制生产。</h1>
+      <p>
+        以下每条产品线都按您的规格报价——尺寸、厚度、印刷——并在批量生产前先打样。不确定哪种合适？从您运输的货物开始选。
+      </p>
+    </div>
+  </div>
+  <Breadcrumbs crumbs={[{ label: '首页', href: '/zh/' }, { label: '产品中心', href: '/zh/products/' }]} />
+
+  <section class="section u-pt-1">
+    <div class="wrap">
+      <SectionHead title="您运输的货物… → 建议从…开始" as="h2">
+        <p>从您的产品到合适包装产品线的最快路径。</p>
+      </SectionHead>
+      <div class="table-scroll">
+        <table class="spec-table">
+          <caption class="visually-hidden">按运输货物推荐产品</caption>
+          <thead>
+            <tr><th scope="col">您运输的货物</th><th scope="col">建议从这里开始</th></tr>
+          </thead>
+          <tbody>
+            {
+              shipToProduct.map((row) => (
+                <tr>
+                  <td>{row.ship}</td>
+                  <td><a href={row.href}>{row.start}</a></td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cloud">
+    <div class="wrap">
+      <SectionHead title="全部产品分类" />
+      <div class="card-grid">
+        {
+          categories.map((c) => (
+            <a class="card" href={`/zh/products/${c.id}/`} id={c.id}>
+              {c.data.image ? (
+                <img
+                  class="card-photo"
+                  src={c.data.image.src}
+                  alt={c.data.image.alt}
+                  width={c.data.image.width}
+                  height={c.data.image.height}
+                  loading="lazy"
+                />
+              ) : (
+                <div class="card-img">
+                  <span class="ph-tag">示意图</span>
+                  <ProductArt art={c.data.art} />
+                </div>
+              )}
+              <div class="card-body">
+                <h3>{c.data.name}</h3>
+                <p>{c.data.shortDescription}</p>
+                <span class="link-arrow">查看分类</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+      <p class="notice u-mt-2">
+        不确定哪种包装适合您的产品？<a href="/zh/custom-packaging/">发送产品尺寸给我们</a>——我们为您推荐规格方案，并在您下单前寄送样品。
+      </p>
+    </div>
+  </section>
+
+  <QuoteBand />
+</Base>

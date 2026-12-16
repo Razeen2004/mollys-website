@@ -1,0 +1,74 @@
+---
+import { getFaqs } from '../../i18n/content';
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import SectionHead from '@components/SectionHead.astro';
+import FaqList from '@components/FaqList.astro';
+import QuoteBand from '@components/QuoteBand.astro';
+
+const faqs = await getFaqs('zh');
+const groups = [
+  { key: 'products', title: '产品与材料' },
+  { key: 'ordering', title: '订购与样品' },
+  { key: 'customization', title: '定制' },
+  { key: 'shipping', title: '运输与付款' },
+] as const;
+
+const byGroup = (key: string) =>
+  faqs
+    .filter((f) => f.data.group === key)
+    .sort((a, b) => a.data.order - b.data.order)
+    .map((f) => f.data);
+
+/**
+ * FAQPage structured data — confirmed answers only. Unconfirmed drafts are
+ * visible on the page (with chips) but never asserted as facts to crawlers.
+ */
+const confirmed = faqs.filter((f) => f.data.confirmed);
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: confirmed.map((f) => ({
+    '@type': 'Question',
+    name: f.data.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.data.answer },
+  })),
+};
+---
+
+<Base
+  title="常见问题"
+  description="气柱及充气包装的常见采购问题解答：产品与材料、订购与样品、定制、运输与付款。"
+  jsonLd={faqSchema}
+>
+  <div class="page-hero on-dark">
+    <div class="wrap">
+      <span class="eyebrow">常见问题</span>
+      <h1>常见问题。</h1>
+      <p>
+        按采购阶段分类——从选择产品到运输和付款。如果您的问题与您的产品有关，请在询价时提出，我们会直接回复。
+      </p>
+    </div>
+  </div>
+  <Breadcrumbs crumbs={[{ label: '首页', href: '/zh/' }, { label: '常见问题', href: '/zh/faq/' }]} />
+
+  <section class="section u-pt-1">
+    <div class="wrap u-mw-52">
+      {
+        groups.map((group) => (
+          <>
+            <h2 class="faq-group-title">{group.title}</h2>
+            <FaqList faqs={byGroup(group.key)} />
+          </>
+        ))
+      }
+      <SectionHead title="没有找到答案？" center>
+        <p class="u-mt-05">
+          请在询价中提出，或通过<a href="/zh/contact/">联系页面</a>咨询——针对您具体产品的提问，能得到比任何常见问题都更好的解答。
+        </p>
+      </SectionHead>
+    </div>
+  </section>
+
+  <QuoteBand />
+</Base>

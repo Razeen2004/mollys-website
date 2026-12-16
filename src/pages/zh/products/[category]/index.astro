@@ -1,0 +1,261 @@
+---
+import { getCollection } from 'astro:content';
+import { getCategories, getProducts } from '../../../../i18n/content';
+
+import Base from '@layouts/Base.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import SectionHead from '@components/SectionHead.astro';
+import ProductArt from '@components/ProductArt.astro';
+import SpecTable from '@components/SpecTable.astro';
+import FaqList from '@components/FaqList.astro';
+import QuoteBand from '@components/QuoteBand.astro';
+
+export async function getStaticPaths() {
+  const categories = await getCategories('zh'); return categories.map((category) => ({
+    params: { category: category.id },
+    props: { category },
+  }));
+}
+
+interface Props { category: Awaited<ReturnType<typeof getCategories>>[number]; }
+const { category } = Astro.props;
+const data = category.data;
+const enName = (await getCollection('categories')).find((c) => c.id === category.id)!.data.name;
+
+const allCategories = await getCategories('zh');
+const related = allCategories.filter((c) => data.related.includes(c.id));
+const products = (await getProducts('zh')).filter(
+  (p) => p.data.category.id === category.id
+);
+---
+
+<Base
+  title={data.seo.title}
+  description={data.seo.description}
+  ogImage={data.image
+    ? { src: data.image.src, width: data.image.width, height: data.image.height }
+    : undefined}
+>
+  <div class="page-hero on-dark">
+    <div class="col-rhythm" aria-hidden="true"></div>
+    <div class="wrap">
+      <span class="eyebrow">产品分类</span>
+      <h1>{data.name}</h1>
+      <p>{data.shortDescription}</p>
+    </div>
+  </div>
+  <Breadcrumbs
+    crumbs={[
+      { label: '首页', href: '/zh/' },
+      { label: '产品中心', href: '/zh/products/' },
+      { label: data.name, href: `/products/${category.id}/` },
+    ]}
+  />
+
+  <section class="section u-pt-1">
+    <div class="wrap two-col">
+      <div>
+        {data.body?.map((para: string) => <p>{para}</p>)}
+        {
+          data.formats.length > 0 && (
+            <>
+              <h2 class="u-fs-125">可选形式</h2>
+              <ul class="pills">
+                {data.formats.map((f) => (
+                  <li>{f}</li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+        <div class="cta-row u-mt-15">
+          <a class="btn btn-primary" href={`/zh/request-quote/?product=${encodeURIComponent(enName)}`}>
+            获取报价
+          </a>
+          <a class="btn btn-secondary" href={`/zh/request-quote/?product=${encodeURIComponent(enName)}`}>
+            申请样品
+          </a>
+        </div>
+      </div>
+      <div>
+        {
+          data.image ? (
+            <img
+              class="category-photo"
+              src={data.image.src}
+              alt={data.image.alt}
+              width={data.image.width}
+              height={data.image.height}
+              loading="eager"
+            />
+          ) : (
+            <div class="card-img u-br-lg u-minh-240 u-relative">
+              <span class="ph-tag">示意图</span>
+              <ProductArt art={data.art} size={220} />
+            </div>
+          )
+        }
+        {
+          data.advantages.length > 0 && (
+            <>
+              <h2 class="u-fs-125 u-mt-15">客户为什么选择它</h2>
+              <ul class="check-list">
+                {data.advantages.map((a) => (
+                  <li>{a}</li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  {
+    data.photos.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <SectionHead title="产品图片" />
+          <div class="photo-grid">
+            {data.photos.map((p) => (
+              <img
+                src={p.src}
+                alt={p.alt}
+                width={p.width}
+                height={p.height}
+                loading="lazy"
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    data.specs.length > 0 && (
+      <section class="section cloud">
+        <div class="wrap">
+          <SectionHead title="规格参数">
+            <p>
+              标注“报价时确认”的项目按订单具体规定——请在询价时告诉我们您的需求，我们会在报价单中确认具体数值。
+            </p>
+          </SectionHead>
+          <SpecTable caption={`${data.name}——规格概览`} rows={data.specs} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    data.applications.length > 0 && (
+      <section class="section">
+        <div class="wrap">
+          <SectionHead title="典型应用" />
+          <ul class="pills u-fs-1">
+            {data.applications.map((a) => (
+              <li>{a}</li>
+            ))}
+          </ul>
+          <p>
+            运输其他货物？<a href="/zh/custom-packaging/">发送尺寸给我们</a>——无论如何，产品都是订单生产。
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    products.length > 0 && (
+      <section class="section cloud">
+        <div class="wrap">
+          <SectionHead title={`${data.name}——产品页面`} />
+          <div class="card-grid">
+            {products.map((p) => {
+              const photo = p.data.gallery.find((g) => !g.placeholder && g.src);
+              return (
+              <a class="card" href={`/zh/products/${category.id}/${p.id}/`}>
+                {photo ? (
+                  <img
+                    class="card-photo"
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={photo.width ?? 800}
+                    height={photo.height ?? 800}
+                    loading="lazy"
+                  />
+                ) : (
+                <div class="card-img">
+                  <span class="ph-tag">示意图</span>
+                  <ProductArt art={data.art} />
+                </div>
+                )}
+                <div class="card-body">
+                  <h3>{p.data.name}</h3>
+                  <p>{p.data.shortDescription}</p>
+                  <span class="link-arrow">查看产品</span>
+                </div>
+              </a>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    data.faqs.length > 0 && (
+      <section class="section">
+        <div class="wrap u-mw-52">
+          <SectionHead title="常见问题" />
+          <FaqList faqs={data.faqs} />
+        </div>
+      </section>
+    )
+  }
+
+  {
+    related.length > 0 && (
+      <section class="section cloud">
+        <div class="wrap">
+          <SectionHead title="常搭配使用" />
+          <div class="card-grid">
+            {related.map((r) => (
+              <a class="card" href={`/zh/products/${r.id}/`}>
+                <div class="card-img">
+                  <ProductArt art={r.data.art} />
+                </div>
+                <div class="card-body">
+                  <h3>{r.data.name}</h3>
+                  <p>{r.data.shortDescription}</p>
+                  <span class="link-arrow">查看分类</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <QuoteBand product={enName} />
+</Base>
+
+<style>
+  .category-photo {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+  }
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+  }
+  .photo-grid img {
+    width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+  }
+</style>
