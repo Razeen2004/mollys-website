@@ -343,3 +343,7 @@ html[lang="zh-CN"] .rn-hero .rn-h1 span{display:block}
 html[lang="zh-CN"] .page-hero h1{max-width:none;font-size:clamp(2rem,4.2vw,3.25rem)}
 html[lang="zh-CN"] :is(h1,h2,h3,.rn-h1,.rn-h2,.rn-lead,.rn-tx p){text-wrap:balance;line-break:strict}
 html[lang="zh-CN"] .rn-h2{font-size:clamp(1.75rem,3.2vw,2.6rem)}
+
+/* Language switcher: fixed at the top right, outside the header flow (does not affect header layout) */
+.rn-lang{position:fixed;top:124px;right:16px;z-index:60;min-height:40px;padding:0 13px;font-size:14px;box-shadow:0 4px 16px rgba(22,52,90,.18)}
+@media (max-width:47.4375rem){.rn-lang{top:104px;right:10px;min-height:38px;padding:0 11px;font-size:13px}}

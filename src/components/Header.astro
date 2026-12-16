@@ -103,19 +103,6 @@ const isCurrent = (href: string) => (currentPath === href ? 'page' : undefined);
             </a>
           )
         }
-        <a
-          class="rn-lang"
-          href={switchHref}
-          hreflang={lang === 'zh' ? 'en' : 'zh-CN'}
-          lang={lang === 'zh' ? 'en' : 'zh-CN'}
-          aria-label={u.langSwitchLabel}
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M3 12h18M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9Z"></path>
-          </svg>
-          {u.langSwitch}
-        </a>
         <a class="rn-btn rn-btn-a rn-btn-nav" href={p('/request-quote/')}>{u.requestQuote}</a>
         <button class="rn-nav-m rn-btn rn-btn-o" type="button" aria-label={u.openMenu} aria-expanded="false" aria-controls="rn-mnav" data-menu-toggle>
           {u.menu}
@@ -130,3 +117,17 @@ const isCurrent = (href: string) => (currentPath === href ? 'page' : undefined);
     </nav>
   </div>
 </header>
+
+<a
+  class="rn-lang"
+  href={switchHref}
+  hreflang={lang === 'zh' ? 'en' : 'zh-CN'}
+  lang={lang === 'zh' ? 'en' : 'zh-CN'}
+  aria-label={u.langSwitchLabel}
+>
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <circle cx="12" cy="12" r="9"></circle>
+    <path d="M3 12h18M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9Z"></path>
+  </svg>
+  {u.langSwitch}
+</a>
