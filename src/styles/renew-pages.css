@@ -17,15 +17,8 @@ body { -webkit-font-smoothing: antialiased; }
 .btn-ghost { border-color: rgba(255, 255, 255, 0.6); }
 .btn-ghost:hover { background: #fff; color: var(--navy-700); border-color: #fff; }
 
-/* Page hero (all inner pages): navy gradient with the column stripes from the homepage */
-.page-hero { background: linear-gradient(105deg, var(--navy-900) 0%, var(--navy-700) 45%, var(--navy-600) 100%); }
-.page-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 52px, rgba(255, 255, 255, 0) 52px 104px);
-  pointer-events: none;
-}
+/* Page hero (all inner pages): solid navy, as in the main design */
+.page-hero { background: var(--navy-700); }
 .page-hero .wrap { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .page-hero h1 { font-weight: 800; max-width: 13em; }
 .page-hero p { font-size: 1.1875rem; line-height: 1.65; color: #d3deea; max-width: 46rem; }

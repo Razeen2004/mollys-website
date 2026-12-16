@@ -635,21 +635,10 @@ a:hover {
 /* ---------- Hero ---------- */
 .hero-dark {
   position: relative;
-  background: linear-gradient(160deg, var(--navy-900), var(--navy-700));
+  background: var(--navy-700);
   color: #fff;
   overflow: hidden;
   padding-block: var(--section-y);
-}
-
-.col-rhythm {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.045) 0 64px,
-    transparent 64px 80px
-  );
-  pointer-events: none;
 }
 
 .hero-dark .wrap {
@@ -1335,7 +1324,7 @@ a:hover {
 
 /* ---------- Page hero (inner pages) ---------- */
 .page-hero {
-  background: linear-gradient(160deg, var(--navy-900), var(--navy-700));
+  background: var(--navy-700);
   color: #fff;
   position: relative;
   overflow: hidden;
