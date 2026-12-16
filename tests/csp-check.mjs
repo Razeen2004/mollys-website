@@ -60,6 +60,8 @@ function serve(withCsp) {
 async function openPage(browser, width) {
   const page = await browser.newPage();
   await page.setViewport({ width, height: 900 });
+  // Entry animations make computed opacity/transform time-dependent; freeze them so the diff is deterministic.
+  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   await page.setRequestInterception(true);
   page.on('request', (req) => (new URL(req.url()).hostname === '127.0.0.1' ? req.continue() : req.abort()));
   await page.evaluateOnNewDocument(() => {

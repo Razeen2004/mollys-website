@@ -1,18 +1,24 @@
-/** Homepage "What are you shipping?" router. */
-const answer = document.getElementById('router-answer');
+/** Homepage "What are you shipping?" guide: swaps the recommendation panel. */
 const title = document.getElementById('router-title');
 const text = document.getElementById('router-text');
+const img = document.getElementById('router-img') as HTMLImageElement | null;
 
-if (answer && title && text) {
-  document.querySelectorAll<HTMLButtonElement>('.route-btn').forEach((btn) => {
+if (title && text) {
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.rn-tool');
+  buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      document
-        .querySelectorAll('.route-btn')
-        .forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      buttons.forEach((b) => {
+        b.setAttribute('aria-pressed', 'false');
+        b.classList.remove('rn-on');
+      });
       btn.setAttribute('aria-pressed', 'true');
+      btn.classList.add('rn-on');
       title.textContent = btn.dataset.rec ?? '';
       text.textContent = btn.dataset.why ?? '';
-      answer.classList.add('show');
+      if (img && btn.dataset.img) {
+        img.src = btn.dataset.img;
+        img.alt = btn.dataset.imgAlt ?? '';
+      }
     });
   });
 }

@@ -1,11 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
-import { site, categoryOrder, whatsappLink } from '@data/site';
+import { site, whatsappLink } from '@data/site';
 import Tbd from './Tbd.astro';
+import Logo from './Logo.astro';
 
-const categories = (await getCollection('categories')).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const categories = (await getCollection('categories')).sort((a, b) => a.data.order - b.data.order);
 const wa = whatsappLink('Hello, I would like a quote for protective packaging.');
 const currentPath = Astro.url.pathname;
 
@@ -17,13 +16,12 @@ const navLinks = [
   { href: '/faq/', label: 'FAQ' },
 ];
 const isCurrent = (href: string) => (currentPath === href ? 'page' : undefined);
-void categoryOrder; // ordering enforced via `order` field; keep import for editors
 ---
 
-<div class="topbar">
-  <div class="wrap">
-    <span class="legal-line">{site.legalName} · protective packaging, made to order</span>
-    <span class="channels">
+<div class="rn-topbar">
+  <div class="rn-wrap">
+    <span>{site.legalName} · protective packaging, made to order</span>
+    <span class="rn-channels">
       {
         site.salesEmail ? (
           <a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a>
@@ -42,81 +40,74 @@ void categoryOrder; // ordering enforced via `order` field; keep import for edit
   </div>
 </div>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label={`${site.brand} — home`}>
-      <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
-        <path
-          fill="#16406E"
-          d="M13 8h38c1.66 0 3 1.34 3 3v22c0 14.5-9.2 23.6-21.4 27.7-.4.14-.8.14-1.2 0C19.2 56.6 10 47.5 10 33V11c0-1.66 1.34-3 3-3Z"
-        ></path>
-        <rect x="17.75" y="11" width="28.5" height="3.5" rx="1.75" fill="#4FB3C9"></rect>
-        <rect x="17.75" y="18" width="7.5" height="26" rx="3.75" fill="#fff"></rect>
-        <rect x="28.25" y="18" width="7.5" height="30.5" rx="3.75" fill="#fff"></rect>
-        <rect x="38.75" y="18" width="7.5" height="26" rx="3.75" fill="#fff"></rect>
-      </svg>
-      <span class="word"><b>Shuoyou</b><span>Packaging</span></span>
-    </a>
-
-    <nav class="main-nav" aria-label="Primary">
-      <div class="nav-drop">
-        <button type="button" aria-expanded="false" aria-haspopup="true">
-          Products
-          <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true">
-            <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"></path>
-          </svg>
-        </button>
-        <div class="nav-drop-menu">
-          {categories.map((c) => <a href={`/products/${c.id}/`}>{c.data.name}</a>)}
-          <a class="all" href="/products/">All products →</a>
+<header class="rn-nav">
+  <div class="rn-wrap">
+    <div class="rn-nav-in">
+      <Logo />
+      <nav aria-label="Primary" class="rn-nav-c">
+        <div class="rn-ni">
+          <button class="rn-t" type="button" aria-haspopup="true">
+            Products
+            <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true">
+              <path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6"></path>
+            </svg>
+          </button>
+          <div class="rn-mega">
+            {
+              categories.map((c) => (
+                <a href={`/products/${c.id}/`}>
+                  {c.data.image ? (
+                    <img src={c.data.image.src} alt="" width="64" height="48" loading="lazy" />
+                  ) : (
+                    <span class="rn-mega-ph" aria-hidden="true">
+                      <svg width="40" height="30" viewBox="0 0 40 30">
+                        <g fill="#d6eef2" stroke="#16345a" stroke-width="2">
+                          <circle cx="10" cy="9" r="5" />
+                          <circle cx="20" cy="9" r="5" />
+                          <circle cx="30" cy="9" r="5" />
+                          <circle cx="15" cy="21" r="5" />
+                          <circle cx="25" cy="21" r="5" />
+                        </g>
+                      </svg>
+                    </span>
+                  )}
+                  {c.data.name}
+                </a>
+              ))
+            }
+            <a class="rn-mega-all" href="/products/">All products →</a>
+          </div>
         </div>
+        {
+          navLinks.map((l) => (
+            <a class="rn-t" href={l.href} aria-current={isCurrent(l.href)}>
+              {l.label}
+            </a>
+          ))
+        }
+      </nav>
+      <div class="rn-nav-r">
+        {
+          wa && (
+            <a class="rn-nav-wa" href={wa} rel="noopener">
+              <span class="rn-wa-dot" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="#fff"></circle></svg>
+              </span>
+              WhatsApp
+            </a>
+          )
+        }
+        <a class="rn-btn rn-btn-a rn-btn-nav" href="/request-quote/">Request a Quote</a>
+        <button class="rn-nav-m rn-btn rn-btn-o" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="rn-mnav" data-menu-toggle>
+          Menu
+        </button>
       </div>
-      {
-        navLinks.map((l) => (
-          <a href={l.href} aria-current={isCurrent(l.href)}>
-            {l.label}
-          </a>
-        ))
-      }
-    </nav>
-
-    <div class="header-actions">
-      {
-        wa && (
-          <a class="wa-link" href={wa} rel="noopener">
-            <span class="wa-chip">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
-                <path d="M12 3C7 3 3 6.9 3 11.7c0 2.4 1 4.5 2.7 6L5 21l3.5-1.4c1.1.4 2.3.6 3.5.6 5 0 9-3.9 9-8.5S17 3 12 3Z" />
-              </svg>
-            </span>
-            WhatsApp
-          </a>
-        )
-      }
-      <a class="btn btn-primary" href="/request-quote/">Request a Quote</a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
-        <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true">
-          <path d="M1 1h20M1 8h20M1 15h20" stroke="#16406E" stroke-width="2" stroke-linecap="round"></path>
-        </svg>
-      </button>
     </div>
+    <nav id="rn-mnav" class="rn-mnav" aria-label="Mobile" hidden>
+      <a href="/products/">Products</a>
+      {navLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href="/contact/">Contact</a>
+      {wa && <a href={wa} rel="noopener">WhatsApp</a>}
+    </nav>
   </div>
 </header>
-
-<div class="drawer" id="drawer" hidden>
-  <div class="scrim"></div>
-  <nav class="panel" aria-label="Mobile">
-    <button class="close" type="button" aria-label="Close menu">×</button>
-    <span class="group">Products</span>
-    {categories.map((c) => <a href={`/products/${c.id}/`}>{c.data.name}</a>)}
-    <a href="/products/">All products</a>
-    <span class="group">Company</span>
-    <a href="/custom-packaging/">Custom Packaging</a>
-    <a href="/industries/">Industries</a>
-    <a href="/manufacturing/">Manufacturing &amp; Quality</a>
-    <a href="/about/">About Us</a>
-    <a href="/faq/">FAQ</a>
-    <a href="/contact/">Contact</a>
-    <a class="btn btn-primary" href="/request-quote/">Request a Quote</a>
-  </nav>
-</div>

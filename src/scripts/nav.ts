@@ -1,61 +1,24 @@
-/** Header navigation behavior: mobile drawer + products dropdown. No dependencies. */
+/** Header behavior: mobile menu toggle. The desktop mega menu is pure CSS (hover / focus-within). */
 
-function initDrawer(): void {
-  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
-  const drawer = document.getElementById('drawer');
-  if (!toggle || !drawer) return;
+const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+const menu = document.getElementById('rn-mnav');
 
-  // The drawer ships with `hidden` so it is fully inert without JS.
-  drawer.removeAttribute('hidden');
-
-  const closeBtn = drawer.querySelector<HTMLButtonElement>('.close');
-  const scrim = drawer.querySelector<HTMLElement>('.scrim');
-
-  const open = (): void => {
-    drawer.classList.add('open');
-    toggle.setAttribute('aria-expanded', 'true');
-    closeBtn?.focus();
+if (toggle && menu) {
+  const setOpen = (open: boolean): void => {
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    toggle.textContent = open ? 'Close' : 'Menu';
   };
-  const close = (): void => {
-    drawer.classList.remove('open');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.focus();
-  };
-
-  toggle.addEventListener('click', open);
-  closeBtn?.addEventListener('click', close);
-  scrim?.addEventListener('click', close);
+  toggle.addEventListener('click', () => setOpen(menu.hidden));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer.classList.contains('open')) close();
+    if (e.key === 'Escape' && !menu.hidden) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  // Leaving the mobile breakpoint: reset so the menu isn't stuck open.
+  window.matchMedia('(min-width: 1061px)').addEventListener('change', (e) => {
+    if (e.matches) setOpen(false);
   });
 }
-
-function initDropdowns(): void {
-  document.querySelectorAll<HTMLElement>('.nav-drop').forEach((drop) => {
-    const btn = drop.querySelector<HTMLButtonElement>('button');
-    const menu = drop.querySelector<HTMLElement>('.nav-drop-menu');
-    if (!btn || !menu) return;
-
-    const close = (): void => {
-      menu.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-    };
-
-    btn.addEventListener('click', () => {
-      const isOpen = menu.classList.toggle('open');
-      btn.setAttribute('aria-expanded', String(isOpen));
-    });
-    document.addEventListener('click', (e) => {
-      if (!drop.contains(e.target as Node)) close();
-    });
-    drop.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        close();
-        btn.focus();
-      }
-    });
-  });
-}
-
-initDrawer();
-initDropdowns();

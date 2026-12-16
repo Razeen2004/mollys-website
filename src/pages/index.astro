@@ -1,8 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '@layouts/Base.astro';
-import ColumnDiagram from '@components/ColumnDiagram.astro';
-import SectionHead from '@components/SectionHead.astro';
 import ProductArt from '@components/ProductArt.astro';
 import Icon from '@components/Icon.astro';
 import QuoteForm from '@components/QuoteForm.astro';
@@ -12,6 +10,27 @@ const categories = (await getCollection('categories')).sort(
   (a, b) => a.data.order - b.data.order
 );
 const industries = await getCollection('industries');
+const cat = (id: string) => {
+  const c = categories.find((x) => x.id === id);
+  if (!c) throw new Error(`Homepage: category "${id}" missing`);
+  return c;
+};
+const heroMain = cat('air-column-bags').data.image;
+const heroMachine = cat('air-cushion-machines').data.image;
+const imgFor = (id: string) => cat(id).data.image;
+
+/** Bento layout of the product range (design: 7/5 · 5/7 · 6/6 grid). Data comes from the content collection. */
+const bento = [
+  { type: 'big', id: 'air-column-bags' },
+  { type: 'stack', ids: ['air-cushion-film', 'void-fill-air-bags'] },
+  { type: 'stack', ids: ['air-bubble-film', 'edge-corner-protection'] },
+  { type: 'big', id: 'air-cushion-machines' },
+  { type: 'half', id: 'kraft-paper-packaging' },
+  { type: 'half', id: 'stretch-film-and-tape' },
+] as const;
+type Cat = (typeof categories)[number];
+
+const routerImages = ['air-column-bags', 'air-column-bags', 'void-fill-air-bags', 'edge-corner-protection'];
 
 const routerTiles = [
   {
@@ -71,203 +90,288 @@ const organizationSchema = {
 };
 ---
 
+
 <Base
   title="Air Column Bags & Inflatable Protective Packaging, Made to Order"
   description="Air column bags, cushion film, void fill bags, and inflatable protective packaging — made to order in Guangdong, custom-sized and sampled before bulk orders."
   jsonLd={organizationSchema}
 >
-  <!-- Hero -->
-  <section class="hero-dark on-dark">
-    <div class="col-rhythm" aria-hidden="true"></div>
-    <div class="wrap">
-      <div>
-        <span class="eyebrow">Air-column protective packaging · {site.city}, {site.country}</span>
-        <h1>Fragile goods arrive intact. That's the whole job.</h1>
-        <p class="lead">
-          We supply custom-manufactured air column bags, cushion films, and inflatable protective
-          packaging to exporters, e-commerce sellers, and fulfillment operations — sized to your
-          product and sampled before you commit to bulk.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="/request-quote/">Request a Quote</a>
-          <a class="btn btn-ghost" href="/products/">Explore Products</a>
-        </div>
-        <p class="hero-facts">
-          <span><b>Custom sizes</b> from your dimensions</span>
-          <span><b>Samples</b> before bulk orders</span>
-          <span><b>OEM printing</b> available</span>
-          <span><b>Machines + film</b> supplied together</span>
-        </p>
-      </div>
-      <ColumnDiagram />
-    </div>
-  </section>
-
-  <!-- Trust band -->
-  <section class="trust-band" aria-label="Why buyers work with us">
-    <div class="wrap">
-      <div class="item"><b>Custom manufacturing</b><span>Sizes, column counts, and printing made to order</span></div>
-      <div class="item"><b>Sample before bulk</b><span>Test protection on your real product first</span></div>
-      <div class="item"><b>Export experience</b><span>Documentation and packing for international buyers</span></div>
-      <div class="item"><b>Direct communication</b><span>WhatsApp and email answered by the export sales team</span></div>
-    </div>
-  </section>
-
-  <!-- Router -->
-  <section class="section">
-    <div class="wrap">
-      <SectionHead eyebrow="Packaging guide" title="What are you shipping?" center>
-        <p>Pick your product type for an instant recommendation — or send dimensions for an engineered answer.</p>
-      </SectionHead>
-      <div class="router-grid">
-        {
-          routerTiles.map((tile) => (
-            <button class="route-btn" type="button" aria-pressed="false" data-rec={tile.rec} data-why={tile.why}>
-              <span class="ic u-c-teal">
-                <Icon name={tile.icon} />
-              </span>
-              <b>{tile.title}</b>
-              <span>{tile.sub}</span>
-            </button>
-          ))
-        }
-      </div>
-      <div class="router-answer" id="router-answer" aria-live="polite">
-        <div><b id="router-title"></b><p id="router-text"></p></div>
-        <a class="btn btn-primary" href="/request-quote/">Get exact spec &amp; price</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Product categories -->
-  <section class="section cloud" id="products">
-    <div class="wrap">
-      <SectionHead eyebrow="Product range" title="Eight product lines. One goal: zero breakage.">
-        <p>Every product is manufactured to order — tell us what you ship and we recommend the specification.</p>
-      </SectionHead>
-      <div class="card-grid">
-        {
-          categories.map((c) => (
-            <a class="card" href={`/products/${c.id}/`}>
-              {c.data.image ? (
-                <img
-                  class="card-photo"
-                  src={c.data.image.src}
-                  alt={c.data.image.alt}
-                  width={c.data.image.width}
-                  height={c.data.image.height}
-                  loading="lazy"
-                />
-              ) : (
-                <div class="card-img">
-                  <span class="ph-tag">Illustration</span>
-                  <ProductArt art={c.data.art} />
-                </div>
-              )}
-              <div class="card-body">
-                <h3>{c.data.name}</h3>
-                <p>{c.data.shortDescription}</p>
-                <span class="link-arrow">View category</span>
-              </div>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- Custom process -->
-  <section class="section">
-    <div class="wrap">
-      <SectionHead eyebrow="How custom packaging works" title="From your dimensions to delivered cartons." />
-      <ol class="steps six">
-        <li><span class="num">01</span><b>Send dimensions</b><p>Product size, weight, quantity, destination.</p></li>
-        <li><span class="num">02</span><b>Recommendation</b><p>We propose packaging type and specification.</p></li>
-        <li><span class="num">03</span><b>Sample</b><p>Test fit and protection on your real product.</p></li>
-        <li><span class="num">04</span><b>Approval</b><p>Confirm spec, printing, and order terms.</p></li>
-        <li><span class="num">05</span><b>Production</b><p>Bulk manufacturing with quality checks.</p></li>
-        <li><span class="num">06</span><b>Shipping</b><p>Export packing and documents to your forwarder.</p></li>
-      </ol>
-      <p class="u-mt-15">
-        Free samples (you cover shipping) in about 5 days; production typically 7–15 days from order confirmation —
-        <a href="/custom-packaging/">see the full custom process</a>.
-      </p>
-    </div>
-  </section>
-
-  <!-- Industries -->
-  <section class="section cloud">
-    <div class="wrap">
-      <SectionHead eyebrow="Industries" title="Built around what you ship.">
-        <p>Protection engineered for the products that break, leak, scratch, or dent in transit.</p>
-      </SectionHead>
-      <div class="industry-grid">
-        {
-          industries.map((ind) => (
-            <div class="industry-card">
-              <span class="u-c-teal">
-                <Icon name={ind.data.icon} />
-              </span>
-              <h3>{ind.data.name}</h3>
-              <p>{ind.data.recommendation}</p>
-              <a href={`/industries/#${ind.data.id}`}>How we protect them</a>
+  <div class="rn-root">
+    <!-- Hero -->
+    <section class="rn-hero rn-on-dark">
+      <div class="rn-wrap">
+        <div class="rn-hero-g">
+          <div class="rn-hero-t">
+            <p class="rn-eyebrow rn-hero-eyebrow rn-in">Air-column protective packaging · {site.city}, {site.country}</p>
+            <h1 class="rn-h1 rn-in2">Fragile goods arrive intact. <span>That's the whole job.</span></h1>
+            <p class="rn-hero-lead rn-in3">
+              We supply custom-manufactured air column bags, cushion films, and inflatable protective
+              packaging to exporters, e-commerce sellers, and fulfillment operations — sized to your
+              product and sampled before you commit to bulk.
+            </p>
+            <div class="rn-hero-actions rn-in3">
+              <a class="rn-btn rn-btn-a" href="/request-quote/">Request a Quote</a>
+              <a class="rn-btn rn-btn-l" href="/products/">Explore Products</a>
             </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- Manufacturing teaser -->
-  <section class="section">
-    <div class="wrap two-col">
-      <img
-        class="teaser-photo"
-        src="/images/factory-production-floor-01.webp"
-        alt="Production floor with converting machinery and palletized film rolls staged between lines"
-        width="800"
-        height="800"
-        loading="lazy"
-      />
-      <div>
-        <SectionHead eyebrow="Manufacturing &amp; quality" title="A factory you can question." />
-        <p>
-          We publish how the packaging is made and tested — and only claim what we can show. Ask for
-          production photos, material specifications, or a sample of any product.
-        </p>
-        <ul class="check-list">
-          <li>Inflation and seal-integrity checks during production</li>
-          <li>Material specification provided with every quotation</li>
-          <li>Custom sizing from your product dimensions</li>
-          <li>OEM printing and branded packaging</li>
-        </ul>
-        <a class="btn btn-secondary" href="/manufacturing/">See manufacturing &amp; QC</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Quote section -->
-  <section class="quote-band on-dark" id="quote">
-    <div class="wrap">
-      <div>
-        <SectionHead eyebrow="Request a quote" title="Send your product dimensions. Get a specification and price." as="h2" />
-        <p>The more you tell us, the faster and more accurate the quote:</p>
-        <ul class="check-list u-c-mist">
-          <li>Product size, weight, and a photo</li>
-          <li>Estimated quantity and destination country</li>
-          <li>Sample needs and printing requirements</li>
-        </ul>
-        <div class="msg-example">
-          <b>A good first message looks like this:</b>
-          <p class="u-m-05-0-0">
-            "We ship olive-oil bottles, 750 ml, about 3,000 per month to Germany. Bottle size
-            30 × 8 × 8 cm, 1.2 kg. Please recommend packaging and send a price."
-          </p>
+            <p class="rn-pts rn-in3">
+              <span><b>Custom sizes</b> from your dimensions</span>
+              <span><b>Samples</b> before bulk orders</span>
+              <span><b>OEM printing</b> available</span>
+              <span><b>Machines + film</b> supplied together</span>
+            </p>
+          </div>
+          <div class="rn-hero-p rn-in2">
+            <div class="rn-mos">
+              {
+                heroMain && (
+                  <div class="rn-m rn-big">
+                    <img src={heroMain.src} alt={heroMain.alt} width={heroMain.width} height={heroMain.height} fetchpriority="high" />
+                  </div>
+                )
+              }
+              {
+                heroMachine && (
+                  <div class="rn-m rn-sm">
+                    <img src={heroMachine.src} alt={heroMachine.alt} width={heroMachine.width} height={heroMachine.height} />
+                  </div>
+                )
+              }
+              <div class="rn-m rn-sm">
+                <img
+                  src="/images/factory-production-floor-01.webp"
+                  alt="Production floor with converting machinery and palletized film rolls staged between lines"
+                  width="800"
+                  height="800"
+                />
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      <QuoteForm compact />
-    </div>
-  </section>
+    </section>
+
+    <!-- Benefits -->
+    <section class="rn-ben-wrap" aria-label="Why buyers work with us">
+      <div class="rn-wrap">
+        <div class="rn-ben">
+          <div><h3>Custom manufacturing</h3><p>Sizes, column counts, and printing made to order</p></div>
+          <div><h3>Sample before bulk</h3><p>Test protection on your real product first</p></div>
+          <div><h3>Export experience</h3><p>Documentation and packing for international buyers</p></div>
+          <div><h3>Direct communication</h3><p>WhatsApp and email answered by the export sales team</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packaging guide -->
+    <section class="rn-sec rn-section-white">
+      <div class="rn-wrap">
+        <div class="rn-split rn-split-start">
+          <div class="rn-a4 rn-guide-intro">
+            <p class="rn-eyebrow rn-eyebrow-mb">Packaging guide</p>
+            <h2 class="rn-h2">What are you shipping?</h2>
+            <p class="rn-lead">Pick your product type for an instant recommendation — or send dimensions for an engineered answer.</p>
+          </div>
+          <div class="rn-b8">
+            <div class="rn-tl">
+              {
+                routerTiles.map((tile, i) => {
+                  const im = imgFor(routerImages[i]);
+                  return (
+                    <button
+                      class:list={['rn-tool', { 'rn-on': i === 0 }]}
+                      type="button"
+                      aria-pressed={i === 0 ? 'true' : 'false'}
+                      data-rec={tile.rec}
+                      data-why={tile.why}
+                      data-img={im?.src}
+                      data-img-alt={im?.alt}
+                    >
+                      <span class="rn-ic rn-tool-ic" aria-hidden="true">
+                        <Icon name={tile.icon} size={22} />
+                      </span>
+                      <b>{tile.title}</b>
+                      <span class="rn-s">{tile.sub}</span>
+                    </button>
+                  );
+                })
+              }
+            </div>
+            <div class="rn-rec" aria-live="polite">
+              {
+                imgFor(routerImages[0]) && (
+                  <img id="router-img" src={imgFor(routerImages[0])!.src} alt={imgFor(routerImages[0])!.alt} width="200" height="150" loading="lazy" />
+                )
+              }
+              <div>
+                <p class="rn-rec-t" id="router-title">{routerTiles[0].rec}</p>
+                <p class="rn-rec-d" id="router-text">{routerTiles[0].why}</p>
+              </div>
+              <a class="rn-btn rn-btn-a" href="/request-quote/">Get exact spec &amp; price</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product range -->
+    <section class="rn-sec rn-section-bg" id="products">
+      <div class="rn-wrap">
+        <div class="rn-split rn-split-end">
+          <div class="rn-a7">
+            <p class="rn-eyebrow rn-eyebrow-mb">Product range</p>
+            <h2 class="rn-h2">Eight product lines. <em>One goal: zero breakage.</em></h2>
+          </div>
+          <div class="rn-b5">
+            <p class="rn-lead">Every product is manufactured to order — tell us what you ship and we recommend the specification.</p>
+          </div>
+        </div>
+
+        <div class="rn-g12 rn-g12-gap">
+          {
+            bento.map((cell) => {
+              const card = (c: Cat, cls: string) => (
+                <a class={`rn-pc ${cls}`} href={`/products/${c.id}/`}>
+                  {c.data.image ? (
+                    <div class="rn-ph">
+                      <img src={c.data.image.src} alt={c.data.image.alt} width={c.data.image.width} height={c.data.image.height} loading="lazy" />
+                    </div>
+                  ) : (
+                    <div class="rn-ph rn-ph-art">
+                      <ProductArt art={c.data.art} />
+                      <span class="rn-ph-tag">Illustration</span>
+                    </div>
+                  )}
+                  <div class="rn-tx">
+                    <h3>{c.data.name}</h3>
+                    <p>{c.data.shortDescription}</p>
+                    <span class="rn-more">View category <i>→</i></span>
+                  </div>
+                </a>
+              );
+              if (cell.type === 'stack') {
+                return <div class="rn-s5 rn-stack">{cell.ids.map((id) => card(cat(id), 'rn-hz'))}</div>;
+              }
+              return card(cat(cell.id), cell.type === 'big' ? 'rn-v rn-big-t rn-s7' : 'rn-hz rn-s6');
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom process -->
+    <section class="rn-sec rn-section-white">
+      <div class="rn-wrap">
+        <div class="rn-split rn-split-start">
+          <div class="rn-a5 rn-sticky">
+            <p class="rn-eyebrow rn-eyebrow-mb">How custom packaging works</p>
+            <h2 class="rn-h2">From your dimensions <em>to delivered cartons.</em></h2>
+            <p class="rn-process-note">
+              Free samples (you cover shipping) in about 5 days; production typically 7–15 days from order confirmation —
+              <a class="rn-text-link" href="/custom-packaging/">see the full custom process</a>.
+            </p>
+          </div>
+          <ol class="rn-b7 rn-steps">
+            <li class="rn-step"><span class="rn-n">01</span><div><h3>Send dimensions</h3><p>Product size, weight, quantity, destination.</p></div></li>
+            <li class="rn-step"><span class="rn-n">02</span><div><h3>Recommendation</h3><p>We propose packaging type and specification.</p></div></li>
+            <li class="rn-step"><span class="rn-n">03</span><div><h3>Sample</h3><p>Test fit and protection on your real product.</p></div></li>
+            <li class="rn-step"><span class="rn-n">04</span><div><h3>Approval</h3><p>Confirm spec, printing, and order terms.</p></div></li>
+            <li class="rn-step"><span class="rn-n">05</span><div><h3>Production</h3><p>Bulk manufacturing with quality checks.</p></div></li>
+            <li class="rn-step"><span class="rn-n">06</span><div><h3>Shipping</h3><p>Export packing and documents to your forwarder.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries -->
+    <section class="rn-sec rn-section-bg">
+      <div class="rn-wrap">
+        <div class="rn-split rn-split-end rn-tight">
+          <div class="rn-a7">
+            <p class="rn-eyebrow rn-eyebrow-mb">Industries</p>
+            <h2 class="rn-h2">Built around what you ship.</h2>
+          </div>
+          <div class="rn-b5">
+            <p class="rn-lead">Protection engineered for the products that break, leak, scratch, or dent in transit.</p>
+          </div>
+        </div>
+        <div class="rn-ind">
+          {
+            industries.map((ind) => (
+              <div>
+                <h3>{ind.data.name}</h3>
+                <p>{ind.data.recommendation}</p>
+                <a href={`/industries/#${ind.data.id}`}>
+                  How we protect them <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Manufacturing -->
+    <section class="rn-sec rn-on-dark rn-section-dark">
+      <div class="rn-wrap">
+        <div class="rn-split rn-split-center">
+          <div class="rn-a6">
+            <div class="rn-mfg-img">
+              <img
+                src="/images/factory-production-floor-01.webp"
+                alt="Production floor with converting machinery and palletized film rolls staged between lines"
+                width="800"
+                height="800"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <div class="rn-b6">
+            <p class="rn-eyebrow rn-eyebrow-mb">Manufacturing &amp; quality</p>
+            <h2 class="rn-h2">A factory <em>you can question.</em></h2>
+            <p class="rn-lead rn-h2-lead">
+              We publish how the packaging is made and tested — and only claim what we can show. Ask for
+              production photos, material specifications, or a sample of any product.
+            </p>
+            <ul class="rn-chk rn-chk-dark">
+              <li>Inflation and seal-integrity checks during production</li>
+              <li>Material specification provided with every quotation</li>
+              <li>Custom sizing from your product dimensions</li>
+              <li>OEM printing and branded packaging</li>
+            </ul>
+            <a class="rn-btn rn-btn-l rn-btn-mt" href="/manufacturing/">
+              See manufacturing &amp; QC <span class="rn-arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote -->
+    <section class="rn-sec rn-section-white" id="quote">
+      <div class="rn-wrap">
+        <div class="rn-split rn-split-start">
+          <div class="rn-a5 rn-sticky">
+            <p class="rn-eyebrow rn-eyebrow-mb">Request a quote</p>
+            <h2 class="rn-h2">Send your product dimensions. <em>Get a specification and price.</em></h2>
+            <p class="rn-lead rn-h2-lead">The more you tell us, the faster and more accurate the quote:</p>
+            <ul class="rn-chk rn-l rn-chk-light">
+              <li>Product size, weight, and a photo</li>
+              <li>Estimated quantity and destination country</li>
+              <li>Sample needs and printing requirements</li>
+            </ul>
+            <div class="rn-tint-box">
+              <b>A good first message looks like this:</b>
+              <p>
+                "We ship olive-oil bottles, 750 ml, about 3,000 per month to Germany. Bottle size
+                30 × 8 × 8 cm, 1.2 kg. Please recommend packaging and send a price."
+              </p>
+            </div>
+          </div>
+          <div class="rn-b7"><QuoteForm compact /></div>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <script src="../scripts/router.ts"></script>
 </Base>
