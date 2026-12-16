@@ -53,15 +53,18 @@ const id = (name: string) => `${idPrefix}-${name}`;
     <div class="field" data-required>
       <label for={id('name')}>Name <span class="req" aria-hidden="true">*</span></label>
       <input id={id('name')} name="name" autocomplete="name" maxlength="200" required aria-required="true" />
+      <span class="hint">So we know who to reply to.</span>
       <span class="error-msg" id={id('name-err')}>Please enter your name.</span>
     </div>
     <div class="field">
       <label for={id('company')}>Company</label>
       <input id={id('company')} name="company" autocomplete="organization" maxlength="200" />
+      <span class="hint">Optional — helps us tailor the quotation.</span>
     </div>
     <div class="field" data-required>
       <label for={id('email')}>Business email <span class="req" aria-hidden="true">*</span></label>
       <input id={id('email')} type="email" name="email" autocomplete="email" maxlength="254" required aria-required="true" />
+      <span class="hint">Your quotation and sample details are sent here.</span>
       <span class="error-msg" id={id('email-err')}>Please enter a valid email address.</span>
     </div>
     <div class="field">
@@ -72,6 +75,7 @@ const id = (name: string) => `${idPrefix}-${name}`;
     <div class="field" data-required>
       <label for={id('country')}>Country <span class="req" aria-hidden="true">*</span></label>
       <input id={id('country')} name="country" autocomplete="country-name" maxlength="100" required aria-required="true" />
+      <span class="hint">Where the goods are used or delivered — it affects packing and freight advice.</span>
       <span class="error-msg" id={id('country-err')}>Please enter your country.</span>
     </div>
     <div class="field">
@@ -81,14 +85,16 @@ const id = (name: string) => `${idPrefix}-${name}`;
         {categories.map((c) => <option value={c.data.name}>{c.data.name}</option>)}
         <option value="Not sure">Not sure — recommend for me</option>
       </select>
+      <span class="hint">Not sure? Choose “Not sure” and we will recommend one.</span>
     </div>
     <div class="field">
       <label for={id('productProtected')}>Product being protected</label>
       <input id={id('productProtected')} name="productProtected" maxlength="200" placeholder="e.g. 750 ml wine bottles" />
+      <span class="hint">What will go inside the packaging.</span>
     </div>
     <div class="field">
       <label for={id('dimensions')}>Approximate dimensions</label>
-      <input id={id('dimensions')} name="dimensions" maxlength="120" placeholder="L × W × H, e.g. 30 × 8 × 8 cm" />
+      <input id={id('dimensions')} name="dimensions" maxlength="120" placeholder="L × W × H, cm" />
       <span class="hint">Approximate is fine — we confirm before production.</span>
     </div>
     <div class="field">
@@ -99,6 +105,7 @@ const id = (name: string) => `${idPrefix}-${name}`;
     <div class="field">
       <label for={id('quantity')}>Estimated order quantity</label>
       <input id={id('quantity')} name="quantity" maxlength="120" placeholder="e.g. 3,000 pcs / month" />
+      <span class="hint">A rough number is enough to price it — per order or per month.</span>
     </div>
     {
       !compact && (
@@ -111,10 +118,12 @@ const id = (name: string) => `${idPrefix}-${name}`;
           <div class="field">
             <label for={id('destination')}>Shipping destination</label>
             <input id={id('destination')} name="destination" maxlength="200" placeholder="Port or city, e.g. Hamburg" />
+      <span class="hint">Used to advise on export packing and documents.</span>
           </div>
           <div class="field full">
             <label for={id('printing')}>Custom printing requirements</label>
             <input id={id('printing')} name="printing" maxlength="300" placeholder="Logo, colors, artwork placement — or leave empty" />
+      <span class="hint">OEM / branded printing is available; leave empty if you do not need it.</span>
           </div>
         </>
       )
