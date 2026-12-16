@@ -286,7 +286,7 @@
 .rn-ft ul li.rn-ft-text{font-size:16px;line-height:1.55;padding:5px 0}
 .rn-ft ul li.rn-ft-strong{font-size:16px;padding:5px 0;color:#fff}
 .rn-ft-cta{margin-top:12px}
-.rn-ft-cta .rn-btn{color:#fff;padding:0 22px;min-height:48px}
+.rn-ft-cta .rn-btn{display:inline-flex;align-items:center;justify-content:center;color:#fff;padding:0 26px;min-height:48px;font-size:16px}
 .rn-ft-legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 32px;margin-top:clamp(40px,5vw,64px);padding-top:22px;border-top:1px solid rgba(255,255,255,.16);font-size:14.5px;line-height:1.55;color:#a9bbd0}
 .rn-ft-legal p{max-width:680px}
 .rn-ft-legal .rn-ft-links{display:flex;gap:24px}
@@ -300,3 +300,6 @@
 @media (max-width:1060px){.rn-nav-wa{display:none}}
 .rn-ph-art{display:flex;align-items:center;justify-content:center}
 .rn-ph-art svg{width:min(70%,220px);height:auto}
+
+/* Button text stays white inside the header/footer (their generic `a{color:inherit}` rules are more specific than .rn-btn-a) */
+.rn-nav .rn-btn-a,.rn-ft .rn-btn-a,.rn-nav .rn-btn-a:hover,.rn-ft .rn-btn-a:hover{color:#fff}
